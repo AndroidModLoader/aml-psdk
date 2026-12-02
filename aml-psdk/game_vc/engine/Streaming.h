@@ -2,6 +2,7 @@
 #define __AML_PSDK_VCSTREAMING_H
 
 #include <aml-psdk/game_vc/plugin.h>
+#include <aml-psdk/game_vc/engine/Directory.h>
 #include <aml-psdk/gta_base/Vector.h>
 
 DECL_CLASS(CStreaming)
@@ -42,6 +43,7 @@ DECL_CLASS(CStreaming)
     DECL_VALUE_PLT_I32(ms_numVehiclesLoaded, BYBIT(0x394F20, 0x577EB8));
     DECL_VALUE_PLT_I32(ms_numPedsLoaded, BYBIT(0x396C30, 0x57B870));
     DECL_VALUE_PLT_BOOL(ms_bLoadingBigModel, BYBIT(0x3966D8, 0x57ADB8));
+    DECL_OBJECT_PLT(CDirectory*, ms_pExtraObjectsDir, BYBIT(0x3969A8, 0x57B348));
 DECL_CLASS_END()
 
 #define ms_disableStreaming ms_disableStreaming()
@@ -52,5 +54,6 @@ DECL_CLASS_END()
 #define ms_numVehiclesLoaded ms_numVehiclesLoaded()
 #define ms_numPedsLoaded ms_numPedsLoaded()
 #define ms_bLoadingBigModel ms_bLoadingBigModel()
+#define ms_pExtraObjectsDir ms_pExtraObjectsDir()
 
 #endif // __AML_PSDK_VCSTREAMING_H

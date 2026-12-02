@@ -70,6 +70,7 @@ struct Events
     EVENT_SYM_BEFORE(pedDtorEvent, PSDK_LIFETIME_RET(CPed), (CPed* ped), _ZN4CPedD2Ev, 0);
     EVENT_SYM(objectCtorEvent, PSDK_LIFETIME_RET(CObject), (CObject* object), _ZN7CObjectC2Ev, 0);
     EVENT_SYM_BEFORE(objectDtorEvent, PSDK_LIFETIME_RET(CObject), (CObject* object), _ZN7CObjectD2Ev, 0);
+    EVENT_SYM_BEFORE(objectDeletingDtorEvent, PSDK_LIFETIME_RET(CObject), (CObject* object), _ZN7CObjectD0Ev, 0);
     EVENT_SYM_BEFORE(pedRenderEvent, void, (CPed* ped), _ZN4CPed6RenderEv, 0);
     EVENT_SYM_BEFORE(objectRenderEvent, void, (CObject* object), _ZN7CObject6RenderEv, 0);
     EVENT_SYM(vehicleSetModelEvent, void, (CVehicle* vehicle, u32 modelId), _ZN8CVehicle13SetModelIndexEj, 0, 1);
@@ -112,7 +113,7 @@ struct Events
     EVENT_SYM(playerInfoUpdateEvent, void, (CPlayerInfo* info), _ZN11CPlayerInfo7ProcessEv, 0);
     EVENT_SYM(playerKillEvent, void, (CPlayerInfo* info), _ZN11CPlayerInfo10KillPlayerEv, 0);
     EVENT_SYM(playerArrestEvent, void, (CPlayerInfo* info), _ZN11CPlayerInfo12ArrestPlayerEv, 0);
-    EVENT_SYM(pedGiveWeaponEvent, i32, (CPed* ped, i32 weaponType, u32 ammo, bool makeCurrent), _ZN4CPed10GiveWeaponE11eWeaponTypejb, 0, 1, 2, 3);
+    EVENT_SYM(pedGiveWeaponEvent, i32, (CPed* ped, i32 weaponType, u32 ammo, bool unused), _ZN4CPed10GiveWeaponE11eWeaponTypejb, 0, 1, 2, 3);
     EVENT_SYM(pedSetWeaponEvent, void, (CPed* ped, i32 weaponSlot), _ZN4CPed16SetCurrentWeaponEi, 0, 1);
     EVENT_SYM(pedClearWeaponsEvent, void, (CPed* ped), _ZN4CPed12ClearWeaponsEv, 0);
     EVENT_SYM_BEFORE(weaponFireEvent, bool, (CWeapon* weapon, CEntity* owner, CVector* start), _ZN7CWeapon4FireEP7CEntityP7CVector, 0, 1, 2);
@@ -121,7 +122,7 @@ struct Events
     EVENT_SYM(pickupUpdateEvent, bool, (CPickup* pickup, CPlayerPed* player, CVehicle* vehicle, i32 playerNum), _ZN7CPickup6UpdateEP10CPlayerPedP8CVehiclei, 0, 1, 2, 3);
     EVENT_SYM_BEFORE(pickupRemoveEvent, void, (i32 pickupRef), _ZN8CPickups12RemovePickUpEi, 0);
     EVENT_SYM(playerResurrectEvent, void, (CPlayerPed* player, CVector pos, float heading), _ZN10CGameLogic36RestorePlayerStuffDuringResurrectionEP10CPlayerPed7CVectorf, 0, 1, 2);
-    EVENT_SYM(addExplosionEvent, bool, (CEntity* victim, CEntity* creator, i32 explosionType, CVector const& pos, u32 time, u8 makeSound, float cameraShake), _ZN10CExplosion12AddExplosionEP7CEntityS1_14eExplosionTypeRK7CVectorjhf, 0, 1, 2, 3, 4, 5, 6);
+    EVENT_SYM(addExplosionEvent, bool, (CEntity* victim, CEntity* creator, i32 explosionType, CVector const& pos, u32 delay, u8 makeSound, float radius), _ZN10CExplosion12AddExplosionEP7CEntityS1_14eExplosionTypeRK7CVectorjhf, 0, 1, 2, 3, 4, 5, 6);
     EVENT_SYM_BEFORE(fireExtinguishEvent, void, (CFire* fire), _ZN5CFire10ExtinguishEv, 0);
     EVENT_SYM(forceWeatherEvent, void, (i16 weatherType), _ZN8CWeather12ForceWeatherEs, 0);
     EVENT_SYM(forceWeatherNowEvent, void, (i16 weatherType), _ZN8CWeather15ForceWeatherNowEs, 0);
