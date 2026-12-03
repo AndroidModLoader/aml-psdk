@@ -8,7 +8,7 @@
 
 struct PedExtendersHandler : public ExtendersHandler<CPed>
 {
-    static constexpr uptr SlotSize = BYBIT(0x730, 0x908);
+    static constexpr uptr SlotSize = CPedPool::SlotSize;
 
     static CPedPool* GetPool() { return CPools::ms_pPedPool; }
 

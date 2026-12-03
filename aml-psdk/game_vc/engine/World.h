@@ -4,11 +4,13 @@
 #include <aml-psdk/game_vc/plugin.h>
 #include <aml-psdk/gta_base/Vector.h>
 #include "../base/ColModel.h"
+#include "Sector.h"
 
 struct CEntity;
 
 DECL_CLASS(CWorld)
     // STATIC functions
+    DECL_FASTCALL_SIMPLE(GetSector, _ZN6CWorld9GetSectorEii, CSector*, i32 x, i32 y);
     DECL_FASTCALL_SIMPLE(Add, _ZN6CWorld3AddEP7CEntity, void, CEntity* entity);
     DECL_FASTCALL_SIMPLE(Remove, _ZN6CWorld6RemoveEP7CEntity, void, CEntity* entity);
     DECL_FASTCALL_SIMPLE(GetIsLineOfSightClear, _ZN6CWorld21GetIsLineOfSightClearERK7CVectorS2_bbbbbbb, bool, CVector const& start, CVector const& end, bool buildings, bool vehicles, bool peds, bool objects, bool dummies, bool seeThrough, bool ignoreSomeObjectsForCamera);

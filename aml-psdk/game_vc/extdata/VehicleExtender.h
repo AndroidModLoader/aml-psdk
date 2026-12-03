@@ -8,7 +8,7 @@
 
 struct VehicleExtendersHandler : public ExtendersHandler<CVehicle>
 {
-    static constexpr uptr SlotSize = BYBIT(0x5E0, 0x6F8);
+    static constexpr uptr SlotSize = CVehiclePool::SlotSize;
 
     static CVehiclePool* GetPool() { return CPools::ms_pVehiclePool; }
 

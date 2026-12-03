@@ -33,14 +33,74 @@ union tPoolObjectFlags
 };
 CHECKSIZE(tPoolObjectFlags, 0x1, 0x1);
 
-// Native pool metadata. Use CPools for allocation and object lookup.
+template<class T> inline constexpr uptr PoolSlotSize = sizeof(T);
+template<> inline constexpr uptr PoolSlotSize<CPlayerPed> = BYBIT(0x730, 0x908);
+template<> inline constexpr uptr PoolSlotSize<CAutomobile> = BYBIT(0x5E0, 0x6F8);
+template<> inline constexpr uptr PoolSlotSize<CCutsceneObject> = BYBIT(0x1A4, 0x208);
+template<> inline constexpr uptr PoolSlotSize<CBuilding> = BYBIT(0x68, 0x80);
+template<> inline constexpr uptr PoolSlotSize<CDummy> = BYBIT(0x6C, 0x88);
+template<> inline constexpr uptr PoolSlotSize<CColModel> = BYBIT(0x4C, 0x68);
+template<> inline constexpr uptr PoolSlotSize<cAudioScriptObject> = 0x14;
+template<> inline constexpr uptr PoolSlotSize<CTreadable> = BYBIT(0x68, 0x80);
+template<> inline constexpr uptr PoolSlotSize<CPtrNode> = BYBIT(0xC, 0x18);
+template<> inline constexpr uptr PoolSlotSize<CEntryInfoNode> = BYBIT(0x14, 0x28);
+
 template<class A, class B = A>
 struct CPool
 {
+    static constexpr uptr SlotSize = PoolSlotSize<B>;
+
     inline i32 GetSize() const { return m_nSize; }
-    inline bool IsFreeSlotAtIndex(i32 index) const { return m_byteMap[index].bEmpty; }
+    inline bool IsFreeSlotAtIndex(i32 index) const
+    {
+        return index < 0 || index >= m_nSize || !m_byteMap || m_byteMap[index].bEmpty;
+    }
+
+    inline A* GetAt(i32 index) const
+    {
+        if(!m_pObjects || IsFreeSlotAtIndex(index)) return nullptr;
+        return reinterpret_cast<A*>(reinterpret_cast<uptr>(m_pObjects) + uptr(index) * SlotSize);
+    }
+
+    inline A* GetAtRef(i32 ref) const
+    {
+        if(ref < 0) return nullptr;
+        i32 index = ref >> 8;
+        A* object = GetAt(index);
+        return object && m_byteMap[index].IntValue() == (ref & 0xFF) ? object : nullptr;
+    }
+
+    inline i32 GetIndex(A const* object) const
+    {
+        if(!object || !m_pObjects || m_nSize <= 0) return -1;
+        uptr start = reinterpret_cast<uptr>(m_pObjects);
+        uptr address = reinterpret_cast<uptr>(object);
+        if(address < start) return -1;
+
+        uptr offset = address - start;
+        uptr index = offset / SlotSize;
+        return index < uptr(m_nSize) && !(offset % SlotSize) ? i32(index) : -1;
+    }
+
+    inline i32 GetRef(A const* object) const
+    {
+        i32 index = GetIndex(object);
+        if(index > 0x7FFFFF || IsFreeSlotAtIndex(index)) return -1;
+        return (index << 8) | m_byteMap[index].IntValue();
+    }
+
+    template<class Callback>
+    inline void ForEach(Callback&& callback) const
+    {
+        for(i32 i = 0; i < m_nSize; ++i)
+        {
+            if(A* object = GetAt(i)) callback(object);
+        }
+    }
+
     inline i32 GetNoOfUsedSpaces() const
     {
+        if(!m_byteMap) return 0;
         i32 count = 0;
         for(i32 i = 0; i < m_nSize; ++i) if(!m_byteMap[i].bEmpty) ++count;
         return count;

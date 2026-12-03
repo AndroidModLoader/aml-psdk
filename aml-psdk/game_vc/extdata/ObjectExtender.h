@@ -2,12 +2,13 @@
 #define __AML_PSDK_VCOBJECTEXTENDER_H
 
 #include "../other/Pools.h"
+#include "../entity/Object.h"
 #include "../BaseExtender.h"
 #include "../Events.h"
 
 struct ObjectExtendersHandler : public ExtendersHandler<CObject>
 {
-    static constexpr uptr SlotSize = BYBIT(0x1A4, 0x208);
+    static constexpr uptr SlotSize = CObjectPool::SlotSize;
     static CObjectPool* GetPool() { return CPools::ms_pObjectPool; }
 
     static void Add(ExtenderInterface<CObject>* extender)

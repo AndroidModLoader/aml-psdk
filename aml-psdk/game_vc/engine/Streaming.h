@@ -3,6 +3,7 @@
 
 #include <aml-psdk/game_vc/plugin.h>
 #include <aml-psdk/game_vc/engine/Directory.h>
+#include <aml-psdk/game_vc/engine/StreamingInfo.h>
 #include <aml-psdk/gta_base/Vector.h>
 
 DECL_CLASS(CStreaming)
@@ -35,6 +36,7 @@ DECL_CLASS(CStreaming)
     DECL_FASTCALL_SIMPLE(RequestAllModels, _ZN10CStreaming16RequestAllModelsEv, void);
 
     // STATIC values
+    DECL_OBJECT_ARRAY_PLT(CStreamingInfo, ms_aInfoForModel, BYBIT(0x39603C, 0x57A088));
     DECL_VALUE_PLT_BOOL(ms_disableStreaming, BYBIT(0x394980, 0x5773E8));
     DECL_VALUE_PLT_U32(ms_memoryUsed, BYBIT(0x39598C, 0x579358));
     DECL_VALUE_PLT_U32(ms_memoryAvailable, BYBIT(0x395440, 0x5788D8));
@@ -46,6 +48,7 @@ DECL_CLASS(CStreaming)
     DECL_OBJECT_PLT(CDirectory*, ms_pExtraObjectsDir, BYBIT(0x3969A8, 0x57B348));
 DECL_CLASS_END()
 
+#define ms_aInfoForModel ms_aInfoForModel()
 #define ms_disableStreaming ms_disableStreaming()
 #define ms_memoryUsed ms_memoryUsed()
 #define ms_memoryAvailable ms_memoryAvailable()

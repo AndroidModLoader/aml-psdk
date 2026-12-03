@@ -1,0 +1,67 @@
+#ifndef __AML_PSDK_VCOBJECTDATA_H
+#define __AML_PSDK_VCOBJECTDATA_H
+
+#include <aml-psdk/game_vc/plugin.h>
+
+struct CObject;
+
+enum CollisionSpecialResponseCase
+{
+    COLLRESPONSE_NONE = 0,
+    COLLRESPONSE_LAMPOST = 1,
+    COLLRESPONSE_SMALLBOX = 2,
+    COLLRESPONSE_BIGBOX = 3,
+    COLLRESPONSE_FENCEPART = 4,
+    COLLRESPONSE_UNKNOWN5 = 5
+};
+
+enum CollisionDamageEffect
+{
+    DAMAGE_EFFECT_NONE = 0,
+    DAMAGE_EFFECT_CHANGE_MODEL = 1,
+    DAMAGE_EFFECT_SPLIT_MODEL = 2,
+    DAMAGE_EFFECT_SMASH_AND_DAMAGE_TRAFFICLIGHTS = 3,
+    DAMAGE_EFFECT_SMASH_COMPLETELY = 20,
+    DAMAGE_EFFECT_CHANGE_THEN_SMASH = 21,
+    DAMAGE_EFFECT_SMASH_CARDBOARD_COMPLETELY = 50,
+    DAMAGE_EFFECT_SMASH_YELLOW_TARGET_COMPLETELY = 51,
+    DAMAGE_EFFECT_SMASH_WOODENBOX_COMPLETELY = 60,
+    DAMAGE_EFFECT_SMASH_TRAFFICCONE_COMPLETELY = 70,
+    DAMAGE_EFFECT_SMASH_BARPOST_COMPLETELY = 80,
+    DAMAGE_EFFECT_SMASH_NEWSTANDNEW1 = 91,
+    DAMAGE_EFFECT_SMASH_NEWSTANDNEW2 = 92,
+    DAMAGE_EFFECT_SMASH_NEWSTANDNEW3 = 93,
+    DAMAGE_EFFECT_SMASH_NEWSTANDNEW4 = 94,
+    DAMAGE_EFFECT_SMASH_NEWSTANDNEW5 = 95,
+    DAMAGE_EFFECT_SMASH_BLACKBAG = 100,
+    DAMAGE_EFFECT_SMASH_VEGPALM = 110,
+    DAMAGE_EFFECT_BURST_BEACHBALL = 120,
+    DAMAGE_EFFECT_SMASH_BEACHLOUNGE_WOOD = 131,
+    DAMAGE_EFFECT_SMASH_BEACHLOUNGE_TOWEL = 132
+};
+
+struct CObjectInfo
+{
+    float m_fMass;
+    float m_fTurnMass;
+    float m_fAirResistance;
+    float m_fElasticity;
+    float m_fBuoyancy;
+    float m_fUprootLimit;
+    float m_fCollisionDamageMultiplier;
+    u8 m_nCollisionDamageEffect;
+    u8 m_nSpecialCollisionResponseCases;
+    bool m_bCameraToAvoidThisObject;
+};
+CHECKSIZE(CObjectInfo, 0x20, 0x20);
+
+DECL_CLASS(CObjectData)
+    // STATIC functions
+    DECL_FASTCALL_SIMPLE(Initialise, _ZN11CObjectData10InitialiseEPc, void, char* filename);
+    DECL_FASTCALL_SIMPLE(SetObjectData, _ZN11CObjectData13SetObjectDataEiR7CObject, void, i32 modelIndex, CObject& object);
+
+    // STATIC values
+    DECL_OBJECT_ARRAY_PLT(CObjectInfo, ms_aObjectInfo, BYBIT(0x396328, 0x57A658));
+DECL_CLASS_END()
+
+#endif // __AML_PSDK_VCOBJECTDATA_H
