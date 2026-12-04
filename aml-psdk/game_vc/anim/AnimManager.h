@@ -3,9 +3,8 @@
 
 #include <aml-psdk/game_vc/plugin.h>
 #include "AnimBlock.h"
-#include "AnimBlendAssociation.h"
+#include "AnimBlendAssocGroup.h"
 
-struct CAnimBlendAssocGroup;
 struct RwStream;
 
 DECL_CLASS(CAnimManager)

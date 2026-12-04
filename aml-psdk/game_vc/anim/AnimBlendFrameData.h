@@ -9,14 +9,14 @@ struct RpHAnimInterpFrame;
 
 struct AnimBlendFrameData
 {
-    u32 m_nFlags;
+    u8 m_nFlags;
     CVector m_vecOffset;
     union
     {
         RwFrame* m_pFrame;
         RpHAnimInterpFrame* m_pKeyFrame;
     };
-    u32 m_nNodeId;
+    i32 m_nNodeId;
 };
 CHECKSIZE(AnimBlendFrameData, 0x18, 0x20);
 

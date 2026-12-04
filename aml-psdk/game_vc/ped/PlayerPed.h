@@ -122,7 +122,7 @@ DECL_CLASS_BASED(CPlayerPed, CPed)
     float m_fStaminaProgress;
     i8 m_nSelectedWepSlot;
     bool m_bStoppedMoving;
-    bool m_bShouldEvade;
+    u8 m_bShouldEvade;
     u32 m_nStandStillTimer;
     i32 m_nShotDelay;
     float m_fAttackButtonCounter;

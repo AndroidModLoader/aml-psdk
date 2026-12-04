@@ -3,9 +3,9 @@
 
 #include <aml-psdk/game_vc/plugin.h>
 #include <aml-psdk/renderware/RwMatrix.h>
+#include "2dEffect.h"
 
 struct CColModel;
-struct C2dEffect;
 struct RwObject;
 
 enum ModelInfoType : i32

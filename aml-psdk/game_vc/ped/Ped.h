@@ -167,7 +167,7 @@ DECL_CLASS_BASED(CPed, CPhysical)
     DECL_THISCALL_SIMPLE(SetAnswerMobile, _ZN4CPed15SetAnswerMobileEv, void);
     DECL_THISCALL_SIMPLE(ServiceTalking, _ZN4CPed14ServiceTalkingEv, void);
     DECL_THISCALL_SIMPLE(ScanForInterestingStuff, _ZN4CPed23ScanForInterestingStuffEv, void);
-    DECL_THISCALL_SIMPLE(ScanForThreats, _ZN4CPed14ScanForThreatsEv, void);
+    DECL_THISCALL_SIMPLE(ScanForThreats, _ZN4CPed14ScanForThreatsEv, u32);
     DECL_THISCALL_SIMPLE(ScanForDelayedResponseThreats, _ZN4CPed29ScanForDelayedResponseThreatsEv, void);
     DECL_THISCALL_SIMPLE(MoveHeadToLook, _ZN4CPed14MoveHeadToLookEv, void);
     DECL_THISCALL_SIMPLE(GetNextPointOnRoute, _ZN4CPed19GetNextPointOnRouteEv, i16);

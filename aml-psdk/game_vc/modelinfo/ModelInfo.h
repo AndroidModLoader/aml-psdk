@@ -7,8 +7,7 @@
 #include "ClumpModelInfo.h"
 #include "PedModelInfo.h"
 #include "VehicleModelInfo.h"
-
-struct HandModelInfo;
+#include "HandModelInfo.h"
 
 DECL_CLASS(CModelInfo)
     // STATIC functions
