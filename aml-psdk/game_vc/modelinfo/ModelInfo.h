@@ -37,8 +37,10 @@ DECL_CLASS(CModelInfo)
     DECL_OBJECT_ARRAY_PLT(u32, ms_modelInfoHashes, BYBIT(0x396394, 0x57a728));
 
     // Helper functions
-    static inline CBaseModelInfo* GetModelInfo(i32 modelId) { return ms_modelInfoPtrs()[modelId]; }
-    static inline CBaseModelInfo* GetModelInfo(char const* name, i32* modelId) { return GetModelInfo1(name, modelId); }
+    static inline CBaseModelInfo* GetModelInfo(i32 modelId) { return modelId < 0 ? nullptr : ms_modelInfoPtrs()[modelId]; }
+    static inline CBaseModelInfo* GetModelInfo(char const* name, i32* modelId) { return name ? GetModelInfo1(name, modelId) : nullptr; }
+    template<class T>
+    static inline CBaseModelInfo* GetModelInfo(T* name) { return GetModelInfo(name, nullptr); }
     static inline CBaseModelInfo* GetModelInfo(char const* name, i32 first, i32 last) { return GetModelInfo2(name, first, last); }
     static inline CColModel* GetColModel(i32 modelId) { auto* info = GetModelInfo(modelId); return info ? info->m_pColModel : nullptr; }
 DECL_CLASS_END()

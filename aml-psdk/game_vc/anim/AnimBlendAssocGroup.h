@@ -25,13 +25,25 @@ DECL_CLASS(CAnimBlendAssocGroup)
     DECL_THISCALL_NAMED_HEAD(GetAnimation1, GetAnimation, _ZN20CAnimBlendAssocGroup12GetAnimationEPKc, CAnimBlendAssociation*, char const* name)
     DECL_THISCALL_TAIL(GetAnimation1, name)
     DECL_THISCALL_NAMED_HEAD(GetAnimation2, GetAnimation, _ZN20CAnimBlendAssocGroup12GetAnimationEj, CAnimBlendAssociation*, u32 id)
+        if(!IsValidAnimationId(id)) return nullptr;
     DECL_THISCALL_TAIL(GetAnimation2, id)
     DECL_THISCALL_NAMED_HEAD(CopyAnimation1, CopyAnimation, _ZN20CAnimBlendAssocGroup13CopyAnimationEPKc, CAnimBlendAssociation*, char const* name)
     DECL_THISCALL_TAIL(CopyAnimation1, name)
     DECL_THISCALL_NAMED_HEAD(CopyAnimation2, CopyAnimation, _ZN20CAnimBlendAssocGroup13CopyAnimationEj, CAnimBlendAssociation*, u32 id)
+        if(!IsValidAnimationId(id)) return nullptr;
     DECL_THISCALL_TAIL(CopyAnimation2, id)
     DECL_THISCALL_HEAD(GetAnimationId, _ZN20CAnimBlendAssocGroup14GetAnimationIdEPKc, i32, char const* name)
     DECL_THISCALL_TAIL(GetAnimationId, name)
+
+    // Helper functions
+    inline bool IsValidAnimationId(u32 id) const
+    {
+        return m_pAssociations && m_nNumAnimations > 0 && id - u32(m_nIdOffset) < u32(m_nNumAnimations);
+    }
+    template<class T>
+    inline std::enable_if_t<std::is_integral_v<T>, CAnimBlendAssociation*> GetAnimation(T id) { return GetAnimation(u32(id)); }
+    template<class T>
+    inline std::enable_if_t<std::is_integral_v<T>, CAnimBlendAssociation*> CopyAnimation(T id) { return CopyAnimation(u32(id)); }
 
     // Member values
     CAnimBlock* m_pAnimBlock;

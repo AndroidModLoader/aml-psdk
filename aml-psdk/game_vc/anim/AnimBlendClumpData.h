@@ -33,6 +33,7 @@ DECL_CLASS_END()
 CHECKSIZE(CAnimBlendClumpData, 0x14, 0x28);
 
 DECL_FASTCALL_SIMPLE_GLO(RpAnimBlendPluginAttach, _Z23RpAnimBlendPluginAttachv, bool);
+DECL_FASTCALL_SIMPLE_GLO(RpAnimBlendAllocateData, _Z23RpAnimBlendAllocateDataP7RpClump, void, RpClump* clump);
 DECL_FASTCALL_SIMPLE_GLO(RpAnimBlendClumpInit, _Z20RpAnimBlendClumpInitP7RpClump, void, RpClump* clump);
 DECL_FASTCALL_SIMPLE_GLO(RpAnimBlendClumpIsInitialized, _Z29RpAnimBlendClumpIsInitializedP7RpClump, bool, RpClump* clump);
 DECL_FASTCALL_SIMPLE_GLO(RpAnimBlendClumpFindFrame, _Z25RpAnimBlendClumpFindFrameP7RpClumpPKc, AnimBlendFrameData*, RpClump* clump, char const* name);
@@ -59,6 +60,12 @@ inline CAnimBlendAssociation* RpAnimBlendClumpGetAssociation(RpClump* clump, u32
 {
     static auto native = GetMainLibrarySymbol<CAnimBlendAssociation*(*)(RpClump*, u32)>("_Z30RpAnimBlendClumpGetAssociationP7RpClumpj");
     return native(clump, id);
+}
+
+template<class T>
+inline std::enable_if_t<std::is_integral_v<T>, CAnimBlendAssociation*> RpAnimBlendClumpGetAssociation(RpClump* clump, T id)
+{
+    return RpAnimBlendClumpGetAssociation(clump, u32(id));
 }
 
 inline CAnimBlendAssociation* RpAnimBlendClumpGetAssociation(RpClump* clump, char const* name)
