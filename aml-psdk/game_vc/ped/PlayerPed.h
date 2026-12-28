@@ -2,6 +2,7 @@
 #define __AML_PSDK_VCPLAYERPED_H
 
 #include "Ped.h"
+#include "../other/Wanted.h"
 
 struct CWanted;
 struct CCopPed;
@@ -110,6 +111,8 @@ DECL_CLASS_BASED(CPlayerPed, CPed)
     DECL_THISCALL_TAIL(MakeChangesForNewWeapon1, weaponSlot)
 
     // Helper functions
+    inline i32 GetWantedLevel() const { return m_pWanted ? m_pWanted->GetWantedLevel() : 0; }
+    inline CEntity* GetWeaponTarget() const { return m_pPointGunAt; }
     inline CWanted* GetWanted() { return m_pWanted; }
     inline CWanted const* GetWanted() const { return m_pWanted; }
 

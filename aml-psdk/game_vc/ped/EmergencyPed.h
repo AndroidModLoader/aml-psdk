@@ -2,6 +2,7 @@
 #define __AML_PSDK_VCEMERGENCYPED_H
 
 #include "Ped.h"
+#include "Accident.h"
 
 enum EmergencyPedState : u32
 {

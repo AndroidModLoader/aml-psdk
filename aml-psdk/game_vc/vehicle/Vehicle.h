@@ -4,6 +4,7 @@
 #include "../entity/Physical.h"
 #include "../other/Weapon.h"
 #include "AutoPilot.h"
+#include "HandlingData.h"
 
 struct CPed;
 struct CPlayerPed;
@@ -254,6 +255,20 @@ DECL_CLASS_BASED(CVehicle, CPhysical)
     DECL_FASTCALL_SIMPLE(HeliDustGenerate, _ZN8CVehicle16HeliDustGenerateEP7CEntityffi, void, CEntity* entity, float radius, float intensity, i32 type);
 
     // Helper functions
+    inline CPed* GetPassenger(i32 seat) const
+    {
+        return seat >= 0 && seat < 8 ? m_passengers[seat] : nullptr;
+    }
+    inline i32 GetPassengerIndex(CPed const* ped) const
+    {
+        if(ped)
+            for(i32 i = 0; i < 8; ++i)
+                if(m_passengers[i] == ped) return i;
+        return -1;
+    }
+
+    inline bool IsRealHeli() const { return m_pHandlingData && (m_pHandlingData->uFlags & VEHICLE_FLAGS_IS_HELI); }
+    inline bool IsRealPlane() const { return m_pHandlingData && (m_pHandlingData->uFlags & VEHICLE_FLAGS_IS_PLANE); }
     inline bool IsAutomobile() const { return m_nVehicleClass == VEHICLE_TYPE_AUTOMOBILE; }
     inline bool IsBoat() const { return m_nVehicleClass == VEHICLE_TYPE_BOAT; }
     inline bool IsTrain() const { return m_nVehicleClass == VEHICLE_TYPE_TRAIN; }

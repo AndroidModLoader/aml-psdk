@@ -7,6 +7,37 @@
 struct CPathNode;
 struct CVehicle;
 
+enum eCarMission : u8
+{
+    MISSION_NONE = 0,
+    MISSION_CRUISE = 1,
+    MISSION_RAMPLAYER_FARAWAY = 2,
+    MISSION_RAMPLAYER_CLOSE = 3,
+    MISSION_BLOCKPLAYER_FARAWAY = 4,
+    MISSION_BLOCKPLAYER_CLOSE = 5,
+    MISSION_BLOCKPLAYER_HANDBRAKESTOP = 6,
+    MISSION_WAITFORDELETION = 7,
+    MISSION_GOTOCOORDS = 8,
+    MISSION_GOTOCOORDS_STRAIGHT = 9,
+    MISSION_EMERGENCYVEHICLE_STOP = 10,
+    MISSION_STOP_FOREVER = 11,
+    MISSION_GOTOCOORDS_ACCURATE = 12,
+    MISSION_GOTO_COORDS_STRAIGHT_ACCURATE = 13,
+    MISSION_GOTOCOORDS_ASTHECROWSWIMS = 14,
+    MISSION_RAMCAR_FARAWAY = 15,
+    MISSION_RAMCAR_CLOSE = 16,
+    MISSION_BLOCKCAR_FARAWAY = 17,
+    MISSION_BLOCKCAR_CLOSE = 18,
+    MISSION_BLOCKCAR_HANDBRAKESTOP = 19,
+    MISSION_HELI_FLYTOCOORS = 20,
+    MISSION_ATTACKPLAYER = 21,
+    MISSION_PLANE_FLYTOCOORS = 22,
+    MISSION_HELI_LAND = 23,
+    MISSION_SLOWLY_DRIVE_TOWARDS_PLAYER_1 = 24,
+    MISSION_SLOWLY_DRIVE_TOWARDS_PLAYER_2 = 25,
+    MISSION_BLOCKPLAYER_FORWARDANDBACK = 26
+};
+
 enum eCarDrivingStyle : u8
 {
     DRIVINGSTYLE_STOP_FOR_CARS = 0,
@@ -37,7 +68,7 @@ DECL_CLASS(CAutoPilot)
         m_nNextPathNodeInfo(0), m_nPreviousPathNodeInfo(0), m_nAntiReverseTimer(CTimer::GetTimeInMS()),
         m_nTimeToStartMission(m_nAntiReverseTimer), m_nPreviousDirection(0), m_nCurrentDirection(1),
         m_nNextDirection(1), m_nCurrentLane(0), m_nNextLane(0), m_nDrivingStyle(DRIVINGSTYLE_STOP_FOR_CARS),
-        m_nCarMission(0), m_nTempAction(TEMPACT_NONE), m_nTimeTempAction(0), m_fMaxTrafficSpeed(10.0f),
+        m_nCarMission(MISSION_NONE), m_nTempAction(TEMPACT_NONE), m_nTimeTempAction(0), m_fMaxTrafficSpeed(10.0f),
         m_nCruiseSpeed(10), m_nCruiseSpeedMultiplierType(0), m_fCruiseSpeedMultiplier(1.0f),
         m_bSlowedDownBecauseOfCars(false), m_bSlowedDownBecauseOfPeds(false), m_bStayInCurrentLevel(false),
         m_bStayInFastLane(false), m_bIgnorePathfinding(false), m_nSwitchDistance(20),

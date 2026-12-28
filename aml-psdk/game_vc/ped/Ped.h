@@ -8,6 +8,8 @@
 #include "../anim/AnimBlendFrameData.h"
 #include "PathNode.h"
 #include "PedEnums.h"
+#include "PedType.h"
+#include "Fight.h"
 
 struct CVehicle;
 struct CObject;
@@ -15,9 +17,8 @@ struct CPedAttractor;
 struct CAccident;
 struct CFire;
 struct CAnimBlendAssociation;
-enum ePedStats : u32;
+enum eCrimeType : u32;
 enum eEventType : u32;
-enum ePedPieceTypes : u32;
 enum AnimationId : u32;
 
 DECL_CLASS_BASED(CPed, CPhysical)
@@ -74,6 +75,37 @@ DECL_CLASS_BASED(CPed, CPhysical)
         static auto func = GetMainLibrarySymbol<CVector(*)(CVehicle*, u32, float)>("_ZN4CPed24GetPositionToOpenCarDoorEP8CVehiclejf");
         return func(vehicle, component, seatPositionMultiplier);
     }
+
+    // Animation callbacks
+    DECL_FASTCALL_SIMPLE(DeleteSunbatheIdleAnimCB, _ZN4CPed24DeleteSunbatheIdleAnimCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* association, void* data);
+    DECL_FASTCALL_SIMPLE(FinishDieAnimCB, _ZN4CPed15FinishDieAnimCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* association, void* data);
+    DECL_FASTCALL_SIMPLE(FinishFightMoveCB, _ZN4CPed17FinishFightMoveCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* association, void* data);
+    DECL_FASTCALL_SIMPLE(FinishHitHeadCB, _ZN4CPed15FinishHitHeadCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* association, void* data);
+    DECL_FASTCALL_SIMPLE(FinishJumpCB, _ZN4CPed12FinishJumpCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* association, void* data);
+    DECL_FASTCALL_SIMPLE(FinishLaunchCB, _ZN4CPed14FinishLaunchCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* association, void* data);
+    DECL_FASTCALL_SIMPLE(FinishedAttackCB, _ZN4CPed16FinishedAttackCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* association, void* data);
+    DECL_FASTCALL_SIMPLE(FinishedReloadCB, _ZN4CPed16FinishedReloadCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* association, void* data);
+    DECL_FASTCALL_SIMPLE(FinishedWaitCB, _ZN4CPed14FinishedWaitCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* association, void* data);
+    DECL_FASTCALL_SIMPLE(PedAnimAlignCB, _ZN4CPed14PedAnimAlignCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* association, void* data);
+    DECL_FASTCALL_SIMPLE(PedAnimDoorCloseCB, _ZN4CPed18PedAnimDoorCloseCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* association, void* data);
+    DECL_FASTCALL_SIMPLE(PedAnimDoorCloseRollingCB, _ZN4CPed25PedAnimDoorCloseRollingCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* association, void* data);
+    DECL_FASTCALL_SIMPLE(PedAnimDoorOpenCB, _ZN4CPed17PedAnimDoorOpenCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* association, void* data);
+    DECL_FASTCALL_SIMPLE(PedAnimGetInCB, _ZN4CPed14PedAnimGetInCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* association, void* data);
+    DECL_FASTCALL_SIMPLE(PedAnimPullPedOutCB, _ZN4CPed19PedAnimPullPedOutCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* association, void* data);
+    DECL_FASTCALL_SIMPLE(PedAnimShuffleCB, _ZN4CPed16PedAnimShuffleCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* association, void* data);
+    DECL_FASTCALL_SIMPLE(PedAnimStepOutCarCB, _ZN4CPed19PedAnimStepOutCarCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* association, void* data);
+    DECL_FASTCALL_SIMPLE(PedEvadeCB, _ZN4CPed10PedEvadeCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* association, void* data);
+    DECL_FASTCALL_SIMPLE(PedGetupCB, _ZN4CPed10PedGetupCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* association, void* data);
+    DECL_FASTCALL_SIMPLE(PedLandCB, _ZN4CPed9PedLandCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* association, void* data);
+    DECL_FASTCALL_SIMPLE(PedSetDraggedOutCarCB, _ZN4CPed21PedSetDraggedOutCarCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* association, void* data);
+    DECL_FASTCALL_SIMPLE(PedSetDraggedOutCarPositionCB, _ZN4CPed29PedSetDraggedOutCarPositionCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* association, void* data);
+    DECL_FASTCALL_SIMPLE(PedSetGetInCarPositionCB, _ZN4CPed24PedSetGetInCarPositionCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* association, void* data);
+    DECL_FASTCALL_SIMPLE(PedSetInCarCB, _ZN4CPed13PedSetInCarCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* association, void* data);
+    DECL_FASTCALL_SIMPLE(PedSetInTrainCB, _ZN4CPed15PedSetInTrainCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* association, void* data);
+    DECL_FASTCALL_SIMPLE(PedSetOutCarCB, _ZN4CPed14PedSetOutCarCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* association, void* data);
+    DECL_FASTCALL_SIMPLE(PedSetPreviousStateCB, _ZN4CPed21PedSetPreviousStateCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* association, void* data);
+    DECL_FASTCALL_SIMPLE(PedSetQuickDraggedOutCarPositionCB, _ZN4CPed34PedSetQuickDraggedOutCarPositionCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* association, void* data);
+    DECL_FASTCALL_SIMPLE(RestoreHeadingRateCB, _ZN4CPed20RestoreHeadingRateCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* association, void* data);
 
     // STATIC values
     DECL_VALUE_PLT_BOOL(bFannyMagnetCheat, BYBIT(0x3943F0, 0x576930));
@@ -423,6 +455,8 @@ DECL_CLASS_BASED(CPed, CPhysical)
     DECL_THISCALL_TAIL(RemoveWeaponAnims, animationId, blendDelta)
     DECL_THISCALL_HEAD(PlayHitSound, _ZN4CPed12PlayHitSoundEPS_, void, CPed* ped)
     DECL_THISCALL_TAIL(PlayHitSound, ped)
+    DECL_THISCALL_NAMED_HEAD(PlayHitSound1, PlayHitSound, _ZN4CPed12PlayHitSoundE11eFightState, void, eFightState move)
+    DECL_THISCALL_TAIL(PlayHitSound1, move)
     DECL_THISCALL_HEAD(GetLocalDirection, _ZN4CPed17GetLocalDirectionERK9CVector2D, i32, CVector2D const& direction)
     DECL_THISCALL_TAIL(GetLocalDirection, direction)
     DECL_THISCALL_HEAD(IsPedHeadAbovePos, _ZN4CPed17IsPedHeadAbovePosEf, bool, float zOffset)
@@ -456,9 +490,39 @@ DECL_CLASS_BASED(CPed, CPhysical)
         return func(this);
     }
 
+    DECL_THISCALL_HEAD(SetPause, _ZN4CPed8SetPauseEi, void, i32 time)
+    DECL_THISCALL_TAIL(SetPause, time)
+    DECL_THISCALL_SIMPLE(Duck, _ZN4CPed4DuckEv, void);
+    DECL_THISCALL_HEAD(SetStagger, _ZN4CPed10SetStaggerE11AnimationId, void, AnimationId anim)
+    DECL_THISCALL_TAIL(SetStagger, anim)
+    DECL_THISCALL_HEAD(RunToReportCrime, _ZN4CPed16RunToReportCrimeE10eCrimeType, bool, eCrimeType crime)
+    DECL_THISCALL_TAIL(RunToReportCrime, crime)
+    DECL_THISCALL_HEAD(DoesLOSBulletHitPed, _ZN4CPed19DoesLOSBulletHitPedER9CColPoint, i32, CColPoint& point)
+    DECL_THISCALL_TAIL(DoesLOSBulletHitPed, point)
+    DECL_THISCALL_SIMPLE(BeingDraggedFromCar, _ZN4CPed19BeingDraggedFromCarEv, void);
+    DECL_THISCALL_HEAD(LineUpPedWithCar, _ZN4CPed16LineUpPedWithCarEj, void, u32 phase)
+    DECL_THISCALL_TAIL(LineUpPedWithCar, phase)
+    DECL_THISCALL_HEAD(KillPedWithCar, _ZN4CPed14KillPedWithCarEP8CVehiclef, void, CVehicle* vehicle, float impulse)
+    DECL_THISCALL_TAIL(KillPedWithCar, vehicle, impulse)
+    DECL_THISCALL_HEAD(MakeTyresMuddySectorList, _ZN4CPed24MakeTyresMuddySectorListER8CPtrList, void, CPtrList& list)
+    DECL_THISCALL_TAIL(MakeTyresMuddySectorList, list)
+    DECL_THISCALL_SIMPLE(CheckAroundForPossibleCollisions, _ZN4CPed32CheckAroundForPossibleCollisionsEv, void);
+    DECL_THISCALL_HEAD(InsertPathNode, _ZN4CPed14InsertPathNodeEiRK7CVector, void, i32 index, CVector const& position)
+    DECL_THISCALL_TAIL(InsertPathNode, index, position)
+    DECL_THISCALL_HEAD(RecomputeFollowPathOnCollision, _ZN4CPed30RecomputeFollowPathOnCollisionEPK7CEntityRK7CVector, bool, CEntity const* entity, CVector const& position)
+    DECL_THISCALL_TAIL(RecomputeFollowPathOnCollision, entity, position)
+    DECL_THISCALL_HEAD(SortPeds, _ZN4CPed8SortPedsEPPS_ii, void, CPed** peds, i32 first, i32 last)
+    DECL_THISCALL_TAIL(SortPeds, peds, first, last)
+
     // Helper functions
+    inline bool IsAlive() const { return m_fHealth > 0.0f && m_ePedState != PEDSTATE_DIE && m_ePedState != PEDSTATE_DEAD; }
+    inline bool IsFemale() const { return m_nPedType == PED_TYPE_CIVFEMALE || m_nPedType == PED_TYPE_PROSTITUTE; }
+    inline CVehicle* GetVehicle() const { return m_bInVehicle ? m_pVehicle : nullptr; }
+    inline CPedType* GetPedTypeInfo() const { return CPedType::GetPedType(m_nPedType); }
     inline CWeapon* GetWeapon() { return &m_aWeapons[m_nCurrentWeapon]; }
     inline CWeapon const* GetWeapon() const { return &m_aWeapons[m_nCurrentWeapon]; }
+    inline CWeapon* GetWeapon(i32 slot) { return u32(slot) < 10 ? &m_aWeapons[slot] : nullptr; }
+    inline CWeapon const* GetWeapon(i32 slot) const { return u32(slot) < 10 ? &m_aWeapons[slot] : nullptr; }
 
     // Member values
     CStoredCollPoly m_polyColliding;

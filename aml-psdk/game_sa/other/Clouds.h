@@ -25,6 +25,20 @@ DECL_CLASS(volumeClouds)
 DECL_CLASS_END()
 CHECKSIZE(volumeClouds, 0x16a8, 0x16b0);
 
+DECL_CLASS(movingFog)
+    bool bUsed[50];
+    CVector pos[50];
+    float fSize[50];
+    float fAlpha[50];
+    float fAlphaMax[50];
+    CVector windVector;
+    float fSpeedFactor[50];
+    float modelU[6];
+    float modelV[6];
+    i32 quadVT[6];
+DECL_CLASS_END()
+CHECKSIZE(movingFog, 0x600, 0x600);
+
 DECL_CLASS(CClouds)
     enum
     {
