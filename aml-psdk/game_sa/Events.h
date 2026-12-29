@@ -24,7 +24,7 @@ struct CWanted;
 struct CFire;
 struct CAudioEngine;
 
-struct Events
+template<class> struct PSDKEvents
 {
     B32MACRO(typedef CVehicle* VehicleLifetimeReturn;)
     B64MACRO(typedef void VehicleLifetimeReturn;)
@@ -139,5 +139,7 @@ struct Events
     EVENT_SYM(forceWeatherNowEvent, void, (i16 weatherType), _ZN8CWeather15ForceWeatherNowEs, 0);
     EVENT_SYM(releaseWeatherEvent, void, (), _ZN8CWeather14ReleaseWeatherEv);
 };
+
+struct Events : PSDKEvents<void> {};
 
 #endif // __AML_PSDK_SACALLEVENTS_H

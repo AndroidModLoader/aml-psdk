@@ -51,8 +51,13 @@ struct CallEvent<Tag, Def, R(A...), Pick...>
     using OrigT    = R(*)(A...);
 
     static inline OrigT                 m_pOriginalFunc = nullptr;
-    static std::vector<Listener>& BeforeListeners() { static std::vector<Listener> listeners; return listeners; }
-    static std::vector<Listener>& AfterListeners() { static std::vector<Listener> listeners; return listeners; }
+    struct Listeners
+    {
+        std::vector<Listener> before, after;
+    };
+    static inline Listeners s_listeners __attribute__((init_priority(103)));
+    static constexpr std::vector<Listener>& BeforeListeners() { return s_listeners.before; }
+    static constexpr std::vector<Listener>& AfterListeners() { return s_listeners.after; }
     static std::shared_ptr<const std::vector<Listener>>& BeforeSnapshot()
     {
         static std::shared_ptr<const std::vector<Listener>> snapshot;
@@ -67,7 +72,7 @@ struct CallEvent<Tag, Def, R(A...), Pick...>
     static inline std::vector<Listener>& s_after = AfterListeners();
 
     EventHooker m_hook;
-    explicit CallEvent(EventHooker h) : m_hook(h) {}
+    constexpr explicit CallEvent(EventHooker h) : m_hook(h) {}
 
     struct List
     {
@@ -90,6 +95,12 @@ struct CallEvent<Tag, Def, R(A...), Pick...>
         std::shared_ptr<const std::vector<Listener>>& cache, AllArgs& args)
     {
         if(listeners.empty()) return;
+        if(listeners.size() == 1)
+        {
+            auto fn = listeners.front();
+            if(fn) fn(std::get<Pick>(args)...);
+            return;
+        }
         if(!cache || *cache != listeners) cache = std::make_shared<const std::vector<Listener>>(listeners);
         auto snapshot = cache;
         for(auto fn : *snapshot) if(fn) fn(std::get<Pick>(args)...);

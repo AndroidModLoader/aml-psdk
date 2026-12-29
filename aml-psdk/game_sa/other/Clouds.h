@@ -40,6 +40,9 @@ DECL_CLASS_END()
 CHECKSIZE(movingFog, 0x600, 0x600);
 
 DECL_CLASS(CClouds)
+    typedef ::movingFog movingFog;
+    typedef ::volumeClouds volumeClouds;
+
     enum
     {
         V_CLOUD_TEXTURE_1 = 0,

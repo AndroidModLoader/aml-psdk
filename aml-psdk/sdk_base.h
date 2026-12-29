@@ -448,11 +448,41 @@ inline Ret CallFnVariadic(uintptr_t address, Args... args)
 
 // Class functions
 
+#if defined(__ANDROID__) && defined(__clang__) && !defined(PSDK_LEGACY_BINDINGS)
+    // Let the linker discard unused slots. AML initializes at priority 101.
+    typedef uptr PSDKFunctionSlot __attribute__((may_alias));
+    extern "C" __attribute__((weak, visibility("hidden"))) PSDKFunctionSlot __start_psdk_functions[], __stop_psdk_functions[];
+    extern "C" __attribute__((weak, visibility("hidden"))) PSDKFunctionSlot __start_psdk_offsets[], __stop_psdk_offsets[];
+
+    struct __attribute__((visibility("hidden"))) PSDKFunctionLoader
+    {
+        PSDKFunctionLoader()
+        {
+            for(auto slot = __start_psdk_functions; slot < __stop_psdk_functions; ++slot)
+                *slot = GetMainLibrarySymbol<uptr>((const char*)*slot);
+            for(auto slot = __start_psdk_offsets; slot < __stop_psdk_offsets; ++slot)
+                *slot += GetMainLibraryAddress();
+        }
+    };
+    inline PSDKFunctionLoader g_psdkFunctionLoader __attribute__((init_priority(102), visibility("hidden")));
+
+    #define PSDK_FUNCTION(_name, _sym, _type) \
+        inline __attribute__((section("psdk_functions"), visibility("hidden"))) auto _name = (_type)PSDK_STRINGIFY(_sym)
+    #define PSDK_FUNCTION_OFFSET(_name, _addr, _type) \
+        inline __attribute__((section("psdk_offsets"), visibility("hidden"))) auto _name = \
+            (_type)(uptr)(__builtin_constant_p(_addr) ? (_addr) : GetMainLibraryAddress() + (_addr))
+#else
+    #define PSDK_FUNCTION(_name, _sym, _type) \
+        inline auto _name = GetMainLibrarySymbol<_type>(PSDK_STRINGIFY(_sym))
+    #define PSDK_FUNCTION_OFFSET(_name, _addr, _type) \
+        inline auto _name = (_type)(GetMainLibraryAddress() + _addr)
+#endif
+
 #define DECL_CTORCALL_PROXY(_clsName, _sym, ...) \
-    static inline auto FuncProxy_ctor##_clsName = GetMainLibrarySymbol<void(*)(ThisClass* VA_ARGS(__VA_ARGS__))>(PSDK_STRINGIFY(_sym))
+    static PSDK_FUNCTION(FuncProxy_ctor##_clsName, _sym, void(*)(ThisClass* VA_ARGS(__VA_ARGS__)))
 
 #define DECL_DTORCALL_PROXY(_clsName, _sym) \
-    static inline auto FuncProxy_dtor##_clsName = GetMainLibrarySymbol<void(*)(ThisClass*)>(PSDK_STRINGIFY(_sym))
+    static PSDK_FUNCTION(FuncProxy_dtor##_clsName, _sym, void(*)(ThisClass*))
 
 #define DECL_CTORCALL_ARG_HEAD(_clsName, _sym, ...) \
     DECL_CTORCALL_NAMED_ARG_HEAD(_clsName, _clsName, _sym, __VA_ARGS__)
@@ -521,13 +551,13 @@ inline Ret CallFnVariadic(uintptr_t address, Args... args)
     { FuncProxy_dtor##_clsName(_psdkSelf); PSDK_LIFETIME_RETURN(_psdkSelf); }
 
 #define DECL_NEWCALL(_clsName, _sym) \
-    static inline auto FuncProxy_opnew##_clsName = GetMainLibrarySymbol<_clsName*(*)(size_t size)>(PSDK_STRINGIFY(_sym)); \
+    static PSDK_FUNCTION(FuncProxy_opnew##_clsName, _sym, _clsName*(*)(size_t size)); \
     inline static _clsName* Instantiate(size_t size = sizeof(_clsName)) { return FuncProxy_opnew##_clsName(size); } \
     inline static void* operator new(size_t size) noexcept { return FuncProxy_opnew##_clsName(size); } \
     inline static void* operator new(size_t, void* memory) noexcept { return memory; }
     
 #define DECL_DLCALL(_clsName, _sym) \
-    static inline auto FuncProxy_opdel##_clsName = GetMainLibrarySymbol<void(*)(void* ptr)>(PSDK_STRINGIFY(_sym)); \
+    static PSDK_FUNCTION(FuncProxy_opdel##_clsName, _sym, void(*)(void* ptr)); \
     inline void DeInstantiate() { FuncProxy_opdel##_clsName(this); } \
     inline static void operator delete(void* ptr) noexcept { FuncProxy_opdel##_clsName(ptr); } \
     inline static void operator delete(void*, void*) noexcept {}
@@ -555,11 +585,11 @@ inline Ret CallFnVariadic(uintptr_t address, Args... args)
     }
 
 #define DECL_THISCALL_HEAD(_name, _sym, _ret, ...) \
-    static inline auto FuncProxy_##_name = GetMainLibrarySymbol<_ret(*)(ThisClass* VA_ARGS(__VA_ARGS__))>(PSDK_STRINGIFY(_sym)); \
+    static PSDK_FUNCTION(FuncProxy_##_name, _sym, _ret(*)(ThisClass* VA_ARGS(__VA_ARGS__))); \
     inline _ret _name(__VA_ARGS__) {
 
 #define DECL_THISCALL_NAMED_HEAD(_name, _alias, _sym, _ret, ...) \
-    static inline auto FuncProxy_##_name = GetMainLibrarySymbol<_ret(*)(ThisClass* VA_ARGS(__VA_ARGS__))>(PSDK_STRINGIFY(_sym)); \
+    static PSDK_FUNCTION(FuncProxy_##_name, _sym, _ret(*)(ThisClass* VA_ARGS(__VA_ARGS__))); \
     inline _ret _alias(__VA_ARGS__) {
 
 #define DECL_THISCALL_ADDR_HEAD(_name, _addr, _ret, ...) \
@@ -585,7 +615,7 @@ inline Ret CallFnVariadic(uintptr_t address, Args... args)
     DECL_THISCALL_TAIL(_name)
 
 #define DECL_THISCALL(_name, _sym, _ret, ...) \
-    static inline auto FuncProxy_##_name = GetMainLibrarySymbol<_ret(*)(ThisClass* VA_ARGS(__VA_ARGS__))>(PSDK_STRINGIFY(_sym)); \
+    static PSDK_FUNCTION(FuncProxy_##_name, _sym, _ret(*)(ThisClass* VA_ARGS(__VA_ARGS__))); \
     template<class... _PsdkArgs> \
     inline _ret _name(_PsdkArgs&&... _psdkArgs) { \
         return FuncProxy_##_name(this, std::forward<_PsdkArgs>(_psdkArgs)...); \
@@ -599,16 +629,16 @@ inline Ret CallFnVariadic(uintptr_t address, Args... args)
     }
 
 #define DECL_FASTCALL_SIMPLE(_name, _sym, _ret, ...) \
-    static inline auto _name = GetMainLibrarySymbol<_ret(*)(__VA_ARGS__)>(PSDK_STRINGIFY(_sym))
+    static PSDK_FUNCTION(_name, _sym, _ret(*)(__VA_ARGS__))
 
 #define DECL_FASTCALL_SIMPLE_PLT(_name, _addr, _ret, ...) \
-    static inline auto _name = (_ret(*)(__VA_ARGS__))(GetMainLibraryAddress() + _addr)
+    static PSDK_FUNCTION_OFFSET(_name, _addr, _ret(*)(__VA_ARGS__))
 
 #define DECL_FASTCALL_SIMPLE_GLO(_name, _sym, _ret, ...) \
-    inline auto _name = GetMainLibrarySymbol<_ret(*)(__VA_ARGS__)>(PSDK_STRINGIFY(_sym))
+    PSDK_FUNCTION(_name, _sym, _ret(*)(__VA_ARGS__))
 
 #define DECL_FASTCALL_SIMPLE_GLO_PLT(_name, _addr, _ret, ...) \
-    inline auto _name = (_ret(*)(__VA_ARGS__))(GetMainLibraryAddress() + _addr)
+    PSDK_FUNCTION_OFFSET(_name, _addr, _ret(*)(__VA_ARGS__))
 
 #define GET_THISCALL_ADDR(_clsName, _name) \
     ( (uintptr_t)( _clsName::FuncProxy_##_name ) )

@@ -171,7 +171,8 @@ ON_MOD_LOAD()
                 
                 if(!gMobileMenu.m_bDrawRadarOrMap)
                 {
-                    CWidget::SetScissor(CRect(0, 0, 0, 0));
+                    CRect rect(0, 0, 0, 0);
+                    CWidget::SetScissor(rect);
                 }
                 
                 gpsDistance += DistanceBetweenPoints(FindPlayerCoors(0), ThePaths.GetPathNode(resultNodes[0])->GetNodeCoors());

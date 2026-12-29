@@ -43,7 +43,7 @@ struct Touchscreen;
 struct cAudioManager;
 struct cMusicManager;
 
-struct Events
+template<class> struct PSDKEvents
 {
     // PC psdk events (they are slightly different from PC. Please keep that in mind!)
     EVENT_SYM(initRwEvent, bool, (), _ZN5CGame20InitialiseRenderWareEv);
@@ -166,5 +166,7 @@ struct Events
     EVENT_SYM_BEFORE(unmakeCurrentEvent, void, (), _Z22OS_ThreadUnmakeCurrentv);
     EVENT_SYM(applicationEvent, void, (OSEventType type, void* data), _Z19OS_ApplicationEvent11OSEventTypePv, 0, 1);
 };
+
+struct Events : PSDKEvents<void> {};
 
 #endif // __AML_PSDK_VCCALLEVENTS_H
