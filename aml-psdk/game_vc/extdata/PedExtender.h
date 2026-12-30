@@ -18,7 +18,7 @@ struct PedExtendersHandler : public ExtendersHandler<CPed>
         Events::initPoolsEvent.after += Allocate;
         Events::shutdownPoolsEvent.before += Clear;
         Events::pedCtorEvent.after += Constructor;
-        Events::pedDtorEvent.before += Destructor;
+        Events::pedDtorEvent.after += Destructor;
     }
 };
 

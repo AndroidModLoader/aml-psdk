@@ -20,8 +20,8 @@ struct ObjectExtendersHandler : public ExtendersHandler<CObject>
         Events::objectCtorEvent.after += Constructor;
         Events::objectModelCtorEvent.after += ConstructorWithModel;
         Events::objectDummyCtorEvent.after += ConstructorWithDummy;
-        Events::objectDtorEvent.before += Destructor;
-        Events::objectDeletingDtorEvent.before += Destructor;
+        Events::objectDtorEvent.after += Destructor;
+        Events::objectDeletingDtorEvent.after += Destructor;
     }
 
 private:

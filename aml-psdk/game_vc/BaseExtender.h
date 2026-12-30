@@ -78,6 +78,7 @@ private:
 };
 
 // Access extended data on the game thread. T(object) can run before derived members are initialized.
+// Read the entity in the destructor event's before phase. It may be gone by the time ~T() runs.
 template <typename T, typename Handler, typename Entity>
 struct EntityExtendedData : ExtenderInterface<Entity>
 {

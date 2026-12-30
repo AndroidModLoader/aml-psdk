@@ -18,7 +18,7 @@ struct VehicleExtendersHandler : public ExtendersHandler<CVehicle>
         Events::initPoolsEvent.after += Allocate;
         Events::shutdownPoolsEvent.before += Clear;
         Events::vehicleCtorEvent.after += Constructor;
-        Events::vehicleDtorEvent.before += Destructor;
+        Events::vehicleDtorEvent.after += Destructor;
     }
 };
 

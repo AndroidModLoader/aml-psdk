@@ -4,6 +4,7 @@
 #include <aml-psdk/game_vc/plugin.h>
 #include <aml-psdk/gta_base/Vector.h>
 #include "../base/ColModel.h"
+#include "../other/PlayerInfo.h"
 #include "Sector.h"
 
 struct CEntity;
@@ -44,6 +45,7 @@ DECL_CLASS(CWorld)
     DECL_FASTCALL_SIMPLE(ProcessVerticalLine, _ZN6CWorld19ProcessVerticalLineERK7CVectorfR9CColPointRP7CEntitybbbbbbP15CStoredCollPoly, bool, CVector const& start, float endZ, CColPoint& point, CEntity*& entity, bool buildings, bool vehicles, bool peds, bool objects, bool dummies, bool seeThrough, CStoredCollPoly* storedPoly);
 
     // STATIC values
+    DECL_OBJECT_ARRAY_PLT(CPlayerInfo, Players, BYBIT(0x3958A4, 0x579198));
     DECL_VALUE_PLT_U8(PlayerInFocus, BYBIT(0x394A44, 0x577578));
     DECL_VALUE_PLT_BOOL(bIncludeCarTyres, BYBIT(0x394EF4, 0x577E68));
     DECL_VALUE_PLT_BOOL(bIncludeDeadPeds, BYBIT(0x395E54, 0x579CD8));

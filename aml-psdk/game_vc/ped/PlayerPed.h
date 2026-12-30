@@ -138,8 +138,16 @@ DECL_CLASS_BASED(CPlayerPed, CPed)
     u8 m_nDrunkCountdown;
     bool m_bAdrenaline;
     bool m_bHasLockOnTarget;
-    bool m_bDrunkVisualsWearOff;
-    bool m_checkPlayerFlag;
+    union
+    {
+        bool m_bCanBeDamaged;
+        bool m_bDrunkVisualsWearOff;
+    };
+    union
+    {
+        bool m_bNoPosForMeleeAttack;
+        bool m_checkPlayerFlag;
+    };
     CVector m_vecSafePos[6];
     CPed* m_pPedAtSafePos[6];
     CPed* m_pCheckPlayers[6];

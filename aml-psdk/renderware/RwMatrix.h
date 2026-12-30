@@ -38,9 +38,16 @@ struct RwMatrixTolerance
 
 struct RQMatrix
 {
+    #ifdef GTAVC
+        DECL_OBJECT_PLT(RQMatrix, Identity, BYBIT(0x394360, 0x576828));
+    #elif defined(GTASA)
+        DECL_OBJECT_PLT(RQMatrix, Identity, BYBIT(0x678260, 0x84E4D8));
+    #endif
+
     union
     {
         float v[16];
+        float arr[16];
         struct
         {
             float f11, f21, f31, f41;
@@ -49,8 +56,9 @@ struct RQMatrix
             float f14, f24, f34, f44;
         };
     };
-    bool dirty; 
+    bool dirty;
 };
+CHECKSIZE(RQMatrix, 0x44, 0x44);
 
 DECL_FASTCALL_SIMPLE_GLO(RwMatrixChunkInfoRead, _Z21RwMatrixChunkInfoReadP8RwStreamP14rwStreamMatrixPi, RwMatrixChunkInfo*, RwStream *stream, RwMatrixChunkInfo *matrixChunkInfo, RwInt32 *bytesRead);
 DECL_FASTCALL_SIMPLE_GLO(RwMatrixCreate, _Z14RwMatrixCreatev, RwMatrix*);

@@ -15,6 +15,7 @@ struct RwV4d
 union RQVector
 {
     float v[4];
+    float arr[4];
     struct { float x, y, z, w; };
     struct { float r, g, b, a; };
 
@@ -27,7 +28,7 @@ union RQVector
         result.w = this->w * f;
         return result;
     }
-    inline RQVector operator*=(float f)
+    inline RQVector& operator*=(float f)
     {
         this->x *= f;
         this->y *= f;
@@ -56,6 +57,7 @@ struct RwPlane
 };
 
 CHECKSIZE(RwV4d, 0x10, 0x10);
+CHECKSIZE(RQVector, 0x10, 0x10);
 CHECKSIZE(RwSphere, 0x10, 0x10);
 CHECKSIZE(RwBBox, 0x18, 0x18);
 CHECKSIZE(RwPlane, 0x10, 0x10);

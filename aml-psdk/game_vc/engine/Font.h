@@ -5,6 +5,16 @@
 #include <aml-psdk/gta_base/RGBA.h>
 #include <aml-psdk/gta_base/Rect.h>
 
+enum eFontStyle : i16
+{
+    FONT_BANK,
+    FONT_STANDARD,
+    FONT_HEADING
+};
+
+DECL_FASTCALL_SIMPLE_GLO(AsciiToUnicode, _Z14AsciiToUnicodePKcPt, void, const char* text, u16* unicode);
+DECL_FASTCALL_SIMPLE_GLO(UnicodeToAscii, _Z14UnicodeToAsciiPt, char*, u16* text);
+
 DECL_CLASS(CFont)
     // STATIC functions
     DECL_FASTCALL_SIMPLE(Initialise, _ZN5CFont10InitialiseEv, void);

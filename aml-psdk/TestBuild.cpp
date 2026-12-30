@@ -27,6 +27,8 @@ MYMOD(net.psdk.mymod.guid, AML PSDK Template, 1.0, Author)
 #include <aml-psdk/renderware/RwStream.h>
 #include <aml-psdk/renderware/RwMatrix.h>
 #include <aml-psdk/renderware/RwRender.h>
+#include <aml-psdk/renderware/RenderQueue.h>
+#include <aml-psdk/game_sa/engine/RsGlobal.h>
 
 #include <aml-psdk/game_sa/base/Timer.h>
 #include <aml-psdk/game_sa/entity/PlayerPed.h>
