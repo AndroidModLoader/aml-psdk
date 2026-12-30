@@ -49,10 +49,8 @@ DECL_CLASS_VTABLE(CBaseModelInfo)
     DECL_THISCALL_SIMPLE(AddRef, _ZN14CBaseModelInfo6AddRefEv, void);
     DECL_THISCALL_SIMPLE(RemoveRef, _ZN14CBaseModelInfo9RemoveRefEv, void);
     DECL_THISCALL_SIMPLE(Init2dEffects, _ZN14CBaseModelInfo13Init2dEffectsEv, void);
-    DECL_THISCALL_HEAD(Get2dEffect, _ZN14CBaseModelInfo11Get2dEffectEi, C2dEffect*, i32 index)
-    DECL_THISCALL_TAIL(Get2dEffect, index)
-    DECL_THISCALL_HEAD(Add2dEffect, _ZN14CBaseModelInfo11Add2dEffectEP9C2dEffect, void, C2dEffect* effect)
-    DECL_THISCALL_TAIL(Add2dEffect, effect)
+    DECL_THISCALL_SIMPLE(Get2dEffect, _ZN14CBaseModelInfo11Get2dEffectEi, C2dEffect*, (i32 index), (index));
+    DECL_THISCALL_SIMPLE(Add2dEffect, _ZN14CBaseModelInfo11Add2dEffectEP9C2dEffect, void, (C2dEffect* effect), (effect));
 
     // Helper functions
     inline ModelInfoType GetModelType() const { return static_cast<ModelInfoType>(m_nType); }

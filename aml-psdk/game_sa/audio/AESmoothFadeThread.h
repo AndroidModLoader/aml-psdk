@@ -40,12 +40,9 @@ DECL_CLASS(CAESmoothFadeThread)
     DECL_THISCALL_SIMPLE(WaitForExit, _ZN19CAESmoothFadeThread11WaitForExitEv, void);
     DECL_THISCALL_SIMPLE(Start, _ZN19CAESmoothFadeThread5StartEv, void);
     DECL_THISCALL_SIMPLE(Stop, _ZN19CAESmoothFadeThread4StopEv, void);
-    DECL_THISCALL_HEAD(RequestFade, _ZN19CAESmoothFadeThread11RequestFadeEP9OALSourcefsb, bool, OALSource* source, float volume, i16 duration, bool stopAfterFade)
-    DECL_THISCALL_TAIL(RequestFade, source, volume, duration, stopAfterFade)
-    DECL_THISCALL_HEAD(CancelFade, _ZN19CAESmoothFadeThread10CancelFadeEP9OALSource, void, OALSource* source)
-    DECL_THISCALL_TAIL(CancelFade, source)
-    DECL_THISCALL_HEAD(SetBufferVolume, _ZN19CAESmoothFadeThread15SetBufferVolumeEP9OALSourcef, void, OALSource* source, float volume)
-    DECL_THISCALL_TAIL(SetBufferVolume, source, volume)
+    DECL_THISCALL_SIMPLE(RequestFade, _ZN19CAESmoothFadeThread11RequestFadeEP9OALSourcefsb, bool, (OALSource* source, float volume, i16 duration, bool stopAfterFade), (source, volume, duration, stopAfterFade));
+    DECL_THISCALL_SIMPLE(CancelFade, _ZN19CAESmoothFadeThread10CancelFadeEP9OALSource, void, (OALSource* source), (source));
+    DECL_THISCALL_SIMPLE(SetBufferVolume, _ZN19CAESmoothFadeThread15SetBufferVolumeEP9OALSourcef, void, (OALSource* source, float volume), (source, volume));
     DECL_THISCALL_SIMPLE(InitialiseRequestSlots, _ZN19CAESmoothFadeThread22InitialiseRequestSlotsEv, void);
     DECL_THISCALL_SIMPLE(Service, _ZN19CAESmoothFadeThread7ServiceEv, void);
 

@@ -13,26 +13,22 @@ DECL_CLASS(CDecisionMakerTypes)
     DECL_CTORCALL(CDecisionMakerTypes, _ZN19CDecisionMakerTypesC2Ev);
 
     // Member functions
-    DECL_THISCALL_HEAD(AddDecisionMaker, _ZN19CDecisionMakerTypes16AddDecisionMakerERK14CDecisionMakerhhi, i32,
-        CDecisionMaker const& decisionMaker, u8 type, b8 mission, i32 referenceIndex)
-    DECL_THISCALL_TAIL(AddDecisionMaker, decisionMaker, type, mission, referenceIndex)
-    DECL_THISCALL_HEAD(RemoveDecisionMaker, _ZN19CDecisionMakerTypes19RemoveDecisionMakerEi, void, i32 index)
-    DECL_THISCALL_TAIL(RemoveDecisionMaker, index)
-    DECL_THISCALL_HEAD(CopyDecisionMaker, _ZN19CDecisionMakerTypes17CopyDecisionMakerEiih, i32, i32 source, i32 destination, b8 mission)
-    DECL_THISCALL_TAIL(CopyDecisionMaker, source, destination, mission)
-    DECL_THISCALL_HEAD(FlushDecisionMakerEventResponse, _ZN19CDecisionMakerTypes31FlushDecisionMakerEventResponseEii, void, i32 index, i32 eventType)
-    DECL_THISCALL_TAIL(FlushDecisionMakerEventResponse, index, eventType)
-    DECL_THISCALL_HEAD(AddEventResponse, _ZN19CDecisionMakerTypes16AddEventResponseEiiiPfPi, void,
-        i32 index, i32 eventType, i32 taskType, float* probabilities, i32* flags)
-    DECL_THISCALL_TAIL(AddEventResponse, index, eventType, taskType, probabilities, flags)
+    DECL_THISCALL_SIMPLE(AddDecisionMaker, _ZN19CDecisionMakerTypes16AddDecisionMakerERK14CDecisionMakerhhi, i32,
+        (CDecisionMaker const& decisionMaker, u8 type, b8 mission, i32 referenceIndex),
+        (decisionMaker, type, mission, referenceIndex));
+    DECL_THISCALL_SIMPLE(RemoveDecisionMaker, _ZN19CDecisionMakerTypes19RemoveDecisionMakerEi, void, (i32 index), (index));
+    DECL_THISCALL_SIMPLE(CopyDecisionMaker, _ZN19CDecisionMakerTypes17CopyDecisionMakerEiih, i32, (i32 source, i32 destination, b8 mission), (source, destination, mission));
+    DECL_THISCALL_SIMPLE(FlushDecisionMakerEventResponse, _ZN19CDecisionMakerTypes31FlushDecisionMakerEventResponseEii, void, (i32 index, i32 eventType), (index, eventType));
+    DECL_THISCALL_SIMPLE(AddEventResponse, _ZN19CDecisionMakerTypes16AddEventResponseEiiiPfPi, void,
+        (i32 index, i32 eventType, i32 taskType, float* probabilities, i32* flags),
+        (index, eventType, taskType, probabilities, flags));
     DECL_THISCALL_NAMED_HEAD(MakeDecision1, MakeDecision, _ZNK19CDecisionMakerTypes12MakeDecisionERK4CPediibiiiibRsS3_, void,
         CPed const& ped, i32 eventType, i32 sourceType, bool inVehicle, i32 rejectTask1, i32 rejectTask2, i32 rejectTask3, i32 seekTask, bool groupDecision, i16& taskType, i16& facialTaskType)
     DECL_THISCALL_TAIL(MakeDecision1, ped, eventType, sourceType, inVehicle, rejectTask1, rejectTask2, rejectTask3, seekTask, groupDecision, taskType, facialTaskType)
     DECL_THISCALL_NAMED_HEAD(MakeDecision2, MakeDecision, _ZNK19CDecisionMakerTypes12MakeDecisionERK9CPedGroupiibiiii, i32,
         CPedGroup const& group, i32 eventType, i32 sourceType, bool inVehicle, i32 rejectTask1, i32 rejectTask2, i32 rejectTask3, i32 seekTask)
     DECL_THISCALL_TAIL(MakeDecision2, group, eventType, sourceType, inVehicle, rejectTask1, rejectTask2, rejectTask3, seekTask)
-    DECL_THISCALL_HEAD(HasResponse, _ZNK19CDecisionMakerTypes11HasResponseERK4CPedPKii, bool, CPed const& ped, i32 const* eventTypes, i32 numEvents)
-    DECL_THISCALL_TAIL(HasResponse, ped, eventTypes, numEvents)
+    DECL_THISCALL_SIMPLE(HasResponse, _ZNK19CDecisionMakerTypes11HasResponseERK4CPedPKii, bool, (CPed const& ped, i32 const* eventTypes, i32 numEvents), (ped, eventTypes, numEvents));
     DECL_THISCALL_NAMED_HEAD(LoadEventIndices1, LoadEventIndices, _ZN19CDecisionMakerTypes16LoadEventIndicesEv, void)
     DECL_THISCALL_TAIL(LoadEventIndices1)
     DECL_THISCALL_NAMED_HEAD(LoadEventIndices2, LoadEventIndices, _ZN19CDecisionMakerTypes16LoadEventIndicesEPiPKc, void, i32* indices, char const* filename)

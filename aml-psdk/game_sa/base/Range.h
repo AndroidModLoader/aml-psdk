@@ -11,11 +11,9 @@ DECL_CLASS(CRange2D)
     DECL_DTORCALL(CRange2D, _ZN8CRange2DD2Ev);
 
     // Member functions
-    DECL_THISCALL_HEAD(IsInRange, _ZN8CRange2D9IsInRangeE9CVector2D, bool, CVector2D point)
-    DECL_THISCALL_TAIL(IsInRange, point)
+    DECL_THISCALL_SIMPLE(IsInRange, _ZN8CRange2D9IsInRangeE9CVector2D, bool, (CVector2D point), (point));
     DECL_THISCALL_SIMPLE(GetRandomPointInRange, _ZN8CRange2D21GetRandomPointInRangeEv, CVector2D);
-    DECL_THISCALL_HEAD(DebugShowRange, _ZN8CRange2D14DebugShowRangeEfi, void, float z, i32 colour)
-    DECL_THISCALL_TAIL(DebugShowRange, z, colour)
+    DECL_THISCALL_SIMPLE(DebugShowRange, _ZN8CRange2D14DebugShowRangeEfi, void, (float z, i32 colour), (z, colour));
 
     inline void SetTopLeft(CVector2D point) { m_vec2DTopLeft = point; }
     inline CVector2D GetTopLeft() { return m_vec2DTopLeft; }
@@ -62,11 +60,9 @@ DECL_CLASS(CRange3D)
     DECL_CTORCALL_ARG_TAIL(topLeft, botRight)
 
     // Member functions
-    DECL_THISCALL_HEAD(IsInRange, _ZN8CRange3D9IsInRangeE7CVector, bool, CVector point)
-    DECL_THISCALL_TAIL(IsInRange, point)
+    DECL_THISCALL_SIMPLE(IsInRange, _ZN8CRange3D9IsInRangeE7CVector, bool, (CVector point), (point));
     DECL_THISCALL_SIMPLE(GetRandomPointInRange, _ZN8CRange3D21GetRandomPointInRangeEv, CVector);
-    DECL_THISCALL_HEAD(DebugShowRange, _ZN8CRange3D14DebugShowRangeEi, void, i32 colour)
-    DECL_THISCALL_TAIL(DebugShowRange, colour)
+    DECL_THISCALL_SIMPLE(DebugShowRange, _ZN8CRange3D14DebugShowRangeEi, void, (i32 colour), (colour));
 
     inline void SetTopLeft(CVector point) { m_vecTopLeft = point; }
     inline CVector GetTopLeft() { return m_vecTopLeft; }

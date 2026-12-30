@@ -25,10 +25,8 @@ DECL_CLASS(CMissionCleanup)
     // Member functions
     DECL_THISCALL_SIMPLE(Init, _ZN15CMissionCleanup4InitEv, void);
     DECL_THISCALL_SIMPLE(FindFree, _ZN15CMissionCleanup8FindFreeEv, cleanup_entity_struct*);
-    DECL_THISCALL_HEAD(AddEntityToList, _ZN15CMissionCleanup15AddEntityToListEih, void, i32 id, u8 type)
-    DECL_THISCALL_TAIL(AddEntityToList, id, type)
-    DECL_THISCALL_HEAD(RemoveEntityFromList, _ZN15CMissionCleanup20RemoveEntityFromListEih, void, i32 id, u8 type)
-    DECL_THISCALL_TAIL(RemoveEntityFromList, id, type)
+    DECL_THISCALL_SIMPLE(AddEntityToList, _ZN15CMissionCleanup15AddEntityToListEih, void, (i32 id, u8 type), (id, type));
+    DECL_THISCALL_SIMPLE(RemoveEntityFromList, _ZN15CMissionCleanup20RemoveEntityFromListEih, void, (i32 id, u8 type), (id, type));
     DECL_THISCALL_SIMPLE(Process, _ZN15CMissionCleanup7ProcessEv, void);
     DECL_THISCALL_SIMPLE(CheckIfCollisionHasLoadedForMissionObjects, _ZN15CMissionCleanup42CheckIfCollisionHasLoadedForMissionObjectsEv, void);
 

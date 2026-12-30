@@ -57,23 +57,17 @@ DECL_CLASS_BASED(CVehicleModelInfo, CClumpModelInfo)
     DECL_FASTCALL_SIMPLE(SetEnvironmentMapCB2, _ZN17CVehicleModelInfo19SetEnvironmentMapCBEP10RpMaterialPv, RpMaterial*, RpMaterial* object, void* data);
 
     // Member functions
-    DECL_THISCALL_HEAD(AddXtraAtomics, _ZN17CVehicleModelInfo14AddXtraAtomicsEP7RpClump, void, RpClump* clump)
-    DECL_THISCALL_TAIL(AddXtraAtomics, clump)
+    DECL_THISCALL_SIMPLE(AddXtraAtomics, _ZN17CVehicleModelInfo14AddXtraAtomicsEP7RpClump, void, (RpClump* clump), (clump));
     DECL_THISCALL_SIMPLE(SetAtomicRenderCallbacks, _ZN17CVehicleModelInfo24SetAtomicRenderCallbacksEv, void);
-    DECL_THISCALL_HEAD(SetVehicleComponentFlags, _ZN17CVehicleModelInfo24SetVehicleComponentFlagsEP7RwFramej, void, RwFrame* frame, u32 flags)
-    DECL_THISCALL_TAIL(SetVehicleComponentFlags, frame, flags)
+    DECL_THISCALL_SIMPLE(SetVehicleComponentFlags, _ZN17CVehicleModelInfo24SetVehicleComponentFlagsEP7RwFramej, void, (RwFrame* frame, u32 flags), (frame, flags));
     DECL_THISCALL_SIMPLE(PreprocessHierarchy, _ZN17CVehicleModelInfo19PreprocessHierarchyEv, void);
-    DECL_THISCALL_HEAD(GetWheelPosn, _ZN17CVehicleModelInfo12GetWheelPosnEiR7CVector, void, i32 wheel, CVector& position)
-    DECL_THISCALL_TAIL(GetWheelPosn, wheel, position)
+    DECL_THISCALL_SIMPLE(GetWheelPosn, _ZN17CVehicleModelInfo12GetWheelPosnEiR7CVector, void, (i32 wheel, CVector& position), (wheel, position));
     DECL_THISCALL_SIMPLE(ChooseComponent, _ZN17CVehicleModelInfo15ChooseComponentEv, i32);
     DECL_THISCALL_SIMPLE(ChooseSecondComponent, _ZN17CVehicleModelInfo21ChooseSecondComponentEv, i32);
     DECL_THISCALL_SIMPLE(FindEditableMaterialList, _ZN17CVehicleModelInfo24FindEditableMaterialListEv, void);
-    DECL_THISCALL_HEAD(SetVehicleColour, _ZN17CVehicleModelInfo16SetVehicleColourEhh, void, u8 primary, u8 secondary)
-    DECL_THISCALL_TAIL(SetVehicleColour, primary, secondary)
-    DECL_THISCALL_HEAD(ChooseVehicleColour, _ZN17CVehicleModelInfo19ChooseVehicleColourERhS0_, void, u8& primary, u8& secondary)
-    DECL_THISCALL_TAIL(ChooseVehicleColour, primary, secondary)
-    DECL_THISCALL_HEAD(AvoidSameVehicleColour, _ZN17CVehicleModelInfo22AvoidSameVehicleColourEPhS0_, void, u8* primary, u8* secondary)
-    DECL_THISCALL_TAIL(AvoidSameVehicleColour, primary, secondary)
+    DECL_THISCALL_SIMPLE(SetVehicleColour, _ZN17CVehicleModelInfo16SetVehicleColourEhh, void, (u8 primary, u8 secondary), (primary, secondary));
+    DECL_THISCALL_SIMPLE(ChooseVehicleColour, _ZN17CVehicleModelInfo19ChooseVehicleColourERhS0_, void, (u8& primary, u8& secondary), (primary, secondary));
+    DECL_THISCALL_SIMPLE(AvoidSameVehicleColour, _ZN17CVehicleModelInfo22AvoidSameVehicleColourEPhS0_, void, (u8* primary, u8* secondary), (primary, secondary));
     DECL_THISCALL_SIMPLE(SetEnvironmentMap, _ZN17CVehicleModelInfo17SetEnvironmentMapEv, void);
 
     // STATIC values
@@ -93,10 +87,10 @@ DECL_CLASS_BASED(CVehicleModelInfo, CClumpModelInfo)
     i16 m_nWheelModelIndex;
     i16 m_nHandlingId;
     u8 m_nNumDoors;
-    u8 m_nVehicleClass;
-    u8 m_nLvl;
-    u8 m_nNumExtras;
-    u16 m_nFrq;
+    i8 m_nVehicleClass;
+    i8 m_nLvl;
+    i8 m_nNumExtras;
+    i16 m_nFrq;
     CVector m_avDummyPos[5];
     union
     {

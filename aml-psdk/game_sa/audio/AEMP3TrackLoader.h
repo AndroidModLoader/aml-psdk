@@ -27,8 +27,7 @@ DECL_CLASS(CAEMP3TrackLoader)
     DECL_DTORCALL(CAEMP3TrackLoader, _ZN17CAEMP3TrackLoaderD2Ev);
 
     // Member functions
-    DECL_THISCALL_HEAD(GetDataStream, _ZN17CAEMP3TrackLoader13GetDataStreamEj, CAEDataStream*, u32 trackId)
-    DECL_THISCALL_TAIL(GetDataStream, trackId)
+    DECL_THISCALL_SIMPLE(GetDataStream, _ZN17CAEMP3TrackLoader13GetDataStreamEj, CAEDataStream*, (u32 trackId), (trackId));
     DECL_THISCALL_SIMPLE(Initialise, _ZN17CAEMP3TrackLoader10InitialiseEv, bool);
     DECL_THISCALL_SIMPLE(LoadTrackLookupTable, _ZN17CAEMP3TrackLoader20LoadTrackLookupTableEv, bool);
     DECL_THISCALL_SIMPLE(LoadStreamPackTable, _ZN17CAEMP3TrackLoader19LoadStreamPackTableEv, bool);

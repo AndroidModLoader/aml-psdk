@@ -62,32 +62,20 @@ DECL_CLASS(CAnimBlendAssociation)
     DECL_THISCALL_TAIL(Init2, source)
     DECL_THISCALL_NAMED_HEAD(Init3, Init, _ZN21CAnimBlendAssociation4InitER27CAnimBlendStaticAssociation, void, CAnimBlendStaticAssociation& source)
     DECL_THISCALL_TAIL(Init3, source)
-    DECL_THISCALL_HEAD(AllocateAnimBlendNodeArray, _ZN21CAnimBlendAssociation26AllocateAnimBlendNodeArrayEi, void, i32 numNodes)
-    DECL_THISCALL_TAIL(AllocateAnimBlendNodeArray, numNodes)
+    DECL_THISCALL_SIMPLE(AllocateAnimBlendNodeArray, _ZN21CAnimBlendAssociation26AllocateAnimBlendNodeArrayEi, void, (i32 numNodes), (numNodes));
     DECL_THISCALL_SIMPLE(FreeAnimBlendNodeArray, _ZN21CAnimBlendAssociation22FreeAnimBlendNodeArrayEv, void);
     DECL_THISCALL_SIMPLE(ReferenceAnimBlock, _ZN21CAnimBlendAssociation18ReferenceAnimBlockEv, void);
-    DECL_THISCALL_HEAD(SetCurrentTime, _ZN21CAnimBlendAssociation14SetCurrentTimeEf, void, float time)
-    DECL_THISCALL_TAIL(SetCurrentTime, time)
-    DECL_THISCALL_HEAD(SyncAnimation, _ZN21CAnimBlendAssociation13SyncAnimationEPS_, void, CAnimBlendAssociation* association)
-    DECL_THISCALL_TAIL(SyncAnimation, association)
-    DECL_THISCALL_HEAD(GetNode, _ZN21CAnimBlendAssociation7GetNodeEi, CAnimBlendNode*, i32 nodeIndex)
-    DECL_THISCALL_TAIL(GetNode, nodeIndex)
-    DECL_THISCALL_HEAD(SetBlend, _ZN21CAnimBlendAssociation8SetBlendEff, void, float blendAmount, float blendDelta)
-    DECL_THISCALL_TAIL(SetBlend, blendAmount, blendDelta)
-    DECL_THISCALL_HEAD(SetBlendTo, _ZN21CAnimBlendAssociation10SetBlendToEff, void, float blendAmount, float blendDelta)
-    DECL_THISCALL_TAIL(SetBlendTo, blendAmount, blendDelta)
-    DECL_THISCALL_HEAD(Start, _ZN21CAnimBlendAssociation5StartEf, void, float time)
-    DECL_THISCALL_TAIL(Start, time)
-    DECL_THISCALL_HEAD(UpdateBlend, _ZN21CAnimBlendAssociation11UpdateBlendEf, bool, float blendDeltaMult)
-    DECL_THISCALL_TAIL(UpdateBlend, blendDeltaMult)
-    DECL_THISCALL_HEAD(UpdateTime, _ZN21CAnimBlendAssociation10UpdateTimeEff, bool, float unused1, float unused2)
-    DECL_THISCALL_TAIL(UpdateTime, unused1, unused2)
-    DECL_THISCALL_HEAD(UpdateTimeStep, _ZN21CAnimBlendAssociation14UpdateTimeStepEff, void, float speedMult, float timeMult)
-    DECL_THISCALL_TAIL(UpdateTimeStep, speedMult, timeMult)
-    DECL_THISCALL_HEAD(SetFinishCallback, _ZN21CAnimBlendAssociation17SetFinishCallbackEPFvPS_PvES1_, void, AnimBlendCallback callback, void* data)
-    DECL_THISCALL_TAIL(SetFinishCallback, callback, data)
-    DECL_THISCALL_HEAD(SetDeleteCallback, _ZN21CAnimBlendAssociation17SetDeleteCallbackEPFvPS_PvES1_, void, AnimBlendCallback callback, void* data)
-    DECL_THISCALL_TAIL(SetDeleteCallback, callback, data)
+    DECL_THISCALL_SIMPLE(SetCurrentTime, _ZN21CAnimBlendAssociation14SetCurrentTimeEf, void, (float time), (time));
+    DECL_THISCALL_SIMPLE(SyncAnimation, _ZN21CAnimBlendAssociation13SyncAnimationEPS_, void, (CAnimBlendAssociation* association), (association));
+    DECL_THISCALL_SIMPLE(GetNode, _ZN21CAnimBlendAssociation7GetNodeEi, CAnimBlendNode*, (i32 nodeIndex), (nodeIndex));
+    DECL_THISCALL_SIMPLE(SetBlend, _ZN21CAnimBlendAssociation8SetBlendEff, void, (float blendAmount, float blendDelta), (blendAmount, blendDelta));
+    DECL_THISCALL_SIMPLE(SetBlendTo, _ZN21CAnimBlendAssociation10SetBlendToEff, void, (float blendAmount, float blendDelta), (blendAmount, blendDelta));
+    DECL_THISCALL_SIMPLE(Start, _ZN21CAnimBlendAssociation5StartEf, void, (float time), (time));
+    DECL_THISCALL_SIMPLE(UpdateBlend, _ZN21CAnimBlendAssociation11UpdateBlendEf, bool, (float blendDeltaMult), (blendDeltaMult));
+    DECL_THISCALL_SIMPLE(UpdateTime, _ZN21CAnimBlendAssociation10UpdateTimeEff, bool, (float unused1, float unused2), (unused1, unused2));
+    DECL_THISCALL_SIMPLE(UpdateTimeStep, _ZN21CAnimBlendAssociation14UpdateTimeStepEff, void, (float speedMult, float timeMult), (speedMult, timeMult));
+    DECL_THISCALL_SIMPLE(SetFinishCallback, _ZN21CAnimBlendAssociation17SetFinishCallbackEPFvPS_PvES1_, void, (AnimBlendCallback callback, void* data), (callback, data));
+    DECL_THISCALL_SIMPLE(SetDeleteCallback, _ZN21CAnimBlendAssociation17SetDeleteCallbackEPFvPS_PvES1_, void, (AnimBlendCallback callback, void* data), (callback, data));
 
     // Member values
     void *vtable;

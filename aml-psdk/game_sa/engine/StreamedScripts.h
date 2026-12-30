@@ -28,24 +28,15 @@ DECL_CLASS(CStreamedScripts)
     DECL_THISCALL_SIMPLE(ReInitialise, _ZN16CStreamedScripts12ReInitialiseEv, void);
     DECL_THISCALL_SIMPLE(ReadStreamedScriptData, _ZN16CStreamedScripts22ReadStreamedScriptDataEv, void);
 
-    DECL_THISCALL_HEAD(RegisterScript, _ZN16CStreamedScripts14RegisterScriptEPKc, i32, const char* scriptName)
-    DECL_THISCALL_TAIL(RegisterScript, scriptName)
-    DECL_THISCALL_HEAD(FindStreamedScript, _ZN16CStreamedScripts18FindStreamedScriptEPKc, i32, const char* scriptName)
-    DECL_THISCALL_TAIL(FindStreamedScript, scriptName)
-    DECL_THISCALL_HEAD(FindStreamedScriptQuiet, _ZN16CStreamedScripts23FindStreamedScriptQuietEPKc, i32, const char* scriptName)
-    DECL_THISCALL_TAIL(FindStreamedScriptQuiet, scriptName)
-    DECL_THISCALL_HEAD(GetProperIndexFromIndexUsedByScript, _ZN16CStreamedScripts35GetProperIndexFromIndexUsedByScriptEs, i16, i16 scmIndex)
-    DECL_THISCALL_TAIL(GetProperIndexFromIndexUsedByScript, scmIndex)
-    DECL_THISCALL_HEAD(LoadStreamedScript, _ZN16CStreamedScripts18LoadStreamedScriptEP8RwStreami, bool, RwStream* stream, i32 index)
-    DECL_THISCALL_TAIL(LoadStreamedScript, stream, index)
-    DECL_THISCALL_HEAD(StartNewStreamedScript, _ZN16CStreamedScripts22StartNewStreamedScriptEi, CRunningScript*, i32 index)
-    DECL_THISCALL_TAIL(StartNewStreamedScript, index)
-    DECL_THISCALL_HEAD(RemoveStreamedScriptFromMemory, _ZN16CStreamedScripts30RemoveStreamedScriptFromMemoryEi, void, i32 index)
-    DECL_THISCALL_TAIL(RemoveStreamedScriptFromMemory, index)
-    DECL_THISCALL_HEAD(GetStreamedScriptFilename, _ZN16CStreamedScripts25GetStreamedScriptFilenameEt, const char*, u16 index)
-    DECL_THISCALL_TAIL(GetStreamedScriptFilename, index)
-    DECL_THISCALL_HEAD(GetStreamedScriptWithThisStartAddress, _ZN16CStreamedScripts37GetStreamedScriptWithThisStartAddressEPh, i32, u8* dataPtr)
-    DECL_THISCALL_TAIL(GetStreamedScriptWithThisStartAddress, dataPtr)
+    DECL_THISCALL_SIMPLE(RegisterScript, _ZN16CStreamedScripts14RegisterScriptEPKc, i32, (const char* scriptName), (scriptName));
+    DECL_THISCALL_SIMPLE(FindStreamedScript, _ZN16CStreamedScripts18FindStreamedScriptEPKc, i32, (const char* scriptName), (scriptName));
+    DECL_THISCALL_SIMPLE(FindStreamedScriptQuiet, _ZN16CStreamedScripts23FindStreamedScriptQuietEPKc, i32, (const char* scriptName), (scriptName));
+    DECL_THISCALL_SIMPLE(GetProperIndexFromIndexUsedByScript, _ZN16CStreamedScripts35GetProperIndexFromIndexUsedByScriptEs, i16, (i16 scmIndex), (scmIndex));
+    DECL_THISCALL_SIMPLE(LoadStreamedScript, _ZN16CStreamedScripts18LoadStreamedScriptEP8RwStreami, bool, (RwStream* stream, i32 index), (stream, index));
+    DECL_THISCALL_SIMPLE(StartNewStreamedScript, _ZN16CStreamedScripts22StartNewStreamedScriptEi, CRunningScript*, (i32 index), (index));
+    DECL_THISCALL_SIMPLE(RemoveStreamedScriptFromMemory, _ZN16CStreamedScripts30RemoveStreamedScriptFromMemoryEi, void, (i32 index), (index));
+    DECL_THISCALL_SIMPLE(GetStreamedScriptFilename, _ZN16CStreamedScripts25GetStreamedScriptFilenameEt, const char*, (u16 index), (index));
+    DECL_THISCALL_SIMPLE(GetStreamedScriptWithThisStartAddress, _ZN16CStreamedScripts37GetStreamedScriptWithThisStartAddressEPh, i32, (u8* dataPtr), (dataPtr));
 
     inline u16 GetNumberOfStreamedScripts() { return m_nCountOfScripts; }
 

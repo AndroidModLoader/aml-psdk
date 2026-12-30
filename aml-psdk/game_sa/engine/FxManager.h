@@ -22,8 +22,7 @@ DECL_CLASS(FxMemoryPool_c)
     DECL_THISCALL_SIMPLE(Reset, _ZN14FxMemoryPool_c5ResetEv, void);
     DECL_THISCALL_SIMPLE(Optimise, _ZN14FxMemoryPool_c8OptimiseEv, void);
     
-    DECL_THISCALL_HEAD(GetMem, _ZN14FxMemoryPool_c6GetMemEii, u8*, i32 numBytes, i32 alignment)
-    DECL_THISCALL_TAIL(GetMem, numBytes, alignment)
+    DECL_THISCALL_SIMPLE(GetMem, _ZN14FxMemoryPool_c6GetMemEii, u8*, (i32 numBytes, i32 alignment), (numBytes, alignment));
 
     // Member values
     unsigned char *data;
@@ -45,17 +44,13 @@ DECL_CLASS(FxManager_c)
     DECL_THISCALL_SIMPLE(FxRwMatrixCreate, _ZN11FxManager_c16FxRwMatrixCreateEv, RwMatrix*);
     DECL_THISCALL_SIMPLE(FreeUpParticle, _ZN11FxManager_c14FreeUpParticleEv, void);
     
-    DECL_THISCALL_HEAD(CalcFrustumInfo, _ZN11FxManager_c15CalcFrustumInfoEP8RwCamera, void, RwCamera *camPtr)
-    DECL_THISCALL_TAIL(CalcFrustumInfo, camPtr)
+    DECL_THISCALL_SIMPLE(CalcFrustumInfo, _ZN11FxManager_c15CalcFrustumInfoEP8RwCamera, void, (RwCamera *camPtr), (camPtr));
     
-    DECL_THISCALL_HEAD(Update, _ZN11FxManager_c6UpdateEP8RwCameraf, void, RwCamera *camPtr, float deltaTime)
-    DECL_THISCALL_TAIL(Update, camPtr, deltaTime)
+    DECL_THISCALL_SIMPLE(Update, _ZN11FxManager_c6UpdateEP8RwCameraf, void, (RwCamera *camPtr, float deltaTime), (camPtr, deltaTime));
     
-    DECL_THISCALL_HEAD(DestroyFxSystem, _ZN11FxManager_c15DestroyFxSystemEP10FxSystem_c, void, FxSystem_c *fxSysPtr)
-    DECL_THISCALL_TAIL(DestroyFxSystem, fxSysPtr)
+    DECL_THISCALL_SIMPLE(DestroyFxSystem, _ZN11FxManager_c15DestroyFxSystemEP10FxSystem_c, void, (FxSystem_c *fxSysPtr), (fxSysPtr));
     
-    DECL_THISCALL_HEAD(Render, _ZN11FxManager_c6RenderEP8RwCamerah, void, RwCamera *camPtr, u8 doHeatHaze)
-    DECL_THISCALL_TAIL(Render, camPtr, doHeatHaze)
+    DECL_THISCALL_SIMPLE(Render, _ZN11FxManager_c6RenderEP8RwCamerah, void, (RwCamera *camPtr, u8 doHeatHaze), (camPtr, doHeatHaze));
     
     DECL_THISCALL_NAMED_HEAD(CreateFxSystem1, CreateFxSystem, _ZN11FxManager_c14CreateFxSystemEPcP11RwMatrixTagS2_h, FxSystem_c*, char *bpName, RwMatrix *offsetMat, RwMatrix *parentMat, u8 forceCreation)
     DECL_THISCALL_TAIL(CreateFxSystem1, bpName, offsetMat, parentMat, forceCreation)
@@ -63,8 +58,7 @@ DECL_CLASS(FxManager_c)
     DECL_THISCALL_NAMED_HEAD(CreateFxSystem2, CreateFxSystem, _ZN11FxManager_c14CreateFxSystemEP12FxSystemBP_cP11RwMatrixTagS3_h, FxSystem_c*, FxSystemBP_c *fxSysBPPtr, RwMatrix *offsetMat, RwMatrix *parentMat, u8 forceCreation)
     DECL_THISCALL_TAIL(CreateFxSystem2, fxSysBPPtr, offsetMat, parentMat, forceCreation)
     
-    DECL_THISCALL_HEAD(FindFxSystem, _ZN11FxManager_c14FindFxSystemBPEPc, FxSystemBP_c*, char *name)
-    DECL_THISCALL_TAIL(FindFxSystem, name)
+    DECL_THISCALL_SIMPLE(FindFxSystem, _ZN11FxManager_c14FindFxSystemBPEPc, FxSystemBP_c*, (char *name), (name));
     
     DECL_THISCALL_NAMED_HEAD(CreateFxSystem3, CreateFxSystem, _ZN11FxManager_c14CreateFxSystemEPcP5RwV3dP11RwMatrixTagh, FxSystem_c*, char *bpName, RwV3d *offsetPos, RwMatrix *parentMat, u8 forceCreation)
     DECL_THISCALL_TAIL(CreateFxSystem3, bpName, offsetPos, parentMat, forceCreation)
@@ -72,26 +66,19 @@ DECL_CLASS(FxManager_c)
     DECL_THISCALL_NAMED_HEAD(CreateFxSystem4, CreateFxSystem, _ZN11FxManager_c14CreateFxSystemEP12FxSystemBP_cP5RwV3dP11RwMatrixTagh, FxSystem_c*, FxSystemBP_c *fxSysBPPtr, RwV3d *offsetPos, RwMatrix *parentMat, u8 forceCreation)
     DECL_THISCALL_TAIL(CreateFxSystem4, fxSysBPPtr, offsetPos, parentMat, forceCreation)
     
-    DECL_THISCALL_HEAD(ShouldCreate, _ZN11FxManager_c12ShouldCreateEP12FxSystemBP_cP11RwMatrixTagS3_h, u8, FxSystemBP_c *fxSysBPPtr, RwMatrix *offsetMat, RwMatrix *parentMat, u8 forceCreation)
-    DECL_THISCALL_TAIL(ShouldCreate, fxSysBPPtr, offsetMat, parentMat, forceCreation)
+    DECL_THISCALL_SIMPLE(ShouldCreate, _ZN11FxManager_c12ShouldCreateEP12FxSystemBP_cP11RwMatrixTagS3_h, u8, (FxSystemBP_c *fxSysBPPtr, RwMatrix *offsetMat, RwMatrix *parentMat, u8 forceCreation), (fxSysBPPtr, offsetMat, parentMat, forceCreation));
     
-    DECL_THISCALL_HEAD(FxRwMatrixDestroy, _ZN11FxManager_c17FxRwMatrixDestroyEP11RwMatrixTag, void, RwMatrix *pTempMatrix)
-    DECL_THISCALL_TAIL(FxRwMatrixDestroy, pTempMatrix)
+    DECL_THISCALL_SIMPLE(FxRwMatrixDestroy, _ZN11FxManager_c17FxRwMatrixDestroyEP11RwMatrixTag, void, (RwMatrix *pTempMatrix), (pTempMatrix));
     
-    DECL_THISCALL_HEAD(ReturnParticle, _ZN11FxManager_c14ReturnParticleEP14FxEmitterPrt_c, void, FxEmitterPrt_c *prtPtr)
-    DECL_THISCALL_TAIL(ReturnParticle, prtPtr)
+    DECL_THISCALL_SIMPLE(ReturnParticle, _ZN11FxManager_c14ReturnParticleEP14FxEmitterPrt_c, void, (FxEmitterPrt_c *prtPtr), (prtPtr));
     
-    DECL_THISCALL_HEAD(GetParticle, _ZN11FxManager_c11GetParticleEa, Particle_c*, i8 primType)
-    DECL_THISCALL_TAIL(GetParticle, primType)
+    DECL_THISCALL_SIMPLE(GetParticle, _ZN11FxManager_c11GetParticleEa, Particle_c*, (i8 primType), (primType));
     
-    DECL_THISCALL_HEAD(SetWindData, _ZN11FxManager_c11SetWindDataEP5RwV3dPf, void, RwV3d *dir, float *strength)
-    DECL_THISCALL_TAIL(SetWindData, dir, strength)
+    DECL_THISCALL_SIMPLE(SetWindData, _ZN11FxManager_c11SetWindDataEP5RwV3dPf, void, (RwV3d *dir, float *strength), (dir, strength));
     
-    DECL_THISCALL_HEAD(LoadFxProject, _ZN11FxManager_c13LoadFxProjectEPc, u8, char *filename)
-    DECL_THISCALL_TAIL(LoadFxProject, filename)
+    DECL_THISCALL_SIMPLE(LoadFxProject, _ZN11FxManager_c13LoadFxProjectEPc, u8, (char *filename), (filename));
     
-    DECL_THISCALL_HEAD(LoadFxSystemBP, BYBIT(_ZN11FxManager_c14LoadFxSystemBPEPcj ,_ZN11FxManager_c14LoadFxSystemBPEPcy), FxSystemBP_c*, char *filename, FILESTREAM fileId)
-    DECL_THISCALL_TAIL(LoadFxSystemBP, filename, fileId)
+    DECL_THISCALL_SIMPLE(LoadFxSystemBP, BYBIT(_ZN11FxManager_c14LoadFxSystemBPEPcj ,_ZN11FxManager_c14LoadFxSystemBPEPcy), FxSystemBP_c*, (char *filename, FILESTREAM fileId), (filename, fileId));
 
     // Member values
     TList_c<FxSystemBP_c>   m_fxSystemBPList;

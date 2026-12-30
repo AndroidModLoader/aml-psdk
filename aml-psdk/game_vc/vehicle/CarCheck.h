@@ -16,18 +16,14 @@ CHECKSIZE(upsidedown_car_data, 0x8, 0x8);
 DECL_CLASS(CUpsideDownCarCheck)
     // Member functions
     DECL_THISCALL_SIMPLE(Init, _ZN19CUpsideDownCarCheck4InitEv, void);
-    DECL_THISCALL_HEAD(IsCarUpsideDown, _ZN19CUpsideDownCarCheck15IsCarUpsideDownEi, bool, i32 handle)
-    DECL_THISCALL_TAIL(IsCarUpsideDown, handle)
+    DECL_THISCALL_SIMPLE(IsCarUpsideDown, _ZN19CUpsideDownCarCheck15IsCarUpsideDownEi, bool, (i32 handle), (handle));
     DECL_THISCALL_NAMED_HEAD(IsCarUpsideDown1, IsCarUpsideDown, _ZN19CUpsideDownCarCheck15IsCarUpsideDownEP8CVehicle, bool, CVehicle* vehicle)
     DECL_THISCALL_TAIL(IsCarUpsideDown1, vehicle)
     DECL_THISCALL_SIMPLE(UpdateTimers, _ZN19CUpsideDownCarCheck12UpdateTimersEv, void);
     DECL_THISCALL_SIMPLE(AreAnyCarsUpsideDown, _ZN19CUpsideDownCarCheck20AreAnyCarsUpsideDownEv, bool);
-    DECL_THISCALL_HEAD(AddCarToCheck, _ZN19CUpsideDownCarCheck13AddCarToCheckEi, void, i32 handle)
-    DECL_THISCALL_TAIL(AddCarToCheck, handle)
-    DECL_THISCALL_HEAD(RemoveCarFromCheck, _ZN19CUpsideDownCarCheck18RemoveCarFromCheckEi, void, i32 handle)
-    DECL_THISCALL_TAIL(RemoveCarFromCheck, handle)
-    DECL_THISCALL_HEAD(HasCarBeenUpsideDownForAWhile, _ZN19CUpsideDownCarCheck29HasCarBeenUpsideDownForAWhileEi, bool, i32 handle)
-    DECL_THISCALL_TAIL(HasCarBeenUpsideDownForAWhile, handle)
+    DECL_THISCALL_SIMPLE(AddCarToCheck, _ZN19CUpsideDownCarCheck13AddCarToCheckEi, void, (i32 handle), (handle));
+    DECL_THISCALL_SIMPLE(RemoveCarFromCheck, _ZN19CUpsideDownCarCheck18RemoveCarFromCheckEi, void, (i32 handle), (handle));
+    DECL_THISCALL_SIMPLE(HasCarBeenUpsideDownForAWhile, _ZN19CUpsideDownCarCheck29HasCarBeenUpsideDownForAWhileEi, bool, (i32 handle), (handle));
 
     // Member values
     upsidedown_car_data m_sCars[6];
@@ -49,12 +45,9 @@ DECL_CLASS(CStuckCarCheck)
     // Member functions
     DECL_THISCALL_SIMPLE(Init, _ZN14CStuckCarCheck4InitEv, void);
     DECL_THISCALL_SIMPLE(Process, _ZN14CStuckCarCheck7ProcessEv, void);
-    DECL_THISCALL_HEAD(AddCarToCheck, _ZN14CStuckCarCheck13AddCarToCheckEifj, void, i32 handle, float radius, u32 time)
-    DECL_THISCALL_TAIL(AddCarToCheck, handle, radius, time)
-    DECL_THISCALL_HEAD(RemoveCarFromCheck, _ZN14CStuckCarCheck18RemoveCarFromCheckEi, void, i32 handle)
-    DECL_THISCALL_TAIL(RemoveCarFromCheck, handle)
-    DECL_THISCALL_HEAD(HasCarBeenStuckForAWhile, _ZN14CStuckCarCheck24HasCarBeenStuckForAWhileEi, bool, i32 handle)
-    DECL_THISCALL_TAIL(HasCarBeenStuckForAWhile, handle)
+    DECL_THISCALL_SIMPLE(AddCarToCheck, _ZN14CStuckCarCheck13AddCarToCheckEifj, void, (i32 handle, float radius, u32 time), (handle, radius, time));
+    DECL_THISCALL_SIMPLE(RemoveCarFromCheck, _ZN14CStuckCarCheck18RemoveCarFromCheckEi, void, (i32 handle), (handle));
+    DECL_THISCALL_SIMPLE(HasCarBeenStuckForAWhile, _ZN14CStuckCarCheck24HasCarBeenStuckForAWhileEi, bool, (i32 handle), (handle));
 
     // Member values
     stuck_car_data m_sCars[16];

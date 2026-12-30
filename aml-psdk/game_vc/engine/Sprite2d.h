@@ -76,17 +76,13 @@ DECL_CLASS(CSprite2d)
     // Member functions
     DECL_THISCALL_SIMPLE(Delete, _ZN9CSprite2d6DeleteEv, void);
     DECL_THISCALL_SIMPLE(SetRenderState, _ZN9CSprite2d14SetRenderStateEv, void);
-    DECL_THISCALL_HEAD(SetTexture, _ZN9CSprite2d10SetTextureEPc, void, const char* filename)
-    DECL_THISCALL_TAIL(SetTexture, filename)
+    DECL_THISCALL_SIMPLE(SetTexture, _ZN9CSprite2d10SetTextureEPc, void, (const char* filename), (filename));
     DECL_THISCALL_NAMED_HEAD(SetTexture1, SetTexture, _ZN9CSprite2d10SetTextureEPcS0_, void, const char* filename, const char* mask)
     DECL_THISCALL_TAIL(SetTexture1, filename, mask)
-    DECL_THISCALL_HEAD(SetAddressing, _ZN9CSprite2d13SetAddressingE20RwTextureAddressMode, RwTexture*, RwTextureAddressMode mode)
-    DECL_THISCALL_TAIL(SetAddressing, mode)
+    DECL_THISCALL_SIMPLE(SetAddressing, _ZN9CSprite2d13SetAddressingE20RwTextureAddressMode, RwTexture*, (RwTextureAddressMode mode), (mode));
     // The native function updates U only; addressV is ignored.
-    DECL_THISCALL_HEAD(SetAddressingUV, _ZN9CSprite2d15SetAddressingUVE20RwTextureAddressModeS0_, RwTexture*, RwTextureAddressMode addressU, RwTextureAddressMode addressV)
-    DECL_THISCALL_TAIL(SetAddressingUV, addressU, addressV)
-    DECL_THISCALL_HEAD(Draw, _ZN9CSprite2d4DrawEffffRK5CRGBA, void, float x, float y, float width, float height, CRGBA const& color)
-    DECL_THISCALL_TAIL(Draw, x, y, width, height, color)
+    DECL_THISCALL_SIMPLE(SetAddressingUV, _ZN9CSprite2d15SetAddressingUVE20RwTextureAddressModeS0_, RwTexture*, (RwTextureAddressMode addressU, RwTextureAddressMode addressV), (addressU, addressV));
+    DECL_THISCALL_SIMPLE(Draw, _ZN9CSprite2d4DrawEffffRK5CRGBA, void, (float x, float y, float width, float height, CRGBA const& color), (x, y, width, height, color));
     DECL_THISCALL_NAMED_HEAD(Draw1, Draw, _ZN9CSprite2d4DrawERK5CRectRK5CRGBA, void, CRect const& rect, CRGBA const& color)
     DECL_THISCALL_TAIL(Draw1, rect, color)
     DECL_THISCALL_NAMED_HEAD(Draw2, Draw, _ZN9CSprite2d4DrawERK5CRectRK5CRGBAffffffff, void, CRect const& rect, CRGBA const& color, float u1, float v1, float u2, float v2, float u3, float v3, float u4, float v4)
@@ -97,10 +93,8 @@ DECL_CLASS(CSprite2d)
     DECL_THISCALL_TAIL(Draw4, x1, y1, x2, y2, x3, y3, x4, y4, color)
     DECL_THISCALL_NAMED_HEAD(Draw5, Draw, _ZN9CSprite2d4DrawEffffffffRK5CRGBAS2_S2_S2_, void, float x1, float y1, float x2, float y2, float x3, float y3, float x4, float y4, CRGBA const& topLeft, CRGBA const& topRight, CRGBA const& bottomLeft, CRGBA const& bottomRight)
     DECL_THISCALL_TAIL(Draw5, x1, y1, x2, y2, x3, y3, x4, y4, topLeft, topRight, bottomLeft, bottomRight)
-    DECL_THISCALL_HEAD(DrawWithBilinearOffset, _ZN9CSprite2d22DrawWithBilinearOffsetERK5CRectRK5CRGBA, void, CRect const& rect, CRGBA const& color)
-    DECL_THISCALL_TAIL(DrawWithBilinearOffset, rect, color)
-    DECL_THISCALL_HEAD(DrawAntiAliased, _ZN9CSprite2d15DrawAntiAliasedEffffffffRK5CRGBAS2_S2_S2_, void, float x1, float y1, float x2, float y2, float x3, float y3, float x4, float y4, CRGBA const& topLeft, CRGBA const& topRight, CRGBA const& bottomLeft, CRGBA const& bottomRight)
-    DECL_THISCALL_TAIL(DrawAntiAliased, x1, y1, x2, y2, x3, y3, x4, y4, topLeft, topRight, bottomLeft, bottomRight)
+    DECL_THISCALL_SIMPLE(DrawWithBilinearOffset, _ZN9CSprite2d22DrawWithBilinearOffsetERK5CRectRK5CRGBA, void, (CRect const& rect, CRGBA const& color), (rect, color));
+    DECL_THISCALL_SIMPLE(DrawAntiAliased, _ZN9CSprite2d15DrawAntiAliasedEffffffffRK5CRGBAS2_S2_S2_, void, (float x1, float y1, float x2, float y2, float x3, float y3, float x4, float y4, CRGBA const& topLeft, CRGBA const& topRight, CRGBA const& bottomLeft, CRGBA const& bottomRight), (x1, y1, x2, y2, x3, y3, x4, y4, topLeft, topRight, bottomLeft, bottomRight));
 
     // Helper functions
     inline static void SetVertices(CRect const& rect, CRGBA const& color)

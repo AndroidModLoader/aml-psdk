@@ -61,98 +61,52 @@ DECL_CLASS(SurfaceInfos_c)
 
     // Member functions
     DECL_THISCALL_SIMPLE(Init, _ZN14SurfaceInfos_c4InitEv, void);
-    DECL_THISCALL_HEAD(GetSurfaceIdFromName, _ZN14SurfaceInfos_c20GetSurfaceIdFromNameEPc, u32, char* surfaceName)
-    DECL_THISCALL_TAIL(GetSurfaceIdFromName, surfaceName)
-    DECL_THISCALL_HEAD(GetAdhesionGroup, _ZN14SurfaceInfos_c16GetAdhesionGroupEj, i32, u32 surfaceId)
-    DECL_THISCALL_TAIL(GetAdhesionGroup, surfaceId)
-    DECL_THISCALL_HEAD(GetTyreGrip, _ZN14SurfaceInfos_c11GetTyreGripEj, float, u32 surfaceId)
-    DECL_THISCALL_TAIL(GetTyreGrip, surfaceId)
-    DECL_THISCALL_HEAD(GetWetMultiplier, _ZN14SurfaceInfos_c16GetWetMultiplierEj, float, u32 surfaceId)
-    DECL_THISCALL_TAIL(GetWetMultiplier, surfaceId)
-    DECL_THISCALL_HEAD(GetSkidmarkType, _ZN14SurfaceInfos_c15GetSkidmarkTypeEj, eSkidmarkType, u32 surfaceId)
-    DECL_THISCALL_TAIL(GetSkidmarkType, surfaceId)
-    DECL_THISCALL_HEAD(GetFrictionEffect, _ZN14SurfaceInfos_c17GetFrictionEffectEj, i32, u32 surfaceId)
-    DECL_THISCALL_TAIL(GetFrictionEffect, surfaceId)
-    DECL_THISCALL_HEAD(GetBulletFx, _ZN14SurfaceInfos_c11GetBulletFxEj, i32, u32 surfaceId)
-    DECL_THISCALL_TAIL(GetBulletFx, surfaceId)
-    DECL_THISCALL_HEAD(IsSoftLanding, _ZN14SurfaceInfos_c13IsSoftLandingEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(IsSoftLanding, surfaceId)
-    DECL_THISCALL_HEAD(IsSeeThrough, _ZN14SurfaceInfos_c12IsSeeThroughEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(IsSeeThrough, surfaceId)
-    DECL_THISCALL_HEAD(IsShootThrough, _ZN14SurfaceInfos_c14IsShootThroughEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(IsShootThrough, surfaceId)
-    DECL_THISCALL_HEAD(IsSand, _ZN14SurfaceInfos_c6IsSandEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(IsSand, surfaceId)
-    DECL_THISCALL_HEAD(IsWater, _ZN14SurfaceInfos_c7IsWaterEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(IsWater, surfaceId)
-    DECL_THISCALL_HEAD(IsShallowWater, _ZN14SurfaceInfos_c14IsShallowWaterEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(IsShallowWater, surfaceId)
-    DECL_THISCALL_HEAD(IsBeach, _ZN14SurfaceInfos_c7IsBeachEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(IsBeach, surfaceId)
-    DECL_THISCALL_HEAD(IsSteepSlope, _ZN14SurfaceInfos_c12IsSteepSlopeEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(IsSteepSlope, surfaceId)
-    DECL_THISCALL_HEAD(IsGlass, _ZN14SurfaceInfos_c7IsGlassEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(IsGlass, surfaceId)
-    DECL_THISCALL_HEAD(IsStairs, _ZN14SurfaceInfos_c8IsStairsEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(IsStairs, surfaceId)
-    DECL_THISCALL_HEAD(IsSkateable, _ZN14SurfaceInfos_c11IsSkateableEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(IsSkateable, surfaceId)
-    DECL_THISCALL_HEAD(IsPavement, _ZN14SurfaceInfos_c10IsPavementEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(IsPavement, surfaceId)
-    DECL_THISCALL_HEAD(GetRoughness, _ZN14SurfaceInfos_c12GetRoughnessEj, i32, u32 surfaceId)
-    DECL_THISCALL_TAIL(GetRoughness, surfaceId)
-    DECL_THISCALL_HEAD(GetFlammability, _ZN14SurfaceInfos_c15GetFlammabilityEj, i32, u32 surfaceId)
-    DECL_THISCALL_TAIL(GetFlammability, surfaceId)
-    DECL_THISCALL_HEAD(CreatesSparks, _ZN14SurfaceInfos_c13CreatesSparksEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(CreatesSparks, surfaceId)
-    DECL_THISCALL_HEAD(CantSprintOn, _ZN14SurfaceInfos_c12CantSprintOnEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(CantSprintOn, surfaceId)
-    DECL_THISCALL_HEAD(LeavesFootsteps, _ZN14SurfaceInfos_c15LeavesFootstepsEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(LeavesFootsteps, surfaceId)
-    DECL_THISCALL_HEAD(ProducesFootDust, _ZN14SurfaceInfos_c16ProducesFootDustEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(ProducesFootDust, surfaceId)
-    DECL_THISCALL_HEAD(MakesCarDirty, _ZN14SurfaceInfos_c13MakesCarDirtyEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(MakesCarDirty, surfaceId)
-    DECL_THISCALL_HEAD(MakesCarClean, _ZN14SurfaceInfos_c13MakesCarCleanEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(MakesCarClean, surfaceId)
-    DECL_THISCALL_HEAD(CreatesWheelGrass, _ZN14SurfaceInfos_c17CreatesWheelGrassEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(CreatesWheelGrass, surfaceId)
-    DECL_THISCALL_HEAD(CreatesWheelGravel, _ZN14SurfaceInfos_c18CreatesWheelGravelEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(CreatesWheelGravel, surfaceId)
-    DECL_THISCALL_HEAD(CreatesWheelMud, _ZN14SurfaceInfos_c15CreatesWheelMudEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(CreatesWheelMud, surfaceId)
-    DECL_THISCALL_HEAD(CreatesWheelDust, _ZN14SurfaceInfos_c16CreatesWheelDustEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(CreatesWheelDust, surfaceId)
-    DECL_THISCALL_HEAD(CreatesWheelSand, _ZN14SurfaceInfos_c16CreatesWheelSandEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(CreatesWheelSand, surfaceId)
-    DECL_THISCALL_HEAD(CreatesWheelSpray, _ZN14SurfaceInfos_c17CreatesWheelSprayEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(CreatesWheelSpray, surfaceId)
-    DECL_THISCALL_HEAD(CreatesPlants, _ZN14SurfaceInfos_c13CreatesPlantsEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(CreatesPlants, surfaceId)
-    DECL_THISCALL_HEAD(CreatesObjects, _ZN14SurfaceInfos_c14CreatesObjectsEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(CreatesObjects, surfaceId)
-    DECL_THISCALL_HEAD(CanClimb, _ZN14SurfaceInfos_c8CanClimbEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(CanClimb, surfaceId)
-    DECL_THISCALL_HEAD(IsAudioConcrete, _ZN14SurfaceInfos_c15IsAudioConcreteEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(IsAudioConcrete, surfaceId)
-    DECL_THISCALL_HEAD(IsAudioGrass, _ZN14SurfaceInfos_c12IsAudioGrassEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(IsAudioGrass, surfaceId)
-    DECL_THISCALL_HEAD(IsAudioSand, _ZN14SurfaceInfos_c11IsAudioSandEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(IsAudioSand, surfaceId)
-    DECL_THISCALL_HEAD(IsAudioGravel, _ZN14SurfaceInfos_c13IsAudioGravelEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(IsAudioGravel, surfaceId)
-    DECL_THISCALL_HEAD(IsAudioWood, _ZN14SurfaceInfos_c11IsAudioWoodEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(IsAudioWood, surfaceId)
-    DECL_THISCALL_HEAD(IsAudioWater, _ZN14SurfaceInfos_c12IsAudioWaterEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(IsAudioWater, surfaceId)
-    DECL_THISCALL_HEAD(IsAudioMetal, _ZN14SurfaceInfos_c12IsAudioMetalEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(IsAudioMetal, surfaceId)
-    DECL_THISCALL_HEAD(IsAudioLongGrass, _ZN14SurfaceInfos_c16IsAudioLongGrassEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(IsAudioLongGrass, surfaceId)
-    DECL_THISCALL_HEAD(IsAudioTile, _ZN14SurfaceInfos_c11IsAudioTileEj, u8, u32 surfaceId)
-    DECL_THISCALL_TAIL(IsAudioTile, surfaceId)
-    DECL_THISCALL_HEAD(GetAdhesiveLimit, _ZN14SurfaceInfos_c16GetAdhesiveLimitER9CColPoint, float, CColPoint& colPoint)
-    DECL_THISCALL_TAIL(GetAdhesiveLimit, colPoint)
+    DECL_THISCALL_SIMPLE(GetSurfaceIdFromName, _ZN14SurfaceInfos_c20GetSurfaceIdFromNameEPc, u32, (char* surfaceName), (surfaceName));
+    DECL_THISCALL_SIMPLE(GetAdhesionGroup, _ZN14SurfaceInfos_c16GetAdhesionGroupEj, i32, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(GetTyreGrip, _ZN14SurfaceInfos_c11GetTyreGripEj, float, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(GetWetMultiplier, _ZN14SurfaceInfos_c16GetWetMultiplierEj, float, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(GetSkidmarkType, _ZN14SurfaceInfos_c15GetSkidmarkTypeEj, eSkidmarkType, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(GetFrictionEffect, _ZN14SurfaceInfos_c17GetFrictionEffectEj, i32, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(GetBulletFx, _ZN14SurfaceInfos_c11GetBulletFxEj, i32, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(IsSoftLanding, _ZN14SurfaceInfos_c13IsSoftLandingEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(IsSeeThrough, _ZN14SurfaceInfos_c12IsSeeThroughEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(IsShootThrough, _ZN14SurfaceInfos_c14IsShootThroughEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(IsSand, _ZN14SurfaceInfos_c6IsSandEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(IsWater, _ZN14SurfaceInfos_c7IsWaterEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(IsShallowWater, _ZN14SurfaceInfos_c14IsShallowWaterEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(IsBeach, _ZN14SurfaceInfos_c7IsBeachEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(IsSteepSlope, _ZN14SurfaceInfos_c12IsSteepSlopeEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(IsGlass, _ZN14SurfaceInfos_c7IsGlassEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(IsStairs, _ZN14SurfaceInfos_c8IsStairsEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(IsSkateable, _ZN14SurfaceInfos_c11IsSkateableEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(IsPavement, _ZN14SurfaceInfos_c10IsPavementEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(GetRoughness, _ZN14SurfaceInfos_c12GetRoughnessEj, i32, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(GetFlammability, _ZN14SurfaceInfos_c15GetFlammabilityEj, i32, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(CreatesSparks, _ZN14SurfaceInfos_c13CreatesSparksEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(CantSprintOn, _ZN14SurfaceInfos_c12CantSprintOnEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(LeavesFootsteps, _ZN14SurfaceInfos_c15LeavesFootstepsEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(ProducesFootDust, _ZN14SurfaceInfos_c16ProducesFootDustEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(MakesCarDirty, _ZN14SurfaceInfos_c13MakesCarDirtyEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(MakesCarClean, _ZN14SurfaceInfos_c13MakesCarCleanEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(CreatesWheelGrass, _ZN14SurfaceInfos_c17CreatesWheelGrassEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(CreatesWheelGravel, _ZN14SurfaceInfos_c18CreatesWheelGravelEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(CreatesWheelMud, _ZN14SurfaceInfos_c15CreatesWheelMudEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(CreatesWheelDust, _ZN14SurfaceInfos_c16CreatesWheelDustEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(CreatesWheelSand, _ZN14SurfaceInfos_c16CreatesWheelSandEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(CreatesWheelSpray, _ZN14SurfaceInfos_c17CreatesWheelSprayEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(CreatesPlants, _ZN14SurfaceInfos_c13CreatesPlantsEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(CreatesObjects, _ZN14SurfaceInfos_c14CreatesObjectsEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(CanClimb, _ZN14SurfaceInfos_c8CanClimbEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(IsAudioConcrete, _ZN14SurfaceInfos_c15IsAudioConcreteEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(IsAudioGrass, _ZN14SurfaceInfos_c12IsAudioGrassEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(IsAudioSand, _ZN14SurfaceInfos_c11IsAudioSandEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(IsAudioGravel, _ZN14SurfaceInfos_c13IsAudioGravelEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(IsAudioWood, _ZN14SurfaceInfos_c11IsAudioWoodEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(IsAudioWater, _ZN14SurfaceInfos_c12IsAudioWaterEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(IsAudioMetal, _ZN14SurfaceInfos_c12IsAudioMetalEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(IsAudioLongGrass, _ZN14SurfaceInfos_c16IsAudioLongGrassEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(IsAudioTile, _ZN14SurfaceInfos_c11IsAudioTileEj, u8, (u32 surfaceId), (surfaceId));
+    DECL_THISCALL_SIMPLE(GetAdhesiveLimit, _ZN14SurfaceInfos_c16GetAdhesiveLimitER9CColPoint, float, (CColPoint& colPoint), (colPoint));
     DECL_THISCALL_SIMPLE(LoadAdhesiveLimits, _ZN14SurfaceInfos_c18LoadAdhesiveLimitsEv, void);
     DECL_THISCALL_SIMPLE(LoadSurfaceInfos, _ZN14SurfaceInfos_c16LoadSurfaceInfosEv, void);
     DECL_THISCALL_SIMPLE(LoadSurfaceAudioInfos, _ZN14SurfaceInfos_c21LoadSurfaceAudioInfosEv, void);

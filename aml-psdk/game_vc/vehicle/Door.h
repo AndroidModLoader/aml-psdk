@@ -11,10 +11,8 @@ DECL_CLASS(CDoor)
     CDoor() : fAngleInPosOne(0.0f), fAngleInPosTwo(0.0f), nAxisDirection(0), nAxis(0), nState(0), fAngle(0.0f), fPrevAngle(0.0f), fVelAngle(0.0f), vecVelocity(0.0f, 0.0f, 0.0f) {}
 
     // Member functions
-    DECL_THISCALL_HEAD(Open, _ZN5CDoor4OpenEf, void, float ratio)
-    DECL_THISCALL_TAIL(Open, ratio)
-    DECL_THISCALL_HEAD(Process, _ZN5CDoor7ProcessEP8CVehicle, void, CVehicle* vehicle)
-    DECL_THISCALL_TAIL(Process, vehicle)
+    DECL_THISCALL_SIMPLE(Open, _ZN5CDoor4OpenEf, void, (float ratio), (ratio));
+    DECL_THISCALL_SIMPLE(Process, _ZN5CDoor7ProcessEP8CVehicle, void, (CVehicle* vehicle), (vehicle));
     DECL_THISCALL_SIMPLE(RetAngleWhenClosed, _ZN5CDoor18RetAngleWhenClosedEv, float);
     DECL_THISCALL_SIMPLE(RetAngleWhenOpen, _ZN5CDoor16RetAngleWhenOpenEv, float);
     DECL_THISCALL_SIMPLE(GetAngleOpenRatio, _ZN5CDoor17GetAngleOpenRatioEv, float);

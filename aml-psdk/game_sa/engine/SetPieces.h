@@ -28,10 +28,8 @@ enum eSetPieceType
 
 DECL_CLASS(CSetPiece)
     // Member functions
-    DECL_THISCALL_HEAD(TryToGenerateCopPed, _ZN9CSetPiece19TryToGenerateCopPedE9CVector2D, CCopPed*, CVector2D posn)
-    DECL_THISCALL_TAIL(TryToGenerateCopPed, posn)
-    DECL_THISCALL_HEAD(TryToGenerateCopCar, _ZN9CSetPiece19TryToGenerateCopCarE9CVector2DS0_, CAutomobile*, CVector2D posn, CVector2D target)
-    DECL_THISCALL_TAIL(TryToGenerateCopCar, posn, target)
+    DECL_THISCALL_SIMPLE(TryToGenerateCopPed, _ZN9CSetPiece19TryToGenerateCopPedE9CVector2D, CCopPed*, (CVector2D posn), (posn));
+    DECL_THISCALL_SIMPLE(TryToGenerateCopCar, _ZN9CSetPiece19TryToGenerateCopCarE9CVector2DS0_, CAutomobile*, (CVector2D posn, CVector2D target), (posn, target));
     DECL_THISCALL_SIMPLE(Update, _ZN9CSetPiece6UpdateEv, void);
 
     // Member values

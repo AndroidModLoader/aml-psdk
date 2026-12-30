@@ -84,71 +84,48 @@ DECL_CLASS(CAERadioTrackManager)
     DECL_OBJECT_ARRAY_PLT(m_nDJBanterIndexHistory_t, m_nDJBanterIndexHistory, BYBIT(0x678134, 0x84e280));
 
     // Member functions
-    DECL_THISCALL_HEAD(Initialise, _ZN20CAERadioTrackManager10InitialiseEi, u8, i32 clientHandle)
-    DECL_THISCALL_TAIL(Initialise, clientHandle)
-    DECL_THISCALL_HEAD(Service, _ZN20CAERadioTrackManager7ServiceEi, void, i32 playTime)
-    DECL_THISCALL_TAIL(Service, playTime)
+    DECL_THISCALL_SIMPLE(Initialise, _ZN20CAERadioTrackManager10InitialiseEi, u8, (i32 clientHandle), (clientHandle));
+    DECL_THISCALL_SIMPLE(Service, _ZN20CAERadioTrackManager7ServiceEi, void, (i32 playTime), (playTime));
     DECL_THISCALL_SIMPLE(Reset, _ZN20CAERadioTrackManager5ResetEv, void);
     DECL_THISCALL_SIMPLE(ResetStatistics, _ZN20CAERadioTrackManager15ResetStatisticsEv, void);
     DECL_THISCALL_NAMED_HEAD(StartRadio1, StartRadio, _ZN20CAERadioTrackManager10StartRadioEaafh, void, i8 stationId, i8 bassSetting, float bassFactor, u8 stopped)
     DECL_THISCALL_TAIL(StartRadio1, stationId, bassSetting, bassFactor, stopped)
     DECL_THISCALL_NAMED_HEAD(StartRadio2, StartRadio, _ZN20CAERadioTrackManager10StartRadioEP21tVehicleAudioSettings, void, tVehicleAudioSettings* settings)
     DECL_THISCALL_TAIL(StartRadio2, settings)
-    DECL_THISCALL_HEAD(StopRadio, _ZN20CAERadioTrackManager9StopRadioEP21tVehicleAudioSettingsh, void, tVehicleAudioSettings* settings, u8 pause)
-    DECL_THISCALL_TAIL(StopRadio, settings, pause)
-    DECL_THISCALL_HEAD(RetuneRadio, _ZN20CAERadioTrackManager11RetuneRadioEa, void, i8 stationId)
-    DECL_THISCALL_TAIL(RetuneRadio, stationId)
-    DECL_THISCALL_HEAD(SetRadioAutoRetuneOnOff, _ZN20CAERadioTrackManager23SetRadioAutoRetuneOnOffEh, void, u8 enabled)
-    DECL_THISCALL_TAIL(SetRadioAutoRetuneOnOff, enabled)
-    DECL_THISCALL_HEAD(SetBassEnhanceOnOff, _ZN20CAERadioTrackManager19SetBassEnhanceOnOffEh, void, u8 enabled)
-    DECL_THISCALL_TAIL(SetBassEnhanceOnOff, enabled)
-    DECL_THISCALL_HEAD(SetBassSetting, _ZN20CAERadioTrackManager14SetBassSettingEaf, void, i8 setting, float factor)
-    DECL_THISCALL_TAIL(SetBassSetting, setting, factor)
-    DECL_THISCALL_HEAD(InitialiseRadioStationID, _ZN20CAERadioTrackManager24InitialiseRadioStationIDEa, void, i8 stationId)
-    DECL_THISCALL_TAIL(InitialiseRadioStationID, stationId)
+    DECL_THISCALL_SIMPLE(StopRadio, _ZN20CAERadioTrackManager9StopRadioEP21tVehicleAudioSettingsh, void, (tVehicleAudioSettings* settings, u8 pause), (settings, pause));
+    DECL_THISCALL_SIMPLE(RetuneRadio, _ZN20CAERadioTrackManager11RetuneRadioEa, void, (i8 stationId), (stationId));
+    DECL_THISCALL_SIMPLE(SetRadioAutoRetuneOnOff, _ZN20CAERadioTrackManager23SetRadioAutoRetuneOnOffEh, void, (u8 enabled), (enabled));
+    DECL_THISCALL_SIMPLE(SetBassEnhanceOnOff, _ZN20CAERadioTrackManager19SetBassEnhanceOnOffEh, void, (u8 enabled), (enabled));
+    DECL_THISCALL_SIMPLE(SetBassSetting, _ZN20CAERadioTrackManager14SetBassSettingEaf, void, (i8 setting, float factor), (setting, factor));
+    DECL_THISCALL_SIMPLE(InitialiseRadioStationID, _ZN20CAERadioTrackManager24InitialiseRadioStationIDEa, void, (i8 stationId), (stationId));
     DECL_THISCALL_SIMPLE(IsRadioOn, _ZN20CAERadioTrackManager9IsRadioOnEv, u8);
     DECL_THISCALL_SIMPLE(HasRadioRetuneJustStarted, _ZN20CAERadioTrackManager25HasRadioRetuneJustStartedEv, u8);
-    DECL_THISCALL_HEAD(GetRadioStationName, _ZN20CAERadioTrackManager19GetRadioStationNameEa, u16*, i8 stationId)
-    DECL_THISCALL_TAIL(GetRadioStationName, stationId)
-    DECL_THISCALL_HEAD(GetRadioStationNameKey, _ZN20CAERadioTrackManager22GetRadioStationNameKeyEaPc, void, i8 stationId, char* key)
-    DECL_THISCALL_TAIL(GetRadioStationNameKey, stationId, key)
+    DECL_THISCALL_SIMPLE(GetRadioStationName, _ZN20CAERadioTrackManager19GetRadioStationNameEa, u16*, (i8 stationId), (stationId));
+    DECL_THISCALL_SIMPLE(GetRadioStationNameKey, _ZN20CAERadioTrackManager22GetRadioStationNameKeyEaPc, void, (i8 stationId, char* key), (stationId, key));
     DECL_THISCALL_SIMPLE(GetRadioStationListenTimes, _ZN20CAERadioTrackManager26GetRadioStationListenTimesEv, i32*);
     DECL_THISCALL_SIMPLE(DisplayRadioStationName, _ZN20CAERadioTrackManager23DisplayRadioStationNameEv, void);
     DECL_THISCALL_SIMPLE(GetCurrentRadioStationID, _ZN20CAERadioTrackManager24GetCurrentRadioStationIDEv, i8);
-    DECL_THISCALL_HEAD(PlayRadioAnnouncement, _ZN20CAERadioTrackManager21PlayRadioAnnouncementEj, void, u32 announcementId)
-    DECL_THISCALL_TAIL(PlayRadioAnnouncement, announcementId)
+    DECL_THISCALL_SIMPLE(PlayRadioAnnouncement, _ZN20CAERadioTrackManager21PlayRadioAnnouncementEj, void, (u32 announcementId), (announcementId));
     DECL_THISCALL_SIMPLE(IsVehicleRadioActive, _ZN20CAERadioTrackManager20IsVehicleRadioActiveEv, u8);
     DECL_THISCALL_SIMPLE(StartTrackPlayback, _ZN20CAERadioTrackManager18StartTrackPlaybackEv, void);
     DECL_THISCALL_SIMPLE(UpdateRadioVolumes, _ZN20CAERadioTrackManager18UpdateRadioVolumesEv, void);
     DECL_THISCALL_SIMPLE(CheckForMissionStatsChanges, _ZN20CAERadioTrackManager27CheckForMissionStatsChangesEv, void);
     DECL_THISCALL_SIMPLE(CheckForStationRetune, _ZN20CAERadioTrackManager21CheckForStationRetuneEv, void);
     DECL_THISCALL_SIMPLE(CheckForStationRetuneDuringPause, _ZN20CAERadioTrackManager32CheckForStationRetuneDuringPauseEv, void);
-    DECL_THISCALL_HEAD(TrackRadioStation, _ZN20CAERadioTrackManager17TrackRadioStationEah, u8, i8 stationId, u8 started)
-    DECL_THISCALL_TAIL(TrackRadioStation, stationId, started)
-    DECL_THISCALL_HEAD(ChooseTracksForStation, _ZN20CAERadioTrackManager22ChooseTracksForStationEa, void, i8 stationId)
-    DECL_THISCALL_TAIL(ChooseTracksForStation, stationId)
-    DECL_THISCALL_HEAD(QueueUpTracksForStation, _ZN20CAERadioTrackManager23QueueUpTracksForStationEaPaaP14tRadioSettings, u8, i8 stationId, i8* trackTypes, i8 numTracks, tRadioSettings* settings)
-    DECL_THISCALL_TAIL(QueueUpTracksForStation, stationId, trackTypes, numTracks, settings)
+    DECL_THISCALL_SIMPLE(TrackRadioStation, _ZN20CAERadioTrackManager17TrackRadioStationEah, u8, (i8 stationId, u8 started), (stationId, started));
+    DECL_THISCALL_SIMPLE(ChooseTracksForStation, _ZN20CAERadioTrackManager22ChooseTracksForStationEa, void, (i8 stationId), (stationId));
+    DECL_THISCALL_SIMPLE(QueueUpTracksForStation, _ZN20CAERadioTrackManager23QueueUpTracksForStationEaPaaP14tRadioSettings, u8, (i8 stationId, i8* trackTypes, i8 numTracks, tRadioSettings* settings), (stationId, trackTypes, numTracks, settings));
     DECL_THISCALL_SIMPLE(CheckForTrackConcatenation, _ZN20CAERadioTrackManager26CheckForTrackConcatenationEv, void);
-    DECL_THISCALL_HEAD(ChooseMusicTrackIndex, _ZN20CAERadioTrackManager21ChooseMusicTrackIndexEa, i8, i8 stationId)
-    DECL_THISCALL_TAIL(ChooseMusicTrackIndex, stationId)
+    DECL_THISCALL_SIMPLE(ChooseMusicTrackIndex, _ZN20CAERadioTrackManager21ChooseMusicTrackIndexEa, i8, (i8 stationId), (stationId));
     DECL_THISCALL_SIMPLE(ChooseTalkRadioShow, _ZN20CAERadioTrackManager19ChooseTalkRadioShowEv, i8);
-    DECL_THISCALL_HEAD(ChooseIdentIndex, _ZN20CAERadioTrackManager16ChooseIdentIndexEa, i32, i8 stationId)
-    DECL_THISCALL_TAIL(ChooseIdentIndex, stationId)
-    DECL_THISCALL_HEAD(ChooseAdvertIndex, _ZN20CAERadioTrackManager17ChooseAdvertIndexEa, i32, i8 stationId)
-    DECL_THISCALL_TAIL(ChooseAdvertIndex, stationId)
-    DECL_THISCALL_HEAD(ChooseDJBanterIndex, _ZN20CAERadioTrackManager19ChooseDJBanterIndexEa, i32, i8 stationId)
-    DECL_THISCALL_TAIL(ChooseDJBanterIndex, stationId)
-    DECL_THISCALL_HEAD(ChooseDJBanterIndexFromList, _ZN20CAERadioTrackManager27ChooseDJBanterIndexFromListEaPA2_i, i32, i8 stationId, CAERadioTrackManager::DJBanterEntry* list)
-    DECL_THISCALL_TAIL(ChooseDJBanterIndexFromList, stationId, list)
-    DECL_THISCALL_HEAD(AddMusicTrackIndexToHistory, _ZN20CAERadioTrackManager27AddMusicTrackIndexToHistoryEaa, void, i8 stationId, i8 trackIndex)
-    DECL_THISCALL_TAIL(AddMusicTrackIndexToHistory, stationId, trackIndex)
-    DECL_THISCALL_HEAD(AddIdentIndexToHistory, _ZN20CAERadioTrackManager22AddIdentIndexToHistoryEai, void, i8 stationId, i32 identIndex)
-    DECL_THISCALL_TAIL(AddIdentIndexToHistory, stationId, identIndex)
-    DECL_THISCALL_HEAD(AddAdvertIndexToHistory, _ZN20CAERadioTrackManager23AddAdvertIndexToHistoryEai, void, i8 stationId, i32 advertIndex)
-    DECL_THISCALL_TAIL(AddAdvertIndexToHistory, stationId, advertIndex)
-    DECL_THISCALL_HEAD(AddDJBanterIndexToHistory, _ZN20CAERadioTrackManager25AddDJBanterIndexToHistoryEai, void, i8 stationId, i32 banterIndex)
-    DECL_THISCALL_TAIL(AddDJBanterIndexToHistory, stationId, banterIndex)
+    DECL_THISCALL_SIMPLE(ChooseIdentIndex, _ZN20CAERadioTrackManager16ChooseIdentIndexEa, i32, (i8 stationId), (stationId));
+    DECL_THISCALL_SIMPLE(ChooseAdvertIndex, _ZN20CAERadioTrackManager17ChooseAdvertIndexEa, i32, (i8 stationId), (stationId));
+    DECL_THISCALL_SIMPLE(ChooseDJBanterIndex, _ZN20CAERadioTrackManager19ChooseDJBanterIndexEa, i32, (i8 stationId), (stationId));
+    DECL_THISCALL_SIMPLE(ChooseDJBanterIndexFromList, _ZN20CAERadioTrackManager27ChooseDJBanterIndexFromListEaPA2_i, i32, (i8 stationId, CAERadioTrackManager::DJBanterEntry* list), (stationId, list));
+    DECL_THISCALL_SIMPLE(AddMusicTrackIndexToHistory, _ZN20CAERadioTrackManager27AddMusicTrackIndexToHistoryEaa, void, (i8 stationId, i8 trackIndex), (stationId, trackIndex));
+    DECL_THISCALL_SIMPLE(AddIdentIndexToHistory, _ZN20CAERadioTrackManager22AddIdentIndexToHistoryEai, void, (i8 stationId, i32 identIndex), (stationId, identIndex));
+    DECL_THISCALL_SIMPLE(AddAdvertIndexToHistory, _ZN20CAERadioTrackManager23AddAdvertIndexToHistoryEai, void, (i8 stationId, i32 advertIndex), (stationId, advertIndex));
+    DECL_THISCALL_SIMPLE(AddDJBanterIndexToHistory, _ZN20CAERadioTrackManager25AddDJBanterIndexToHistoryEai, void, (i8 stationId, i32 banterIndex), (stationId, banterIndex));
     DECL_THISCALL_SIMPLE(CheckForPause, _ZN20CAERadioTrackManager13CheckForPauseEv, void);
 
     // Member values

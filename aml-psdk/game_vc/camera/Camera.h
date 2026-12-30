@@ -68,61 +68,35 @@ DECL_CLASS_BASED(CCamera, CPlaceable)
     DECL_THISCALL_SIMPLE(Using1stPersonWeaponMode, _ZN7CCamera24Using1stPersonWeaponModeEv, bool);
     DECL_THISCALL_SIMPLE(ShouldPedControlsBeRelative, _ZN7CCamera27ShouldPedControlsBeRelativeEv, bool);
     DECL_THISCALL_SIMPLE(Find3rdPersonQuickAimPitch, _ZN7CCamera26Find3rdPersonQuickAimPitchEv, float);
-    DECL_THISCALL_HEAD(AvoidTheGeometry, _ZN7CCamera16AvoidTheGeometryERK7CVectorS2_RS0_f, void, CVector const& source, CVector const& target, CVector& result, float limit)
-    DECL_THISCALL_TAIL(AvoidTheGeometry, source, target, result, limit)
-    DECL_THISCALL_HEAD(CamShake, _ZN7CCamera8CamShakeEffff, void, float strength, float x, float y, float z)
-    DECL_THISCALL_TAIL(CamShake, strength, x, y, z)
-    DECL_THISCALL_HEAD(Fade, _ZN7CCamera4FadeEfs, void, float time, i16 direction)
-    DECL_THISCALL_TAIL(Fade, time, direction)
-    DECL_THISCALL_HEAD(Find3rdPersonCamTargetVector, _ZN7CCamera28Find3rdPersonCamTargetVectorEf7CVectorRS0_S1_, void, float distance, CVector source, CVector& start, CVector& end)
-    DECL_THISCALL_TAIL(Find3rdPersonCamTargetVector, distance, source, start, end)
-    DECL_THISCALL_HEAD(GetScreenRect, _ZN7CCamera13GetScreenRectER5CRectb, void, CRect& rect, bool reduceForWideScreen)
-    DECL_THISCALL_TAIL(GetScreenRect, rect, reduceForWideScreen)
-    DECL_THISCALL_HEAD(IsItTimeForNewcam, _ZN7CCamera17IsItTimeForNewcamEii, bool, i32 sequence, i32 time)
-    DECL_THISCALL_TAIL(IsItTimeForNewcam, sequence, time)
-    DECL_THISCALL_HEAD(SetCamCutSceneOffSet, _ZN7CCamera20SetCamCutSceneOffSetERK7CVector, void, CVector const& offset)
-    DECL_THISCALL_TAIL(SetCamCutSceneOffSet, offset)
-    DECL_THISCALL_HEAD(SetCamPositionForFixedMode, _ZN7CCamera26SetCamPositionForFixedModeERK7CVectorS2_, void, CVector const& source, CVector const& upOffset)
-    DECL_THISCALL_TAIL(SetCamPositionForFixedMode, source, upOffset)
-    DECL_THISCALL_HEAD(SetFadeColour, _ZN7CCamera13SetFadeColourEhhh, void, u8 red, u8 green, u8 blue)
-    DECL_THISCALL_TAIL(SetFadeColour, red, green, blue)
-    DECL_THISCALL_HEAD(SetNearClipScript, _ZN7CCamera17SetNearClipScriptEf, void, float nearClip)
-    DECL_THISCALL_TAIL(SetNearClipScript, nearClip)
-    DECL_THISCALL_HEAD(SetNewPlayerWeaponMode, _ZN7CCamera22SetNewPlayerWeaponModeEsss, void, i16 mode, i16 minZoom, i16 maxZoom)
-    DECL_THISCALL_TAIL(SetNewPlayerWeaponMode, mode, minZoom, maxZoom)
-    DECL_THISCALL_HEAD(SetParametersForScriptInterpolation, _ZN7CCamera35SetParametersForScriptInterpolationEffj, void, float stopMoving, float catchUp, u32 time)
-    DECL_THISCALL_TAIL(SetParametersForScriptInterpolation, stopMoving, catchUp, time)
-    DECL_THISCALL_HEAD(SetRwCamera, _ZN7CCamera11SetRwCameraEP8RwCamera, void, RwCamera* camera)
-    DECL_THISCALL_TAIL(SetRwCamera, camera)
-    DECL_THISCALL_HEAD(SetZoomValueCamStringScript, _ZN7CCamera27SetZoomValueCamStringScriptEs, void, i16 zoom)
-    DECL_THISCALL_TAIL(SetZoomValueCamStringScript, zoom)
-    DECL_THISCALL_HEAD(SetZoomValueFollowPedScript, _ZN7CCamera27SetZoomValueFollowPedScriptEs, void, i16 zoom)
-    DECL_THISCALL_TAIL(SetZoomValueFollowPedScript, zoom)
-    DECL_THISCALL_HEAD(StartTransition, _ZN7CCamera15StartTransitionEs, void, i16 mode)
-    DECL_THISCALL_TAIL(StartTransition, mode)
-    DECL_THISCALL_HEAD(StartTransitionWhenNotFinishedInter, _ZN7CCamera35StartTransitionWhenNotFinishedInterEs, void, i16 mode)
-    DECL_THISCALL_TAIL(StartTransitionWhenNotFinishedInter, mode)
-    DECL_THISCALL_HEAD(StoreValuesDuringInterPol, _ZN7CCamera25StoreValuesDuringInterPolER7CVectorS1_S1_Rf, void, CVector& source, CVector& target, CVector& up, float& fov)
-    DECL_THISCALL_TAIL(StoreValuesDuringInterPol, source, target, up, fov)
-    DECL_THISCALL_HEAD(TakeControl, _ZN7CCamera11TakeControlEP7CEntityssi, void, CEntity* entity, i16 mode, i16 switchType, i32 controller)
-    DECL_THISCALL_TAIL(TakeControl, entity, mode, switchType, controller)
-    DECL_THISCALL_HEAD(TakeControlNoEntity, _ZN7CCamera19TakeControlNoEntityERK7CVectorsi, void, CVector const& target, i16 switchType, i32 controller)
-    DECL_THISCALL_TAIL(TakeControlNoEntity, target, switchType, controller)
-    DECL_THISCALL_HEAD(TakeControlWithSpline, _ZN7CCamera21TakeControlWithSplineEs, void, i16 switchType)
-    DECL_THISCALL_TAIL(TakeControlWithSpline, switchType)
-    DECL_THISCALL_HEAD(TryToStartNewCamMode, _ZN7CCamera20TryToStartNewCamModeEi, bool, i32 mode)
-    DECL_THISCALL_TAIL(TryToStartNewCamMode, mode)
-    DECL_THISCALL_HEAD(UpdateAimingCoors, _ZN7CCamera17UpdateAimingCoorsERK7CVector, void, CVector const& target)
-    DECL_THISCALL_TAIL(UpdateAimingCoors, target)
-    DECL_THISCALL_HEAD(SetPercentAlongCutScene, _ZN7CCamera23SetPercentAlongCutSceneEf, void, float percent)
-    DECL_THISCALL_TAIL(SetPercentAlongCutScene, percent)
+    DECL_THISCALL_SIMPLE(AvoidTheGeometry, _ZN7CCamera16AvoidTheGeometryERK7CVectorS2_RS0_f, void, (CVector const& source, CVector const& target, CVector& result, float limit), (source, target, result, limit));
+    DECL_THISCALL_SIMPLE(CamShake, _ZN7CCamera8CamShakeEffff, void, (float strength, float x, float y, float z), (strength, x, y, z));
+    DECL_THISCALL_SIMPLE(Fade, _ZN7CCamera4FadeEfs, void, (float time, i16 direction), (time, direction));
+    DECL_THISCALL_SIMPLE(Find3rdPersonCamTargetVector, _ZN7CCamera28Find3rdPersonCamTargetVectorEf7CVectorRS0_S1_, void, (float distance, CVector source, CVector& start, CVector& end), (distance, source, start, end));
+    DECL_THISCALL_SIMPLE(GetScreenRect, _ZN7CCamera13GetScreenRectER5CRectb, void, (CRect& rect, bool reduceForWideScreen), (rect, reduceForWideScreen));
+    DECL_THISCALL_SIMPLE(IsItTimeForNewcam, _ZN7CCamera17IsItTimeForNewcamEii, bool, (i32 sequence, i32 time), (sequence, time));
+    DECL_THISCALL_SIMPLE(SetCamCutSceneOffSet, _ZN7CCamera20SetCamCutSceneOffSetERK7CVector, void, (CVector const& offset), (offset));
+    DECL_THISCALL_SIMPLE(SetCamPositionForFixedMode, _ZN7CCamera26SetCamPositionForFixedModeERK7CVectorS2_, void, (CVector const& source, CVector const& upOffset), (source, upOffset));
+    DECL_THISCALL_SIMPLE(SetFadeColour, _ZN7CCamera13SetFadeColourEhhh, void, (u8 red, u8 green, u8 blue), (red, green, blue));
+    DECL_THISCALL_SIMPLE(SetNearClipScript, _ZN7CCamera17SetNearClipScriptEf, void, (float nearClip), (nearClip));
+    DECL_THISCALL_SIMPLE(SetNewPlayerWeaponMode, _ZN7CCamera22SetNewPlayerWeaponModeEsss, void, (i16 mode, i16 minZoom, i16 maxZoom), (mode, minZoom, maxZoom));
+    DECL_THISCALL_SIMPLE(SetParametersForScriptInterpolation, _ZN7CCamera35SetParametersForScriptInterpolationEffj, void, (float stopMoving, float catchUp, u32 time), (stopMoving, catchUp, time));
+    DECL_THISCALL_SIMPLE(SetRwCamera, _ZN7CCamera11SetRwCameraEP8RwCamera, void, (RwCamera* camera), (camera));
+    DECL_THISCALL_SIMPLE(SetZoomValueCamStringScript, _ZN7CCamera27SetZoomValueCamStringScriptEs, void, (i16 zoom), (zoom));
+    DECL_THISCALL_SIMPLE(SetZoomValueFollowPedScript, _ZN7CCamera27SetZoomValueFollowPedScriptEs, void, (i16 zoom), (zoom));
+    DECL_THISCALL_SIMPLE(StartTransition, _ZN7CCamera15StartTransitionEs, void, (i16 mode), (mode));
+    DECL_THISCALL_SIMPLE(StartTransitionWhenNotFinishedInter, _ZN7CCamera35StartTransitionWhenNotFinishedInterEs, void, (i16 mode), (mode));
+    DECL_THISCALL_SIMPLE(StoreValuesDuringInterPol, _ZN7CCamera25StoreValuesDuringInterPolER7CVectorS1_S1_Rf, void, (CVector& source, CVector& target, CVector& up, float& fov), (source, target, up, fov));
+    DECL_THISCALL_SIMPLE(TakeControl, _ZN7CCamera11TakeControlEP7CEntityssi, void, (CEntity* entity, i16 mode, i16 switchType, i32 controller), (entity, mode, switchType, controller));
+    DECL_THISCALL_SIMPLE(TakeControlNoEntity, _ZN7CCamera19TakeControlNoEntityERK7CVectorsi, void, (CVector const& target, i16 switchType, i32 controller), (target, switchType, controller));
+    DECL_THISCALL_SIMPLE(TakeControlWithSpline, _ZN7CCamera21TakeControlWithSplineEs, void, (i16 switchType), (switchType));
+    DECL_THISCALL_SIMPLE(TryToStartNewCamMode, _ZN7CCamera20TryToStartNewCamModeEi, bool, (i32 mode), (mode));
+    DECL_THISCALL_SIMPLE(UpdateAimingCoors, _ZN7CCamera17UpdateAimingCoorsERK7CVector, void, (CVector const& target), (target));
+    DECL_THISCALL_SIMPLE(SetPercentAlongCutScene, _ZN7CCamera23SetPercentAlongCutSceneEf, void, (float percent), (percent));
     DECL_THISCALL_SIMPLE(FinishCutscene, _ZN7CCamera14FinishCutsceneEv, void);
     DECL_THISCALL_SIMPLE(SetCameraDirectlyBehindForFollowPed_CamOnAString, _ZN7CCamera48SetCameraDirectlyBehindForFollowPed_CamOnAStringEv, void);
     DECL_THISCALL_SIMPLE(SetCameraDirectlyInFrontForFollowPed_CamOnAString, _ZN7CCamera49SetCameraDirectlyInFrontForFollowPed_CamOnAStringEv, void);
-    DECL_THISCALL_HEAD(GetArrPosForVehicleType, _ZN7CCamera23GetArrPosForVehicleTypeEiRi, bool, i32 vehicleType, i32& arrayPosition)
-    DECL_THISCALL_TAIL(GetArrPosForVehicleType, vehicleType, arrayPosition)
-    DECL_THISCALL_HEAD(LoadPathSplines, BYBIT(_ZN7CCamera15LoadPathSplinesEj, _ZN7CCamera15LoadPathSplinesEy), void, FILESTREAM file)
-    DECL_THISCALL_TAIL(LoadPathSplines, file)
+    DECL_THISCALL_SIMPLE(GetArrPosForVehicleType, _ZN7CCamera23GetArrPosForVehicleTypeEiRi, bool, (i32 vehicleType, i32& arrayPosition), (vehicleType, arrayPosition));
+    DECL_THISCALL_SIMPLE(LoadPathSplines, BYBIT(_ZN7CCamera15LoadPathSplinesEj, _ZN7CCamera15LoadPathSplinesEy), void, (FILESTREAM file), (file));
 
     // STATIC functions
     DECL_FASTCALL_SIMPLE(DontProcessObbeCinemaCamera, _ZN7CCamera27DontProcessObbeCinemaCameraEv, void);

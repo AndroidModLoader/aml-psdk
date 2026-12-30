@@ -207,54 +207,35 @@ DECL_CLASS_BASED(CPed, CPhysical)
     DECL_THISCALL_SIMPLE(GetFormationPosition, _ZN4CPed20GetFormationPositionEv, CVector);
     DECL_THISCALL_SIMPLE(CheckForGunShots, _ZN4CPed16CheckForGunShotsEv, CPed*);
     DECL_THISCALL_SIMPLE(CheckForDeadPeds, _ZN4CPed16CheckForDeadPedsEv, CPed*);
-    DECL_THISCALL_HEAD(GiveWeapon, _ZN4CPed10GiveWeaponE11eWeaponTypejb, i32, eWeaponType type, u32 ammo, bool unused)
-    DECL_THISCALL_TAIL(GiveWeapon, type, ammo, unused)
-    DECL_THISCALL_HEAD(GiveDelayedWeapon, _ZN4CPed17GiveDelayedWeaponE11eWeaponTypej, void, eWeaponType type, u32 ammo)
-    DECL_THISCALL_TAIL(GiveDelayedWeapon, type, ammo)
-    DECL_THISCALL_HEAD(GrantAmmo, _ZN4CPed9GrantAmmoE11eWeaponTypej, void, eWeaponType type, u32 ammo)
-    DECL_THISCALL_TAIL(GrantAmmo, type, ammo)
-    DECL_THISCALL_HEAD(SetAmmo, _ZN4CPed7SetAmmoE11eWeaponTypej, void, eWeaponType type, u32 ammo)
-    DECL_THISCALL_TAIL(SetAmmo, type, ammo)
-    DECL_THISCALL_HEAD(GetWeaponSlot, _ZN4CPed13GetWeaponSlotE11eWeaponType, i32, eWeaponType type)
-    DECL_THISCALL_TAIL(GetWeaponSlot, type)
-    DECL_THISCALL_HEAD(SetCurrentWeapon, _ZN4CPed16SetCurrentWeaponE11eWeaponType, void, eWeaponType type)
-    DECL_THISCALL_TAIL(SetCurrentWeapon, type)
+    DECL_THISCALL_SIMPLE(GiveWeapon, _ZN4CPed10GiveWeaponE11eWeaponTypejb, i32, (eWeaponType type, u32 ammo, bool unused), (type, ammo, unused));
+    DECL_THISCALL_SIMPLE(GiveDelayedWeapon, _ZN4CPed17GiveDelayedWeaponE11eWeaponTypej, void, (eWeaponType type, u32 ammo), (type, ammo));
+    DECL_THISCALL_SIMPLE(GrantAmmo, _ZN4CPed9GrantAmmoE11eWeaponTypej, void, (eWeaponType type, u32 ammo), (type, ammo));
+    DECL_THISCALL_SIMPLE(SetAmmo, _ZN4CPed7SetAmmoE11eWeaponTypej, void, (eWeaponType type, u32 ammo), (type, ammo));
+    DECL_THISCALL_SIMPLE(GetWeaponSlot, _ZN4CPed13GetWeaponSlotE11eWeaponType, i32, (eWeaponType type), (type));
+    DECL_THISCALL_SIMPLE(SetCurrentWeapon, _ZN4CPed16SetCurrentWeaponE11eWeaponType, void, (eWeaponType type), (type));
     DECL_THISCALL_NAMED_HEAD(SetCurrentWeapon1, SetCurrentWeapon, _ZN4CPed16SetCurrentWeaponEi, void, i32 slot)
     DECL_THISCALL_TAIL(SetCurrentWeapon1, slot)
-    DECL_THISCALL_HEAD(AddWeaponModel, _ZN4CPed14AddWeaponModelEi, void, i32 modelIndex)
-    DECL_THISCALL_TAIL(AddWeaponModel, modelIndex)
-    DECL_THISCALL_HEAD(RemoveWeaponModel, _ZN4CPed17RemoveWeaponModelEi, void, i32 modelIndex)
-    DECL_THISCALL_TAIL(RemoveWeaponModel, modelIndex)
-    DECL_THISCALL_HEAD(SetMoveState, _ZN4CPed12SetMoveStateE10eMoveState, void, eMoveState moveState)
-    DECL_THISCALL_TAIL(SetMoveState, moveState)
-    DECL_THISCALL_HEAD(SetLookFlag, _ZN4CPed11SetLookFlagEP7CEntitybb, void, CEntity* entity, bool keepTryingToLook, bool cancelPrevious)
-    DECL_THISCALL_TAIL(SetLookFlag, entity, keepTryingToLook, cancelPrevious)
+    DECL_THISCALL_SIMPLE(AddWeaponModel, _ZN4CPed14AddWeaponModelEi, void, (i32 modelIndex), (modelIndex));
+    DECL_THISCALL_SIMPLE(RemoveWeaponModel, _ZN4CPed17RemoveWeaponModelEi, void, (i32 modelIndex), (modelIndex));
+    DECL_THISCALL_SIMPLE(SetMoveState, _ZN4CPed12SetMoveStateE10eMoveState, void, (eMoveState moveState), (moveState));
+    DECL_THISCALL_SIMPLE(SetLookFlag, _ZN4CPed11SetLookFlagEP7CEntitybb, void, (CEntity* entity, bool keepTryingToLook, bool cancelPrevious), (entity, keepTryingToLook, cancelPrevious));
     DECL_THISCALL_NAMED_HEAD(SetLookFlag1, SetLookFlag, _ZN4CPed11SetLookFlagEfbb, void, float heading, bool keepTryingToLook, bool cancelPrevious)
     DECL_THISCALL_TAIL(SetLookFlag1, heading, keepTryingToLook, cancelPrevious)
-    DECL_THISCALL_HEAD(SetAimFlag, _ZN4CPed10SetAimFlagEP7CEntity, void, CEntity* entity)
-    DECL_THISCALL_TAIL(SetAimFlag, entity)
+    DECL_THISCALL_SIMPLE(SetAimFlag, _ZN4CPed10SetAimFlagEP7CEntity, void, (CEntity* entity), (entity));
     DECL_THISCALL_NAMED_HEAD(SetAimFlag1, SetAimFlag, _ZN4CPed10SetAimFlagEf, void, float heading)
     DECL_THISCALL_TAIL(SetAimFlag1, heading)
-    DECL_THISCALL_HEAD(SetPointGunAt, _ZN4CPed13SetPointGunAtEP7CEntity, void, CEntity* entity)
-    DECL_THISCALL_TAIL(SetPointGunAt, entity)
-    DECL_THISCALL_HEAD(SetAttack, _ZN4CPed9SetAttackEP7CEntity, void, CEntity* entity)
-    DECL_THISCALL_TAIL(SetAttack, entity)
-    DECL_THISCALL_HEAD(SetLeader, _ZN4CPed9SetLeaderEPS_, void, CPed* leader)
-    DECL_THISCALL_TAIL(SetLeader, leader)
-    DECL_THISCALL_HEAD(SetDuck, _ZN4CPed7SetDuckEjb, void, u32 time, bool crouchWhenShooting)
-    DECL_THISCALL_TAIL(SetDuck, time, crouchWhenShooting)
-    DECL_THISCALL_HEAD(ClearDuck, _ZN4CPed9ClearDuckEb, void, bool clearCrouchWhenShooting)
-    DECL_THISCALL_TAIL(ClearDuck, clearCrouchWhenShooting)
-    DECL_THISCALL_HEAD(SetSeek, _ZN4CPed7SetSeekEP7CEntityf, void, CEntity* entity, float distance)
-    DECL_THISCALL_TAIL(SetSeek, entity, distance)
+    DECL_THISCALL_SIMPLE(SetPointGunAt, _ZN4CPed13SetPointGunAtEP7CEntity, void, (CEntity* entity), (entity));
+    DECL_THISCALL_SIMPLE(SetAttack, _ZN4CPed9SetAttackEP7CEntity, void, (CEntity* entity), (entity));
+    DECL_THISCALL_SIMPLE(SetLeader, _ZN4CPed9SetLeaderEPS_, void, (CPed* leader), (leader));
+    DECL_THISCALL_SIMPLE(SetDuck, _ZN4CPed7SetDuckEjb, void, (u32 time, bool crouchWhenShooting), (time, crouchWhenShooting));
+    DECL_THISCALL_SIMPLE(ClearDuck, _ZN4CPed9ClearDuckEb, void, (bool clearCrouchWhenShooting), (clearCrouchWhenShooting));
+    DECL_THISCALL_SIMPLE(SetSeek, _ZN4CPed7SetSeekEP7CEntityf, void, (CEntity* entity, float distance), (entity, distance));
     DECL_THISCALL_NAMED_HEAD(SetSeek1, SetSeek, _ZN4CPed7SetSeekE7CVectorf, void, CVector position, float distance)
     DECL_THISCALL_TAIL(SetSeek1, position, distance)
-    DECL_THISCALL_HEAD(SetFlee, _ZN4CPed7SetFleeEP7CEntityi, void, CEntity* entity, i32 time)
-    DECL_THISCALL_TAIL(SetFlee, entity, time)
+    DECL_THISCALL_SIMPLE(SetFlee, _ZN4CPed7SetFleeEP7CEntityi, void, (CEntity* entity, i32 time), (entity, time));
     DECL_THISCALL_NAMED_HEAD(SetFlee1, SetFlee, _ZN4CPed7SetFleeERK9CVector2Di, void, CVector2D const& position, i32 time)
     DECL_THISCALL_TAIL(SetFlee1, position, time)
-    DECL_THISCALL_HEAD(SetObjective, _ZN4CPed12SetObjectiveE10eObjective, void, eObjective objective)
-    DECL_THISCALL_TAIL(SetObjective, objective)
+    DECL_THISCALL_SIMPLE(SetObjective, _ZN4CPed12SetObjectiveE10eObjective, void, (eObjective objective), (objective));
     DECL_THISCALL_NAMED_HEAD(SetObjective1, SetObjective, _ZN4CPed12SetObjectiveE10eObjectivePv, void, eObjective objective, void* target)
     DECL_THISCALL_TAIL(SetObjective1, objective, target)
     DECL_THISCALL_NAMED_HEAD(SetObjective2, SetObjective, _ZN4CPed12SetObjectiveE10eObjective7CVector, void, eObjective objective, CVector position)
@@ -265,88 +246,49 @@ DECL_CLASS_BASED(CPed, CPhysical)
     DECL_THISCALL_TAIL(SetObjective4, objective, heading, position)
     DECL_THISCALL_NAMED_HEAD(SetObjective5, SetObjective, _ZN4CPed12SetObjectiveE10eObjective7CVectorf, void, eObjective objective, CVector position, float heading)
     DECL_THISCALL_TAIL(SetObjective5, objective, position, heading)
-    DECL_THISCALL_HEAD(SetWaitState, _ZN4CPed12SetWaitStateE10eWaitStatePv, void, eWaitState state, void* time)
-    DECL_THISCALL_TAIL(SetWaitState, state, time)
-    DECL_THISCALL_HEAD(SetEnterCar, _ZN4CPed11SetEnterCarEP8CVehiclej, void, CVehicle* vehicle, u32 door)
-    DECL_THISCALL_TAIL(SetEnterCar, vehicle, door)
-    DECL_THISCALL_HEAD(SetExitCar, _ZN4CPed10SetExitCarEP8CVehiclej, void, CVehicle* vehicle, u32 door)
-    DECL_THISCALL_TAIL(SetExitCar, vehicle, door)
-    DECL_THISCALL_HEAD(SetSeekCar, _ZN4CPed10SetSeekCarEP8CVehiclej, void, CVehicle* vehicle, u32 door)
-    DECL_THISCALL_TAIL(SetSeekCar, vehicle, door)
-    DECL_THISCALL_HEAD(SetCarJack, _ZN4CPed10SetCarJackEP8CVehicle, void, CVehicle* vehicle)
-    DECL_THISCALL_TAIL(SetCarJack, vehicle)
-    DECL_THISCALL_HEAD(WarpPedIntoCar, _ZN4CPed14WarpPedIntoCarEP8CVehicle, void, CVehicle* vehicle)
-    DECL_THISCALL_TAIL(WarpPedIntoCar, vehicle)
-    DECL_THISCALL_HEAD(SetExitBoat, _ZN4CPed11SetExitBoatEP8CVehicle, void, CVehicle* vehicle)
-    DECL_THISCALL_TAIL(SetExitBoat, vehicle)
-    DECL_THISCALL_HEAD(SetSeekBoatPosition, _ZN4CPed19SetSeekBoatPositionEP8CVehicle, void, CVehicle* vehicle)
-    DECL_THISCALL_TAIL(SetSeekBoatPosition, vehicle)
-    DECL_THISCALL_HEAD(CanSeeEntity, _ZN4CPed12CanSeeEntityEP7CEntityf, bool, CEntity* entity, float limitAngle)
-    DECL_THISCALL_TAIL(CanSeeEntity, entity, limitAngle)
-    DECL_THISCALL_HEAD(OurPedCanSeeThisOne, _ZN4CPed19OurPedCanSeeThisOneEP7CEntityb, bool, CEntity* entity, bool shootablesDoBlock)
-    DECL_THISCALL_TAIL(OurPedCanSeeThisOne, entity, shootablesDoBlock)
-    DECL_THISCALL_HEAD(CanBeDamagedByThisGangMember, _ZN4CPed28CanBeDamagedByThisGangMemberEPS_, bool, CPed* ped)
-    DECL_THISCALL_TAIL(CanBeDamagedByThisGangMember, ped)
-    DECL_THISCALL_HEAD(CanPedJumpThis, _ZN4CPed14CanPedJumpThisEP7CEntityP7CVector, bool, CEntity* entity, CVector* position)
-    DECL_THISCALL_TAIL(CanPedJumpThis, entity, position)
-    DECL_THISCALL_HEAD(GetHeadAndFootPositions, _ZN4CPed23GetHeadAndFootPositionsER7CVectorS1_b, void, CVector& head, CVector& foot, bool adjustForCamera)
-    DECL_THISCALL_TAIL(GetHeadAndFootPositions, head, foot, adjustForCamera)
-    DECL_THISCALL_HEAD(ReactToAttack, _ZN4CPed13ReactToAttackEP7CEntity, void, CEntity* attacker)
-    DECL_THISCALL_TAIL(ReactToAttack, attacker)
-    DECL_THISCALL_HEAD(InformMyGangOfAttack, _ZN4CPed20InformMyGangOfAttackEP7CEntity, void, CEntity* attacker)
-    DECL_THISCALL_TAIL(InformMyGangOfAttack, attacker)
-    DECL_THISCALL_HEAD(RegisterThreatWithGangPeds, _ZN4CPed26RegisterThreatWithGangPedsEP7CEntity, void, CEntity* threat)
-    DECL_THISCALL_TAIL(RegisterThreatWithGangPeds, threat)
-    DECL_THISCALL_HEAD(Say, _ZN4CPed3SayEt, void, u16 sound)
-    DECL_THISCALL_TAIL(Say, sound)
+    DECL_THISCALL_SIMPLE(SetWaitState, _ZN4CPed12SetWaitStateE10eWaitStatePv, void, (eWaitState state, void* time), (state, time));
+    DECL_THISCALL_SIMPLE(SetEnterCar, _ZN4CPed11SetEnterCarEP8CVehiclej, void, (CVehicle* vehicle, u32 door), (vehicle, door));
+    DECL_THISCALL_SIMPLE(SetExitCar, _ZN4CPed10SetExitCarEP8CVehiclej, void, (CVehicle* vehicle, u32 door), (vehicle, door));
+    DECL_THISCALL_SIMPLE(SetSeekCar, _ZN4CPed10SetSeekCarEP8CVehiclej, void, (CVehicle* vehicle, u32 door), (vehicle, door));
+    DECL_THISCALL_SIMPLE(SetCarJack, _ZN4CPed10SetCarJackEP8CVehicle, void, (CVehicle* vehicle), (vehicle));
+    DECL_THISCALL_SIMPLE(WarpPedIntoCar, _ZN4CPed14WarpPedIntoCarEP8CVehicle, void, (CVehicle* vehicle), (vehicle));
+    DECL_THISCALL_SIMPLE(SetExitBoat, _ZN4CPed11SetExitBoatEP8CVehicle, void, (CVehicle* vehicle), (vehicle));
+    DECL_THISCALL_SIMPLE(SetSeekBoatPosition, _ZN4CPed19SetSeekBoatPositionEP8CVehicle, void, (CVehicle* vehicle), (vehicle));
+    DECL_THISCALL_SIMPLE(CanSeeEntity, _ZN4CPed12CanSeeEntityEP7CEntityf, bool, (CEntity* entity, float limitAngle), (entity, limitAngle));
+    DECL_THISCALL_SIMPLE(OurPedCanSeeThisOne, _ZN4CPed19OurPedCanSeeThisOneEP7CEntityb, bool, (CEntity* entity, bool shootablesDoBlock), (entity, shootablesDoBlock));
+    DECL_THISCALL_SIMPLE(CanBeDamagedByThisGangMember, _ZN4CPed28CanBeDamagedByThisGangMemberEPS_, bool, (CPed* ped), (ped));
+    DECL_THISCALL_SIMPLE(CanPedJumpThis, _ZN4CPed14CanPedJumpThisEP7CEntityP7CVector, bool, (CEntity* entity, CVector* position), (entity, position));
+    DECL_THISCALL_SIMPLE(GetHeadAndFootPositions, _ZN4CPed23GetHeadAndFootPositionsER7CVectorS1_b, void, (CVector& head, CVector& foot, bool adjustForCamera), (head, foot, adjustForCamera));
+    DECL_THISCALL_SIMPLE(ReactToAttack, _ZN4CPed13ReactToAttackEP7CEntity, void, (CEntity* attacker), (attacker));
+    DECL_THISCALL_SIMPLE(InformMyGangOfAttack, _ZN4CPed20InformMyGangOfAttackEP7CEntity, void, (CEntity* attacker), (attacker));
+    DECL_THISCALL_SIMPLE(RegisterThreatWithGangPeds, _ZN4CPed26RegisterThreatWithGangPedsEP7CEntity, void, (CEntity* threat), (threat));
+    DECL_THISCALL_SIMPLE(Say, _ZN4CPed3SayEt, void, (u16 sound), (sound));
     DECL_THISCALL_NAMED_HEAD(Say1, Say, _ZN4CPed3SayEti, void, u16 sound, i32 time)
     DECL_THISCALL_TAIL(Say1, sound, time)
-    DECL_THISCALL_HEAD(WorkOutHeadingForMovingFirstPerson, _ZN4CPed34WorkOutHeadingForMovingFirstPersonEf, float, float heading)
-    DECL_THISCALL_TAIL(WorkOutHeadingForMovingFirstPerson, heading)
-    DECL_THISCALL_HEAD(SetLookTimer, _ZN4CPed12SetLookTimerEj, void, u32 time)
-    DECL_THISCALL_TAIL(SetLookTimer, time)
-    DECL_THISCALL_HEAD(SetAttackTimer, _ZN4CPed14SetAttackTimerEj, void, u32 time)
-    DECL_THISCALL_TAIL(SetAttackTimer, time)
-    DECL_THISCALL_HEAD(SetObjectiveTimer, _ZN4CPed17SetObjectiveTimerEj, void, u32 time)
-    DECL_THISCALL_TAIL(SetObjectiveTimer, time)
-    DECL_THISCALL_HEAD(SetShootTimer, _ZN4CPed13SetShootTimerEj, void, u32 time)
-    DECL_THISCALL_TAIL(SetShootTimer, time)
-    DECL_THISCALL_HEAD(Undress, _ZN4CPed7UndressEPKc, void, char const* modelName)
-    DECL_THISCALL_TAIL(Undress, modelName)
-    DECL_THISCALL_HEAD(SetPedStats, _ZN4CPed11SetPedStatsE9ePedStats, void, ePedStats stats)
-    DECL_THISCALL_TAIL(SetPedStats, stats)
+    DECL_THISCALL_SIMPLE(WorkOutHeadingForMovingFirstPerson, _ZN4CPed34WorkOutHeadingForMovingFirstPersonEf, float, (float heading), (heading));
+    DECL_THISCALL_SIMPLE(SetLookTimer, _ZN4CPed12SetLookTimerEj, void, (u32 time), (time));
+    DECL_THISCALL_SIMPLE(SetAttackTimer, _ZN4CPed14SetAttackTimerEj, void, (u32 time), (time));
+    DECL_THISCALL_SIMPLE(SetObjectiveTimer, _ZN4CPed17SetObjectiveTimerEj, void, (u32 time), (time));
+    DECL_THISCALL_SIMPLE(SetShootTimer, _ZN4CPed13SetShootTimerEj, void, (u32 time), (time));
+    DECL_THISCALL_SIMPLE(Undress, _ZN4CPed7UndressEPKc, void, (char const* modelName), (modelName));
+    DECL_THISCALL_SIMPLE(SetPedStats, _ZN4CPed11SetPedStatsE9ePedStats, void, (ePedStats stats), (stats));
 
-    DECL_THISCALL_HEAD(InflictDamage, _ZN4CPed13InflictDamageEPv11eWeaponTypef14ePedPieceTypesh, bool, void* damager, eWeaponType weapon, float damage, ePedPieceTypes piece, u8 direction)
-    DECL_THISCALL_TAIL(InflictDamage, damager, weapon, damage, piece, direction)
-    DECL_THISCALL_HEAD(ApplyHeadShot, _ZN4CPed13ApplyHeadShotE11eWeaponType7CVectorh, void, eWeaponType weapon, CVector position, u8 force)
-    DECL_THISCALL_TAIL(ApplyHeadShot, weapon, position, force)
-    DECL_THISCALL_HEAD(RemoveBodyPart, _ZN4CPed14RemoveBodyPartEia, void, i32 node, i8 direction)
-    DECL_THISCALL_TAIL(RemoveBodyPart, node, direction)
-    DECL_THISCALL_HEAD(SetDie, _ZN4CPed6SetDieE11AnimationIdff, void, AnimationId anim, float blendDelta, float speed)
-    DECL_THISCALL_TAIL(SetDie, anim, blendDelta, speed)
-    DECL_THISCALL_HEAD(SetFall, _ZN4CPed7SetFallEi11AnimationIdh, void, i32 extraTime, AnimationId anim, u8 evenIfNotInControl)
-    DECL_THISCALL_TAIL(SetFall, extraTime, anim, evenIfNotInControl)
-    DECL_THISCALL_HEAD(SetWanderPath, _ZN4CPed13SetWanderPathEa, bool, i8 direction)
-    DECL_THISCALL_TAIL(SetWanderPath, direction)
-    DECL_THISCALL_HEAD(SetFollowPath, _ZN4CPed13SetFollowPathERK7CVectorf10eMoveStateP7CEntityS5_i, bool, CVector const& destination, float distance, eMoveState moveState, CEntity* walkAround, CEntity* target, i32 time)
-    DECL_THISCALL_TAIL(SetFollowPath, destination, distance, moveState, walkAround, target, time)
-    DECL_THISCALL_HEAD(SetFormation, _ZN4CPed12SetFormationE10eFormation, void, eFormation formation)
-    DECL_THISCALL_TAIL(SetFormation, formation)
-    DECL_THISCALL_HEAD(SetNewAttraction, _ZN4CPed16SetNewAttractionEP13CPedAttractorRK7CVectorffi, void, CPedAttractor* attractor, CVector const& position, float heading, float distance, i32 queuePosition)
-    DECL_THISCALL_TAIL(SetNewAttraction, attractor, position, heading, distance, queuePosition)
-    DECL_THISCALL_HEAD(AttachPedToEntity, _ZN4CPed17AttachPedToEntityEP7CEntity7CVectortf11eWeaponType, void, CEntity* entity, CVector offset, u16 attachType, float rotation, eWeaponType weapon)
-    DECL_THISCALL_TAIL(AttachPedToEntity, entity, offset, attachType, rotation, weapon)
+    DECL_THISCALL_SIMPLE(InflictDamage, _ZN4CPed13InflictDamageEPv11eWeaponTypef14ePedPieceTypesh, bool, (void* damager, eWeaponType weapon, float damage, ePedPieceTypes piece, u8 direction), (damager, weapon, damage, piece, direction));
+    DECL_THISCALL_SIMPLE(ApplyHeadShot, _ZN4CPed13ApplyHeadShotE11eWeaponType7CVectorh, void, (eWeaponType weapon, CVector position, u8 force), (weapon, position, force));
+    DECL_THISCALL_SIMPLE(RemoveBodyPart, _ZN4CPed14RemoveBodyPartEia, void, (i32 node, i8 direction), (node, direction));
+    DECL_THISCALL_SIMPLE(SetDie, _ZN4CPed6SetDieE11AnimationIdff, void, (AnimationId anim, float blendDelta, float speed), (anim, blendDelta, speed));
+    DECL_THISCALL_SIMPLE(SetFall, _ZN4CPed7SetFallEi11AnimationIdh, void, (i32 extraTime, AnimationId anim, u8 evenIfNotInControl), (extraTime, anim, evenIfNotInControl));
+    DECL_THISCALL_SIMPLE(SetWanderPath, _ZN4CPed13SetWanderPathEa, bool, (i8 direction), (direction));
+    DECL_THISCALL_SIMPLE(SetFollowPath, _ZN4CPed13SetFollowPathERK7CVectorf10eMoveStateP7CEntityS5_i, bool, (CVector const& destination, float distance, eMoveState moveState, CEntity* walkAround, CEntity* target, i32 time), (destination, distance, moveState, walkAround, target, time));
+    DECL_THISCALL_SIMPLE(SetFormation, _ZN4CPed12SetFormationE10eFormation, void, (eFormation formation), (formation));
+    DECL_THISCALL_SIMPLE(SetNewAttraction, _ZN4CPed16SetNewAttractionEP13CPedAttractorRK7CVectorffi, void, (CPedAttractor* attractor, CVector const& position, float heading, float distance, i32 queuePosition), (attractor, position, heading, distance, queuePosition));
+    DECL_THISCALL_SIMPLE(AttachPedToEntity, _ZN4CPed17AttachPedToEntityEP7CEntity7CVectortf11eWeaponType, void, (CEntity* entity, CVector offset, u16 attachType, float rotation, eWeaponType weapon), (entity, offset, attachType, rotation, weapon));
     DECL_THISCALL_SIMPLE(DettachPedFromEntity, _ZN4CPed20DettachPedFromEntityEv, void);
-    DECL_THISCALL_HEAD(StartFightAttack, _ZN4CPed16StartFightAttackEh, void, u8 buttonPressure)
-    DECL_THISCALL_TAIL(StartFightAttack, buttonPressure)
-    DECL_THISCALL_HEAD(StartFightDefend, _ZN4CPed16StartFightDefendEhhh, void, u8 direction, u8 hitLevel, u8 strength)
-    DECL_THISCALL_TAIL(StartFightDefend, direction, hitLevel, strength)
-    DECL_THISCALL_HEAD(EndFight, _ZN4CPed8EndFightEh, void, u8 endType)
-    DECL_THISCALL_TAIL(EndFight, endType)
-    DECL_THISCALL_HEAD(FightStrike, _ZN4CPed11FightStrikeER7CVectorb, bool, CVector& touchPoint, bool useWeapon)
-    DECL_THISCALL_TAIL(FightStrike, touchPoint, useWeapon)
-    DECL_THISCALL_HEAD(FightHitPed, _ZN4CPed11FightHitPedEPS_R7CVectorS2_s, void, CPed* ped, CVector& touchPoint, CVector& direction, i16 piece)
-    DECL_THISCALL_TAIL(FightHitPed, ped, touchPoint, direction, piece)
+    DECL_THISCALL_SIMPLE(StartFightAttack, _ZN4CPed16StartFightAttackEh, void, (u8 buttonPressure), (buttonPressure));
+    DECL_THISCALL_SIMPLE(StartFightDefend, _ZN4CPed16StartFightDefendEhhh, void, (u8 direction, u8 hitLevel, u8 strength), (direction, hitLevel, strength));
+    DECL_THISCALL_SIMPLE(EndFight, _ZN4CPed8EndFightEh, void, (u8 endType), (endType));
+    DECL_THISCALL_SIMPLE(FightStrike, _ZN4CPed11FightStrikeER7CVectorb, bool, (CVector& touchPoint, bool useWeapon), (touchPoint, useWeapon));
+    DECL_THISCALL_SIMPLE(FightHitPed, _ZN4CPed11FightHitPedEPS_R7CVectorS2_s, void, (CPed* ped, CVector& touchPoint, CVector& direction, i16 piece), (ped, touchPoint, direction, piece));
     DECL_THISCALL_SIMPLE(SetFollowPathStatic, _ZN4CPed19SetFollowPathStaticEv, bool);
     DECL_THISCALL_SIMPLE(SetFollowPathDynamic, _ZN4CPed20SetFollowPathDynamicEv, bool);
 
@@ -395,94 +337,53 @@ DECL_CLASS_BASED(CPed, CPhysical)
     DECL_THISCALL_SIMPLE(Wait, _ZN4CPed4WaitEv, void);
     DECL_THISCALL_SIMPLE(Mug, _ZN4CPed3MugEv, void);
     DECL_THISCALL_SIMPLE(PedShuffle, _ZN4CPed10PedShuffleEv, void);
-    DECL_THISCALL_HEAD(GetNearestDoor, _ZN4CPed14GetNearestDoorEP8CVehicleR7CVector, void, CVehicle* vehicle, CVector& position)
-    DECL_THISCALL_TAIL(GetNearestDoor, vehicle, position)
-    DECL_THISCALL_HEAD(GetNearestPassengerDoor, _ZN4CPed23GetNearestPassengerDoorEP8CVehicleR7CVector, bool, CVehicle* vehicle, CVector& position)
-    DECL_THISCALL_TAIL(GetNearestPassengerDoor, vehicle, position)
-    DECL_THISCALL_HEAD(GetNearestTrainDoor, _ZN4CPed19GetNearestTrainDoorEP8CVehicleR7CVector, u8, CVehicle* vehicle, CVector& position)
-    DECL_THISCALL_TAIL(GetNearestTrainDoor, vehicle, position)
-    DECL_THISCALL_HEAD(GetNearestTrainPedPosition, _ZN4CPed26GetNearestTrainPedPositionEP8CVehicleR7CVector, u8, CVehicle* vehicle, CVector& position)
-    DECL_THISCALL_TAIL(GetNearestTrainPedPosition, vehicle, position)
-    DECL_THISCALL_HEAD(GoToNearestDoor, _ZN4CPed15GoToNearestDoorEP8CVehicle, void, CVehicle* vehicle)
-    DECL_THISCALL_TAIL(GoToNearestDoor, vehicle)
-    DECL_THISCALL_HEAD(SetChat, _ZN4CPed7SetChatEP7CEntityj, void, CEntity* entity, u32 time)
-    DECL_THISCALL_TAIL(SetChat, entity, time)
-    DECL_THISCALL_HEAD(WillChat, _ZN4CPed8WillChatEPS_, bool, CPed* ped)
-    DECL_THISCALL_TAIL(WillChat, ped)
-    DECL_THISCALL_HEAD(SetSolicit, _ZN4CPed10SetSolicitEj, void, u32 time)
-    DECL_THISCALL_TAIL(SetSolicit, time)
-    DECL_THISCALL_HEAD(WarpPedToNearEntityOffScreen, _ZN4CPed28WarpPedToNearEntityOffScreenEP7CEntity, bool, CEntity* entity)
-    DECL_THISCALL_TAIL(WarpPedToNearEntityOffScreen, entity)
-    DECL_THISCALL_HEAD(SetEvasiveStep, _ZN4CPed14SetEvasiveStepEP9CPhysicalh, void, CPhysical* entity, u8 direction)
-    DECL_THISCALL_TAIL(SetEvasiveStep, entity, direction)
-    DECL_THISCALL_HEAD(SetEvasiveDive, _ZN4CPed14SetEvasiveDiveEP9CPhysicalh, void, CPhysical* entity, u8 direction)
-    DECL_THISCALL_TAIL(SetEvasiveDive, entity, direction)
-    DECL_THISCALL_HEAD(SetInvestigateEvent, _ZN4CPed19SetInvestigateEventE10eEventType9CVector2Dftf, void, eEventType eventType, CVector2D position, float distance, u16 time, float angle)
-    DECL_THISCALL_TAIL(SetInvestigateEvent, eventType, position, distance, time, angle)
-    DECL_THISCALL_HEAD(SetBeingDraggedFromCar, _ZN4CPed22SetBeingDraggedFromCarEP8CVehiclejb, void, CVehicle* vehicle, u32 door, bool quickJack)
-    DECL_THISCALL_TAIL(SetBeingDraggedFromCar, vehicle, door, quickJack)
-    DECL_THISCALL_HEAD(SetEnterCar_AllClear, _ZN4CPed20SetEnterCar_AllClearEP8CVehiclejj, void, CVehicle* vehicle, u32 door, u32 flags)
-    DECL_THISCALL_TAIL(SetEnterCar_AllClear, vehicle, door, flags)
-    DECL_THISCALL_HEAD(SetCarJack_AllClear, _ZN4CPed19SetCarJack_AllClearEP8CVehiclejj, void, CVehicle* vehicle, u32 door, u32 flags)
-    DECL_THISCALL_TAIL(SetCarJack_AllClear, vehicle, door, flags)
-    DECL_THISCALL_HEAD(SetFollowRoute, _ZN4CPed14SetFollowRouteEss, void, i16 route, i16 direction)
-    DECL_THISCALL_TAIL(SetFollowRoute, route, direction)
-    DECL_THISCALL_HEAD(HaveReachedNextPointOnRoute, _ZN4CPed27HaveReachedNextPointOnRouteEf, bool, float distance)
-    DECL_THISCALL_TAIL(HaveReachedNextPointOnRoute, distance)
-    DECL_THISCALL_HEAD(SetDirectionToWalkAroundObject, _ZN4CPed30SetDirectionToWalkAroundObjectEP7CEntity, void, CEntity* entity)
-    DECL_THISCALL_TAIL(SetDirectionToWalkAroundObject, entity)
-    DECL_THISCALL_HEAD(SetDirectionToWalkAroundVehicle, _ZN4CPed31SetDirectionToWalkAroundVehicleEP8CVehicle, bool, CVehicle* vehicle)
-    DECL_THISCALL_TAIL(SetDirectionToWalkAroundVehicle, vehicle)
-    DECL_THISCALL_HEAD(PossiblyFindBetterPosToSeekCar, _ZN4CPed30PossiblyFindBetterPosToSeekCarEP7CVectorP8CVehicle, bool, CVector* position, CVehicle* vehicle)
-    DECL_THISCALL_TAIL(PossiblyFindBetterPosToSeekCar, position, vehicle)
-    DECL_THISCALL_HEAD(SetLook, _ZN4CPed7SetLookEP7CEntity, void, CEntity* entity)
-    DECL_THISCALL_TAIL(SetLook, entity)
+    DECL_THISCALL_SIMPLE(GetNearestDoor, _ZN4CPed14GetNearestDoorEP8CVehicleR7CVector, void, (CVehicle* vehicle, CVector& position), (vehicle, position));
+    DECL_THISCALL_SIMPLE(GetNearestPassengerDoor, _ZN4CPed23GetNearestPassengerDoorEP8CVehicleR7CVector, bool, (CVehicle* vehicle, CVector& position), (vehicle, position));
+    DECL_THISCALL_SIMPLE(GetNearestTrainDoor, _ZN4CPed19GetNearestTrainDoorEP8CVehicleR7CVector, u8, (CVehicle* vehicle, CVector& position), (vehicle, position));
+    DECL_THISCALL_SIMPLE(GetNearestTrainPedPosition, _ZN4CPed26GetNearestTrainPedPositionEP8CVehicleR7CVector, u8, (CVehicle* vehicle, CVector& position), (vehicle, position));
+    DECL_THISCALL_SIMPLE(GoToNearestDoor, _ZN4CPed15GoToNearestDoorEP8CVehicle, void, (CVehicle* vehicle), (vehicle));
+    DECL_THISCALL_SIMPLE(SetChat, _ZN4CPed7SetChatEP7CEntityj, void, (CEntity* entity, u32 time), (entity, time));
+    DECL_THISCALL_SIMPLE(WillChat, _ZN4CPed8WillChatEPS_, bool, (CPed* ped), (ped));
+    DECL_THISCALL_SIMPLE(SetSolicit, _ZN4CPed10SetSolicitEj, void, (u32 time), (time));
+    DECL_THISCALL_SIMPLE(WarpPedToNearEntityOffScreen, _ZN4CPed28WarpPedToNearEntityOffScreenEP7CEntity, bool, (CEntity* entity), (entity));
+    DECL_THISCALL_SIMPLE(SetEvasiveStep, _ZN4CPed14SetEvasiveStepEP9CPhysicalh, void, (CPhysical* entity, u8 direction), (entity, direction));
+    DECL_THISCALL_SIMPLE(SetEvasiveDive, _ZN4CPed14SetEvasiveDiveEP9CPhysicalh, void, (CPhysical* entity, u8 direction), (entity, direction));
+    DECL_THISCALL_SIMPLE(SetInvestigateEvent, _ZN4CPed19SetInvestigateEventE10eEventType9CVector2Dftf, void, (eEventType eventType, CVector2D position, float distance, u16 time, float angle), (eventType, position, distance, time, angle));
+    DECL_THISCALL_SIMPLE(SetBeingDraggedFromCar, _ZN4CPed22SetBeingDraggedFromCarEP8CVehiclejb, void, (CVehicle* vehicle, u32 door, bool quickJack), (vehicle, door, quickJack));
+    DECL_THISCALL_SIMPLE(SetEnterCar_AllClear, _ZN4CPed20SetEnterCar_AllClearEP8CVehiclejj, void, (CVehicle* vehicle, u32 door, u32 flags), (vehicle, door, flags));
+    DECL_THISCALL_SIMPLE(SetCarJack_AllClear, _ZN4CPed19SetCarJack_AllClearEP8CVehiclejj, void, (CVehicle* vehicle, u32 door, u32 flags), (vehicle, door, flags));
+    DECL_THISCALL_SIMPLE(SetFollowRoute, _ZN4CPed14SetFollowRouteEss, void, (i16 route, i16 direction), (route, direction));
+    DECL_THISCALL_SIMPLE(HaveReachedNextPointOnRoute, _ZN4CPed27HaveReachedNextPointOnRouteEf, bool, (float distance), (distance));
+    DECL_THISCALL_SIMPLE(SetDirectionToWalkAroundObject, _ZN4CPed30SetDirectionToWalkAroundObjectEP7CEntity, void, (CEntity* entity), (entity));
+    DECL_THISCALL_SIMPLE(SetDirectionToWalkAroundVehicle, _ZN4CPed31SetDirectionToWalkAroundVehicleEP8CVehicle, bool, (CVehicle* vehicle), (vehicle));
+    DECL_THISCALL_SIMPLE(PossiblyFindBetterPosToSeekCar, _ZN4CPed30PossiblyFindBetterPosToSeekCarEP7CVectorP8CVehicle, bool, (CVector* position, CVehicle* vehicle), (position, vehicle));
+    DECL_THISCALL_SIMPLE(SetLook, _ZN4CPed7SetLookEP7CEntity, void, (CEntity* entity), (entity));
     DECL_THISCALL_NAMED_HEAD(SetLook1, SetLook, _ZN4CPed7SetLookEf, void, float direction)
     DECL_THISCALL_TAIL(SetLook1, direction)
-    DECL_THISCALL_HEAD(SetWeaponLockOnTarget, _ZN4CPed21SetWeaponLockOnTargetEP7CEntity, void, CEntity* entity)
-    DECL_THISCALL_TAIL(SetWeaponLockOnTarget, entity)
-    DECL_THISCALL_HEAD(IsTemporaryObjective, _ZN4CPed20IsTemporaryObjectiveE10eObjective, bool, eObjective objective)
-    DECL_THISCALL_TAIL(IsTemporaryObjective, objective)
-    DECL_THISCALL_HEAD(ForceStoredObjective, _ZN4CPed20ForceStoredObjectiveE10eObjective, void, eObjective objective)
-    DECL_THISCALL_TAIL(ForceStoredObjective, objective)
+    DECL_THISCALL_SIMPLE(SetWeaponLockOnTarget, _ZN4CPed21SetWeaponLockOnTargetEP7CEntity, void, (CEntity* entity), (entity));
+    DECL_THISCALL_SIMPLE(IsTemporaryObjective, _ZN4CPed20IsTemporaryObjectiveE10eObjective, bool, (eObjective objective), (objective));
+    DECL_THISCALL_SIMPLE(ForceStoredObjective, _ZN4CPed20ForceStoredObjectiveE10eObjective, void, (eObjective objective), (objective));
     DECL_THISCALL_NAMED_HEAD(SetObjective6, SetObjective, _ZN4CPed12SetObjectiveE10eObjectivei, void, eObjective objective, i32 value)
     DECL_THISCALL_TAIL(SetObjective6, objective, value)
-    DECL_THISCALL_HEAD(AddInCarAnims, _ZN4CPed13AddInCarAnimsEP8CVehicleb, void, CVehicle* vehicle, bool driver)
-    DECL_THISCALL_TAIL(AddInCarAnims, vehicle, driver)
-    DECL_THISCALL_HEAD(RemoveInCarAnims, _ZN4CPed16RemoveInCarAnimsEb, void, bool onlyDriveby)
-    DECL_THISCALL_TAIL(RemoveInCarAnims, onlyDriveby)
-    DECL_THISCALL_HEAD(RemoveWeaponAnims, _ZN4CPed17RemoveWeaponAnimsEif, void, i32 animationId, float blendDelta)
-    DECL_THISCALL_TAIL(RemoveWeaponAnims, animationId, blendDelta)
-    DECL_THISCALL_HEAD(PlayHitSound, _ZN4CPed12PlayHitSoundEPS_, void, CPed* ped)
-    DECL_THISCALL_TAIL(PlayHitSound, ped)
+    DECL_THISCALL_SIMPLE(AddInCarAnims, _ZN4CPed13AddInCarAnimsEP8CVehicleb, void, (CVehicle* vehicle, bool driver), (vehicle, driver));
+    DECL_THISCALL_SIMPLE(RemoveInCarAnims, _ZN4CPed16RemoveInCarAnimsEb, void, (bool onlyDriveby), (onlyDriveby));
+    DECL_THISCALL_SIMPLE(RemoveWeaponAnims, _ZN4CPed17RemoveWeaponAnimsEif, void, (i32 animationId, float blendDelta), (animationId, blendDelta));
+    DECL_THISCALL_SIMPLE(PlayHitSound, _ZN4CPed12PlayHitSoundEPS_, void, (CPed* ped), (ped));
     DECL_THISCALL_NAMED_HEAD(PlayHitSound1, PlayHitSound, _ZN4CPed12PlayHitSoundE11eFightState, void, eFightState move)
     DECL_THISCALL_TAIL(PlayHitSound1, move)
-    DECL_THISCALL_HEAD(GetLocalDirection, _ZN4CPed17GetLocalDirectionERK9CVector2D, i32, CVector2D const& direction)
-    DECL_THISCALL_TAIL(GetLocalDirection, direction)
-    DECL_THISCALL_HEAD(IsPedHeadAbovePos, _ZN4CPed17IsPedHeadAbovePosEf, bool, float zOffset)
-    DECL_THISCALL_TAIL(IsPedHeadAbovePos, zOffset)
-    DECL_THISCALL_HEAD(FindBestCoordsFromNodes, _ZN4CPed23FindBestCoordsFromNodesE7CVectorPS0_, bool, CVector position, CVector* result)
-    DECL_THISCALL_TAIL(FindBestCoordsFromNodes, position, result)
-    DECL_THISCALL_HEAD(CheckForExplosions, _ZN4CPed18CheckForExplosionsER9CVector2D, bool, CVector2D& position)
-    DECL_THISCALL_TAIL(CheckForExplosions, position)
-    DECL_THISCALL_HEAD(CheckForPointBlankPeds, _ZN4CPed22CheckForPointBlankPedsEPS_, u8, CPed* ped)
-    DECL_THISCALL_TAIL(CheckForPointBlankPeds, ped)
-    DECL_THISCALL_HEAD(ChooseAttackPlayer, _ZN4CPed18ChooseAttackPlayerEhb, i32, u8 buttonPressure, bool fightWithWeapon)
-    DECL_THISCALL_TAIL(ChooseAttackPlayer, buttonPressure, fightWithWeapon)
-    DECL_THISCALL_HEAD(ChooseAttackAI, _ZN4CPed14ChooseAttackAIEhb, i32, u8 buttonPressure, bool fightWithWeapon)
-    DECL_THISCALL_TAIL(ChooseAttackAI, buttonPressure, fightWithWeapon)
-    DECL_THISCALL_HEAD(KillCharOnFootMelee, _ZN4CPed19KillCharOnFootMeleeER7CVectorS1_S1_, i32, CVector& targetPosition, CVector& seekPosition, CVector& distance)
-    DECL_THISCALL_TAIL(KillCharOnFootMelee, targetPosition, seekPosition, distance)
-    DECL_THISCALL_HEAD(KillCharOnFootArmed, _ZN4CPed19KillCharOnFootArmedER7CVectorS1_S1_, i32, CVector& targetPosition, CVector& seekPosition, CVector& distance)
-    DECL_THISCALL_TAIL(KillCharOnFootArmed, targetPosition, seekPosition, distance)
-    DECL_THISCALL_HEAD(CollideWithPed, _ZN4CPed14CollideWithPedEPS_, void, CPed* ped)
-    DECL_THISCALL_TAIL(CollideWithPed, ped)
-    DECL_THISCALL_HEAD(ReactToPointGun, _ZN4CPed15ReactToPointGunEP7CEntity, void, CEntity* entity)
-    DECL_THISCALL_TAIL(ReactToPointGun, entity)
-    DECL_THISCALL_HEAD(SpawnFlyingComponent, _ZN4CPed20SpawnFlyingComponentEia, CObject*, i32 node, i8 direction)
-    DECL_THISCALL_TAIL(SpawnFlyingComponent, node, direction)
-    DECL_THISCALL_HEAD(CreateDeadPedPickupCoors, _ZN4CPed24CreateDeadPedPickupCoorsEPfS0_S0_, void, float* x, float* y, float* z)
-    DECL_THISCALL_TAIL(CreateDeadPedPickupCoors, x, y, z)
+    DECL_THISCALL_SIMPLE(GetLocalDirection, _ZN4CPed17GetLocalDirectionERK9CVector2D, i32, (CVector2D const& direction), (direction));
+    DECL_THISCALL_SIMPLE(IsPedHeadAbovePos, _ZN4CPed17IsPedHeadAbovePosEf, bool, (float zOffset), (zOffset));
+    DECL_THISCALL_SIMPLE(FindBestCoordsFromNodes, _ZN4CPed23FindBestCoordsFromNodesE7CVectorPS0_, bool, (CVector position, CVector* result), (position, result));
+    DECL_THISCALL_SIMPLE(CheckForExplosions, _ZN4CPed18CheckForExplosionsER9CVector2D, bool, (CVector2D& position), (position));
+    DECL_THISCALL_SIMPLE(CheckForPointBlankPeds, _ZN4CPed22CheckForPointBlankPedsEPS_, u8, (CPed* ped), (ped));
+    DECL_THISCALL_SIMPLE(ChooseAttackPlayer, _ZN4CPed18ChooseAttackPlayerEhb, i32, (u8 buttonPressure, bool fightWithWeapon), (buttonPressure, fightWithWeapon));
+    DECL_THISCALL_SIMPLE(ChooseAttackAI, _ZN4CPed14ChooseAttackAIEhb, i32, (u8 buttonPressure, bool fightWithWeapon), (buttonPressure, fightWithWeapon));
+    DECL_THISCALL_SIMPLE(KillCharOnFootMelee, _ZN4CPed19KillCharOnFootMeleeER7CVectorS1_S1_, i32, (CVector& targetPosition, CVector& seekPosition, CVector& distance), (targetPosition, seekPosition, distance));
+    DECL_THISCALL_SIMPLE(KillCharOnFootArmed, _ZN4CPed19KillCharOnFootArmedER7CVectorS1_S1_, i32, (CVector& targetPosition, CVector& seekPosition, CVector& distance), (targetPosition, seekPosition, distance));
+    DECL_THISCALL_SIMPLE(CollideWithPed, _ZN4CPed14CollideWithPedEPS_, void, (CPed* ped), (ped));
+    DECL_THISCALL_SIMPLE(ReactToPointGun, _ZN4CPed15ReactToPointGunEP7CEntity, void, (CEntity* entity), (entity));
+    DECL_THISCALL_SIMPLE(SpawnFlyingComponent, _ZN4CPed20SpawnFlyingComponentEia, CObject*, (i32 node, i8 direction), (node, direction));
+    DECL_THISCALL_SIMPLE(CreateDeadPedPickupCoors, _ZN4CPed24CreateDeadPedPickupCoorsEPfS0_S0_, void, (float* x, float* y, float* z), (x, y, z));
     DECL_THISCALL_SIMPLE(SeekFollowingPath, _ZN4CPed17SeekFollowingPathEv, CVector*);
     inline bool HasAttractor() const
     {
@@ -490,29 +391,19 @@ DECL_CLASS_BASED(CPed, CPhysical)
         return func(this);
     }
 
-    DECL_THISCALL_HEAD(SetPause, _ZN4CPed8SetPauseEi, void, i32 time)
-    DECL_THISCALL_TAIL(SetPause, time)
+    DECL_THISCALL_SIMPLE(SetPause, _ZN4CPed8SetPauseEi, void, (i32 time), (time));
     DECL_THISCALL_SIMPLE(Duck, _ZN4CPed4DuckEv, void);
-    DECL_THISCALL_HEAD(SetStagger, _ZN4CPed10SetStaggerE11AnimationId, void, AnimationId anim)
-    DECL_THISCALL_TAIL(SetStagger, anim)
-    DECL_THISCALL_HEAD(RunToReportCrime, _ZN4CPed16RunToReportCrimeE10eCrimeType, bool, eCrimeType crime)
-    DECL_THISCALL_TAIL(RunToReportCrime, crime)
-    DECL_THISCALL_HEAD(DoesLOSBulletHitPed, _ZN4CPed19DoesLOSBulletHitPedER9CColPoint, i32, CColPoint& point)
-    DECL_THISCALL_TAIL(DoesLOSBulletHitPed, point)
+    DECL_THISCALL_SIMPLE(SetStagger, _ZN4CPed10SetStaggerE11AnimationId, void, (AnimationId anim), (anim));
+    DECL_THISCALL_SIMPLE(RunToReportCrime, _ZN4CPed16RunToReportCrimeE10eCrimeType, bool, (eCrimeType crime), (crime));
+    DECL_THISCALL_SIMPLE(DoesLOSBulletHitPed, _ZN4CPed19DoesLOSBulletHitPedER9CColPoint, i32, (CColPoint& point), (point));
     DECL_THISCALL_SIMPLE(BeingDraggedFromCar, _ZN4CPed19BeingDraggedFromCarEv, void);
-    DECL_THISCALL_HEAD(LineUpPedWithCar, _ZN4CPed16LineUpPedWithCarEj, void, u32 phase)
-    DECL_THISCALL_TAIL(LineUpPedWithCar, phase)
-    DECL_THISCALL_HEAD(KillPedWithCar, _ZN4CPed14KillPedWithCarEP8CVehiclef, void, CVehicle* vehicle, float impulse)
-    DECL_THISCALL_TAIL(KillPedWithCar, vehicle, impulse)
-    DECL_THISCALL_HEAD(MakeTyresMuddySectorList, _ZN4CPed24MakeTyresMuddySectorListER8CPtrList, void, CPtrList& list)
-    DECL_THISCALL_TAIL(MakeTyresMuddySectorList, list)
+    DECL_THISCALL_SIMPLE(LineUpPedWithCar, _ZN4CPed16LineUpPedWithCarEj, void, (u32 phase), (phase));
+    DECL_THISCALL_SIMPLE(KillPedWithCar, _ZN4CPed14KillPedWithCarEP8CVehiclef, void, (CVehicle* vehicle, float impulse), (vehicle, impulse));
+    DECL_THISCALL_SIMPLE(MakeTyresMuddySectorList, _ZN4CPed24MakeTyresMuddySectorListER8CPtrList, void, (CPtrList& list), (list));
     DECL_THISCALL_SIMPLE(CheckAroundForPossibleCollisions, _ZN4CPed32CheckAroundForPossibleCollisionsEv, void);
-    DECL_THISCALL_HEAD(InsertPathNode, _ZN4CPed14InsertPathNodeEiRK7CVector, void, i32 index, CVector const& position)
-    DECL_THISCALL_TAIL(InsertPathNode, index, position)
-    DECL_THISCALL_HEAD(RecomputeFollowPathOnCollision, _ZN4CPed30RecomputeFollowPathOnCollisionEPK7CEntityRK7CVector, bool, CEntity const* entity, CVector const& position)
-    DECL_THISCALL_TAIL(RecomputeFollowPathOnCollision, entity, position)
-    DECL_THISCALL_HEAD(SortPeds, _ZN4CPed8SortPedsEPPS_ii, void, CPed** peds, i32 first, i32 last)
-    DECL_THISCALL_TAIL(SortPeds, peds, first, last)
+    DECL_THISCALL_SIMPLE(InsertPathNode, _ZN4CPed14InsertPathNodeEiRK7CVector, void, (i32 index, CVector const& position), (index, position));
+    DECL_THISCALL_SIMPLE(RecomputeFollowPathOnCollision, _ZN4CPed30RecomputeFollowPathOnCollisionEPK7CEntityRK7CVector, bool, (CEntity const* entity, CVector const& position), (entity, position));
+    DECL_THISCALL_SIMPLE(SortPeds, _ZN4CPed8SortPedsEPPS_ii, void, (CPed** peds, i32 first, i32 last), (peds, first, last));
 
     // Helper functions
     inline bool IsAlive() const { return m_fHealth > 0.0f && m_ePedState != PEDSTATE_DIE && m_ePedState != PEDSTATE_DEAD; }

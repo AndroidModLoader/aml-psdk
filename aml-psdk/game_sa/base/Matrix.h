@@ -48,77 +48,53 @@ DECL_CLASS(CMatrix)
     DECL_THISCALL_SIMPLE(Reorthogonalise, _ZN7CMatrix15ReorthogonaliseEv, void);
     DECL_THISCALL_SIMPLE(CheckIntegrity, _ZN7CMatrix14CheckIntegrityEv, void);
 
-    DECL_THISCALL_HEAD(ConvertToEulerAngles, _ZN7CMatrix20ConvertToEulerAnglesERfS0_S0_i, void, float &x, float &y, float &z, i32 order)
-    DECL_THISCALL_TAIL(ConvertToEulerAngles, x, y, z, order)
+    DECL_THISCALL_SIMPLE(ConvertToEulerAngles, _ZN7CMatrix20ConvertToEulerAnglesERfS0_S0_i, void, (float &x, float &y, float &z, i32 order), (x, y, z, order));
 
-    DECL_THISCALL_HEAD(ConvertFromEulerAngles, _ZN7CMatrix22ConvertFromEulerAnglesEfffi, void, float x, float y, float z, i32 order)
-    DECL_THISCALL_TAIL(ConvertFromEulerAngles, x, y, z, order)
+    DECL_THISCALL_SIMPLE(ConvertFromEulerAngles, _ZN7CMatrix22ConvertFromEulerAnglesEfffi, void, (float x, float y, float z, i32 order), (x, y, z, order));
 
-    DECL_THISCALL_HEAD(Attach, _ZN7CMatrix6AttachEP11RwMatrixTagb, void, RwMatrix *pRwMat, bool owner)
-    DECL_THISCALL_TAIL(Attach, pRwMat, owner)
+    DECL_THISCALL_SIMPLE(Attach, _ZN7CMatrix6AttachEP11RwMatrixTagb, void, (RwMatrix *pRwMat, bool owner), (pRwMat, owner));
 
-    DECL_THISCALL_HEAD(AttachRW, _ZN7CMatrix8AttachRWEP11RwMatrixTagb, void, RwMatrix *pRwMat, bool owner)
-    DECL_THISCALL_TAIL(AttachRW, pRwMat, owner)
+    DECL_THISCALL_SIMPLE(AttachRW, _ZN7CMatrix8AttachRWEP11RwMatrixTagb, void, (RwMatrix *pRwMat, bool owner), (pRwMat, owner));
 
-    DECL_THISCALL_HEAD(UpdateMatrix, _ZN7CMatrix12UpdateMatrixEP11RwMatrixTag, void, RwMatrix *pMatrix)
-    DECL_THISCALL_TAIL(UpdateMatrix, pMatrix)
+    DECL_THISCALL_SIMPLE(UpdateMatrix, _ZN7CMatrix12UpdateMatrixEP11RwMatrixTag, void, (RwMatrix *pMatrix), (pMatrix));
 
-    DECL_THISCALL_HEAD(UpdateRwMatrix, _ZNK7CMatrix14UpdateRwMatrixEP11RwMatrixTag, void, RwMatrix *pRwMatrix)
-    DECL_THISCALL_TAIL(UpdateRwMatrix, pRwMatrix)
+    DECL_THISCALL_SIMPLE(UpdateRwMatrix, _ZNK7CMatrix14UpdateRwMatrixEP11RwMatrixTag, void, (RwMatrix *pRwMatrix), (pRwMatrix));
 
-    DECL_THISCALL_HEAD(CopyOnlyMatrix, _ZN7CMatrix14CopyOnlyMatrixERKS_, void, const CMatrix &m)
-    DECL_THISCALL_TAIL(CopyOnlyMatrix, m)
+    DECL_THISCALL_SIMPLE(CopyOnlyMatrix, _ZN7CMatrix14CopyOnlyMatrixERKS_, void, (const CMatrix &m), (m));
 
-    DECL_THISCALL_HEAD(SetScale, _ZN7CMatrix8SetScaleEfff, void, float sx, float sy, float sz)
-    DECL_THISCALL_TAIL(SetScale, sx, sy, sz)
+    DECL_THISCALL_SIMPLE(SetScale, _ZN7CMatrix8SetScaleEfff, void, (float sx, float sy, float sz), (sx, sy, sz));
 
-    DECL_THISCALL_HEAD(SetScale2, _ZN7CMatrix8SetScaleEf, void, float s)
-    DECL_THISCALL_TAIL(SetScale2, s)
+    DECL_THISCALL_SIMPLE(SetScale2, _ZN7CMatrix8SetScaleEf, void, (float s), (s));
 
-    DECL_THISCALL_HEAD(SetTranslate, _ZN7CMatrix12SetTranslateEfff, void, float tx, float ty, float tz)
-    DECL_THISCALL_TAIL(SetTranslate, tx, ty, tz)
+    DECL_THISCALL_SIMPLE(SetTranslate, _ZN7CMatrix12SetTranslateEfff, void, (float tx, float ty, float tz), (tx, ty, tz));
 
-    DECL_THISCALL_HEAD(SetTranslateOnly, _ZN7CMatrix16SetTranslateOnlyEfff, void, float tx, float ty, float tz)
-    DECL_THISCALL_TAIL(SetTranslateOnly, tx, ty, tz)
+    DECL_THISCALL_SIMPLE(SetTranslateOnly, _ZN7CMatrix16SetTranslateOnlyEfff, void, (float tx, float ty, float tz), (tx, ty, tz));
 
-    DECL_THISCALL_HEAD(SetRotateXOnly, _ZN7CMatrix14SetRotateXOnlyEf, void, float a)
-    DECL_THISCALL_TAIL(SetRotateXOnly, a)
+    DECL_THISCALL_SIMPLE(SetRotateXOnly, _ZN7CMatrix14SetRotateXOnlyEf, void, (float a), (a));
 
-    DECL_THISCALL_HEAD(SetRotateYOnly, _ZN7CMatrix14SetRotateYOnlyEf, void, float a)
-    DECL_THISCALL_TAIL(SetRotateYOnly, a)
+    DECL_THISCALL_SIMPLE(SetRotateYOnly, _ZN7CMatrix14SetRotateYOnlyEf, void, (float a), (a));
 
-    DECL_THISCALL_HEAD(SetRotateZOnly, _ZN7CMatrix14SetRotateZOnlyEf, void, float a)
-    DECL_THISCALL_TAIL(SetRotateZOnly, a)
+    DECL_THISCALL_SIMPLE(SetRotateZOnly, _ZN7CMatrix14SetRotateZOnlyEf, void, (float a), (a));
 
-    DECL_THISCALL_HEAD(SetRotateX, _ZN7CMatrix10SetRotateXEf, void, float a)
-    DECL_THISCALL_TAIL(SetRotateX, a)
+    DECL_THISCALL_SIMPLE(SetRotateX, _ZN7CMatrix10SetRotateXEf, void, (float a), (a));
 
-    DECL_THISCALL_HEAD(SetRotateY, _ZN7CMatrix10SetRotateYEf, void, float a)
-    DECL_THISCALL_TAIL(SetRotateY, a)
+    DECL_THISCALL_SIMPLE(SetRotateY, _ZN7CMatrix10SetRotateYEf, void, (float a), (a));
 
-    DECL_THISCALL_HEAD(SetRotateZ, _ZN7CMatrix10SetRotateZEf, void, float a)
-    DECL_THISCALL_TAIL(SetRotateZ, a)
+    DECL_THISCALL_SIMPLE(SetRotateZ, _ZN7CMatrix10SetRotateZEf, void, (float a), (a));
 
-    DECL_THISCALL_HEAD(SetRotate, _ZN7CMatrix9SetRotateEfff, void, float ax, float ay, float az)
-    DECL_THISCALL_TAIL(SetRotate, ax, ay, az)
+    DECL_THISCALL_SIMPLE(SetRotate, _ZN7CMatrix9SetRotateEfff, void, (float ax, float ay, float az), (ax, ay, az));
 
-    DECL_THISCALL_HEAD(RotateX, _ZN7CMatrix7RotateXEf, void, float a)
-    DECL_THISCALL_TAIL(RotateX, a)
+    DECL_THISCALL_SIMPLE(RotateX, _ZN7CMatrix7RotateXEf, void, (float a), (a));
 
-    DECL_THISCALL_HEAD(RotateY, _ZN7CMatrix7RotateYEf, void, float a)
-    DECL_THISCALL_TAIL(RotateY, a)
+    DECL_THISCALL_SIMPLE(RotateY, _ZN7CMatrix7RotateYEf, void, (float a), (a));
 
-    DECL_THISCALL_HEAD(RotateZ, _ZN7CMatrix7RotateZEf, void, float a)
-    DECL_THISCALL_TAIL(RotateZ, a)
+    DECL_THISCALL_SIMPLE(RotateZ, _ZN7CMatrix7RotateZEf, void, (float a), (a));
 
-    DECL_THISCALL_HEAD(Rotate, _ZN7CMatrix6RotateEfff, void, float ax, float ay, float az)
-    DECL_THISCALL_TAIL(Rotate, ax, ay, az)
+    DECL_THISCALL_SIMPLE(Rotate, _ZN7CMatrix6RotateEfff, void, (float ax, float ay, float az), (ax, ay, az));
 
-    DECL_THISCALL_HEAD(ForceUpVector, _ZN7CMatrix13ForceUpVectorE7CVector, void, CVector NewUp)
-    DECL_THISCALL_TAIL(ForceUpVector, NewUp)
+    DECL_THISCALL_SIMPLE(ForceUpVector, _ZN7CMatrix13ForceUpVectorE7CVector, void, (CVector NewUp), (NewUp));
 
-    DECL_THISCALL_HEAD(CopyToRwMatrix, _ZNK7CMatrix14CopyToRwMatrixEP11RwMatrixTag, RwMatrix*, RwMatrix *pMatrix)
-    DECL_THISCALL_TAIL(CopyToRwMatrix, pMatrix)
+    DECL_THISCALL_SIMPLE(CopyToRwMatrix, _ZNK7CMatrix14CopyToRwMatrixEP11RwMatrixTag, RwMatrix*, (RwMatrix *pMatrix), (pMatrix));
 
     // Helper functions
     inline CMatrix()

@@ -60,10 +60,8 @@ DECL_CLASS_BASED(CObject, CPhysical)
     // Member functions
     DECL_THISCALL_SIMPLE(Init, _ZN7CObject4InitEv, void);
     DECL_THISCALL_SIMPLE(CanBeDeleted, _ZN7CObject12CanBeDeletedEv, bool);
-    DECL_THISCALL_HEAD(ObjectDamage, _ZN7CObject12ObjectDamageEf, void, float damage)
-    DECL_THISCALL_TAIL(ObjectDamage, damage)
-    DECL_THISCALL_HEAD(RefModelInfo, _ZN7CObject12RefModelInfoEi, void, i32 modelIndex)
-    DECL_THISCALL_TAIL(RefModelInfo, modelIndex)
+    DECL_THISCALL_SIMPLE(ObjectDamage, _ZN7CObject12ObjectDamageEf, void, (float damage), (damage));
+    DECL_THISCALL_SIMPLE(RefModelInfo, _ZN7CObject12RefModelInfoEi, void, (i32 modelIndex), (modelIndex));
 
     // Helper functions
     inline eObjectType GetObjectType() const { return static_cast<eObjectType>(m_nObjectType); }

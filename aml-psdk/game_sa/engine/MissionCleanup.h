@@ -26,10 +26,8 @@ DECL_CLASS(CMissionCleanup)
     DECL_THISCALL_SIMPLE(CheckIfCollisionHasLoadedForMissionObjects, _ZN15CMissionCleanup42CheckIfCollisionHasLoadedForMissionObjectsEv, void);
     DECL_THISCALL_SIMPLE(DoFadeScrewUpCheck, _ZN15CMissionCleanup18DoFadeScrewUpCheckEv, void);
 
-    DECL_THISCALL_HEAD(AddEntityToList, _ZN15CMissionCleanup15AddEntityToListEih, void, i32 handle, u8 type)
-    DECL_THISCALL_TAIL(AddEntityToList, handle, type)
-    DECL_THISCALL_HEAD(RemoveEntityFromList, _ZN15CMissionCleanup20RemoveEntityFromListEih, void, i32 handle, u8 type)
-    DECL_THISCALL_TAIL(RemoveEntityFromList, handle, type)
+    DECL_THISCALL_SIMPLE(AddEntityToList, _ZN15CMissionCleanup15AddEntityToListEih, void, (i32 handle, u8 type), (handle, type));
+    DECL_THISCALL_SIMPLE(RemoveEntityFromList, _ZN15CMissionCleanup20RemoveEntityFromListEih, void, (i32 handle, u8 type), (handle, type));
 
     // Member values
     tMissionCleanupEntity m_Objects[75];

@@ -69,8 +69,7 @@ DECL_CLASS_BASED(CEntity, CPlaceable)
 
     // Member functions
     DECL_THISCALL_SIMPLE(HasPreRenderEffects, _ZN7CEntity19HasPreRenderEffectsEv, bool);
-    DECL_THISCALL_HEAD(AttachToRwObject, _ZN7CEntity16AttachToRwObjectEP8RwObject, void, RwObject* object)
-    DECL_THISCALL_TAIL(AttachToRwObject, object)
+    DECL_THISCALL_SIMPLE(AttachToRwObject, _ZN7CEntity16AttachToRwObjectEP8RwObject, void, (RwObject* object), (object));
     DECL_THISCALL_SIMPLE(DetachFromRwObject, _ZN7CEntity18DetachFromRwObjectEv, void);
     DECL_THISCALL_SIMPLE(GetBoundCentre, _ZN7CEntity14GetBoundCentreEv, CVector);
     DECL_THISCALL_NAMED_HEAD(GetBoundCentre1, GetBoundCentre, _ZN7CEntity14GetBoundCentreER7CVector, void, CVector& out)
@@ -81,27 +80,22 @@ DECL_CLASS_BASED(CEntity, CPlaceable)
     DECL_THISCALL_SIMPLE(GetIsOnScreenComplex, _ZN7CEntity20GetIsOnScreenComplexEv, bool);
     DECL_THISCALL_SIMPLE(IsVisible, _ZN7CEntity9IsVisibleEv, bool);
     DECL_THISCALL_SIMPLE(IsVisibleComplex, _ZN7CEntity16IsVisibleComplexEv, bool);
-    DECL_THISCALL_HEAD(GetIsTouching, _ZN7CEntity13GetIsTouchingEPS_, bool, CEntity* entity)
-    DECL_THISCALL_TAIL(GetIsTouching, entity)
+    DECL_THISCALL_SIMPLE(GetIsTouching, _ZN7CEntity13GetIsTouchingEPS_, bool, (CEntity* entity), (entity));
     DECL_THISCALL_NAMED_HEAD(GetIsTouching1, GetIsTouching, _ZN7CEntity13GetIsTouchingERK7CVectorf, bool, CVector const& position, float radius)
     DECL_THISCALL_TAIL(GetIsTouching1, position, radius)
     DECL_THISCALL_SIMPLE(ModifyMatrixForTreeInWind, _ZN7CEntity25ModifyMatrixForTreeInWindEv, void);
     DECL_THISCALL_SIMPLE(ModifyMatrixForBannerInWind, _ZN7CEntity27ModifyMatrixForBannerInWindEv, void);
     DECL_THISCALL_SIMPLE(PreRenderForGlassWindow, _ZN7CEntity23PreRenderForGlassWindowEv, void);
     DECL_THISCALL_SIMPLE(SetupBigBuilding, _ZN7CEntity16SetupBigBuildingEv, void);
-    DECL_THISCALL_HEAD(SetRwObjectAlpha, _ZN7CEntity16SetRwObjectAlphaEi, void, i32 alpha)
-    DECL_THISCALL_TAIL(SetRwObjectAlpha, alpha)
+    DECL_THISCALL_SIMPLE(SetRwObjectAlpha, _ZN7CEntity16SetRwObjectAlphaEi, void, (i32 alpha), (alpha));
     DECL_THISCALL_SIMPLE(GetDistanceFromCentreOfMassToBaseOfModel, _ZN7CEntity40GetDistanceFromCentreOfMassToBaseOfModelEv, float);
-    DECL_THISCALL_HEAD(RegisterReference, _ZN7CEntity17RegisterReferenceEPPS_, void, CEntity** entity)
-    DECL_THISCALL_TAIL(RegisterReference, entity)
-    DECL_THISCALL_HEAD(CleanUpOldReference, _ZN7CEntity19CleanUpOldReferenceEPPS_, void, CEntity** entity)
-    DECL_THISCALL_TAIL(CleanUpOldReference, entity)
+    DECL_THISCALL_SIMPLE(RegisterReference, _ZN7CEntity17RegisterReferenceEPPS_, void, (CEntity** entity), (entity));
+    DECL_THISCALL_SIMPLE(CleanUpOldReference, _ZN7CEntity19CleanUpOldReferenceEPPS_, void, (CEntity** entity), (entity));
     DECL_THISCALL_SIMPLE(ResolveReferences, _ZN7CEntity17ResolveReferencesEv, void);
     DECL_THISCALL_SIMPLE(PruneReferences, _ZN7CEntity15PruneReferencesEv, void);
     DECL_THISCALL_SIMPLE(ProcessLightsForEntity, _ZN7CEntity22ProcessLightsForEntityEv, void);
     DECL_THISCALL_SIMPLE(IsEntityOccluded, _ZN7CEntity16IsEntityOccludedEv, bool);
-    DECL_THISCALL_HEAD(AddSteamsFromGround, _ZN7CEntity19AddSteamsFromGroundEP7CVector, void, CVector* position)
-    DECL_THISCALL_TAIL(AddSteamsFromGround, position)
+    DECL_THISCALL_SIMPLE(AddSteamsFromGround, _ZN7CEntity19AddSteamsFromGroundEP7CVector, void, (CVector* position), (position));
 
     // Helper functions
     inline eEntityType GetType() const { return static_cast<eEntityType>(m_nType); }

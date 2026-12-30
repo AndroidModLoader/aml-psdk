@@ -79,33 +79,24 @@ DECL_CLASS_BASED(CVehicleModelInfo, CClumpModelInfo)
     DECL_OBJECT_ARRAY_PLT(bool, ms_lightsOn, BYBIT(0x676CE0, 0x84BA08));
 
     // Member functions
-    DECL_THISCALL_HEAD(GetWheelPosn, _ZN17CVehicleModelInfo12GetWheelPosnEiR7CVectorb, void, i32 wheel, CVector& outVec, bool local)
-    DECL_THISCALL_TAIL(GetWheelPosn, wheel, outVec, local)
-    DECL_THISCALL_HEAD(GetOriginalCompPosition, _ZN17CVehicleModelInfo23GetOriginalCompPositionER7CVectori, bool, CVector& outVec, i32 component)
-    DECL_THISCALL_TAIL(GetOriginalCompPosition, outVec, component)
+    DECL_THISCALL_SIMPLE(GetWheelPosn, _ZN17CVehicleModelInfo12GetWheelPosnEiR7CVectorb, void, (i32 wheel, CVector& outVec, bool local), (wheel, outVec, local));
+    DECL_THISCALL_SIMPLE(GetOriginalCompPosition, _ZN17CVehicleModelInfo23GetOriginalCompPositionER7CVectori, bool, (CVector& outVec, i32 component), (outVec, component));
     DECL_THISCALL_SIMPLE(ChooseComponent, _ZN17CVehicleModelInfo15ChooseComponentEv, i32);
     DECL_THISCALL_SIMPLE(ChooseSecondComponent, _ZN17CVehicleModelInfo21ChooseSecondComponentEv, i32);
     DECL_THISCALL_SIMPLE(FindEditableMaterialList, _ZN17CVehicleModelInfo24FindEditableMaterialListEv, void);
-    DECL_THISCALL_HEAD(SetVehicleColour, _ZN17CVehicleModelInfo16SetVehicleColourEhhhh, void, u8 prim, u8 sec, u8 tert, u8 quat)
-    DECL_THISCALL_TAIL(SetVehicleColour, prim, sec, tert, quat)
-    DECL_THISCALL_HEAD(ChooseVehicleColour, _ZN17CVehicleModelInfo19ChooseVehicleColourERhS0_S0_S0_i, void, u8& prim, u8& sec, u8& tert, u8& quat, i32 variationShift)
-    DECL_THISCALL_TAIL(ChooseVehicleColour, prim, sec, tert, quat, variationShift)
+    DECL_THISCALL_SIMPLE(SetVehicleColour, _ZN17CVehicleModelInfo16SetVehicleColourEhhhh, void, (u8 prim, u8 sec, u8 tert, u8 quat), (prim, sec, tert, quat));
+    DECL_THISCALL_SIMPLE(ChooseVehicleColour, _ZN17CVehicleModelInfo19ChooseVehicleColourERhS0_S0_S0_i, void, (u8& prim, u8& sec, u8& tert, u8& quat, i32 variationShift), (prim, sec, tert, quat, variationShift));
     DECL_THISCALL_SIMPLE(DisableEnvMap, _ZN17CVehicleModelInfo13DisableEnvMapEv, void);
-    DECL_THISCALL_HEAD(SetEnvMapCoeff, _ZN17CVehicleModelInfo14SetEnvMapCoeffEf, void, float coeff)
-    DECL_THISCALL_TAIL(SetEnvMapCoeff, coeff)
+    DECL_THISCALL_SIMPLE(SetEnvMapCoeff, _ZN17CVehicleModelInfo14SetEnvMapCoeffEf, void, (float coeff), (coeff));
     DECL_THISCALL_SIMPLE(GetNumRemaps, _ZN17CVehicleModelInfo12GetNumRemapsEv, i32);
-    DECL_THISCALL_HEAD(AddRemap, _ZN17CVehicleModelInfo8AddRemapEPKc, void, char const* txd)
-    DECL_THISCALL_TAIL(AddRemap, txd)
+    DECL_THISCALL_SIMPLE(AddRemap, _ZN17CVehicleModelInfo8AddRemapEPKc, void, (char const* txd), (txd));
     DECL_THISCALL_SIMPLE(SetRenderPipelines, _ZN17CVehicleModelInfo18SetRenderPipelinesEv, void);
     DECL_THISCALL_SIMPLE(SetCarCustomPlate, _ZN17CVehicleModelInfo17SetCarCustomPlateEv, void);
-    DECL_THISCALL_HEAD(IsUpgradeAvailable, _ZN17CVehicleModelInfo18IsUpgradeAvailableE18VehicleUpgradePosn, bool, VehicleUpgradePosn upgrade)
-    DECL_THISCALL_TAIL(IsUpgradeAvailable, upgrade)
-    DECL_THISCALL_HEAD(SetCustomCarPlateText, _ZN17CVehicleModelInfo21SetCustomCarPlateTextEPc, void, char* text)
-    DECL_THISCALL_TAIL(SetCustomCarPlateText, text)
+    DECL_THISCALL_SIMPLE(IsUpgradeAvailable, _ZN17CVehicleModelInfo18IsUpgradeAvailableE18VehicleUpgradePosn, bool, (VehicleUpgradePosn upgrade), (upgrade));
+    DECL_THISCALL_SIMPLE(SetCustomCarPlateText, _ZN17CVehicleModelInfo21SetCustomCarPlateTextEPc, void, (char* text), (text));
     DECL_THISCALL_SIMPLE(GetCustomCarPlateText, _ZN17CVehicleModelInfo21GetCustomCarPlateTextEv, char*);
     DECL_THISCALL_SIMPLE(SetAtomicRenderCallbacks, _ZN17CVehicleModelInfo24SetAtomicRenderCallbacksEv, void);
-    DECL_THISCALL_HEAD(SetVehicleComponentFlags, _ZN17CVehicleModelInfo24SetVehicleComponentFlagsEP7RwFramej, void, RwFrame* component, u32 flags)
-    DECL_THISCALL_TAIL(SetVehicleComponentFlags, component, flags)
+    DECL_THISCALL_SIMPLE(SetVehicleComponentFlags, _ZN17CVehicleModelInfo24SetVehicleComponentFlagsEP7RwFramej, void, (RwFrame* component, u32 flags), (component, flags));
     DECL_THISCALL_SIMPLE(PreprocessHierarchy, _ZN17CVehicleModelInfo19PreprocessHierarchyEv, void);
     DECL_THISCALL_SIMPLE(ReduceMaterialsInVehicle, _ZN17CVehicleModelInfo24ReduceMaterialsInVehicleEv, void);
 

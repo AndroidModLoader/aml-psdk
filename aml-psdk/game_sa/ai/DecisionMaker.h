@@ -35,14 +35,11 @@ DECL_CLASS(CDecision)
     // Member functions
     DECL_THISCALL_NAMED_HEAD(Assign, operator=, _ZN9CDecisionaSERKS_, CDecision&, CDecision const& src)
     DECL_THISCALL_TAIL(Assign, src)
-    DECL_THISCALL_HEAD(Set, _ZN9CDecision3SetEPiPA4_fPA2_iPA6_f, void, int* pTasks, float (*probs)[4], int (*bools)[2], float (*facialProbs)[6])
-    DECL_THISCALL_TAIL(Set, pTasks, probs, bools, facialProbs)
-    DECL_THISCALL_HEAD(Add, _ZN9CDecision3AddEiPfPi, void, int const iTaskType, float* pProbs, int* pBools)
-    DECL_THISCALL_TAIL(Add, iTaskType, pProbs, pBools)
+    DECL_THISCALL_SIMPLE(Set, _ZN9CDecision3SetEPiPA4_fPA2_iPA6_f, void, (int* pTasks, float (*probs)[4], int (*bools)[2], float (*facialProbs)[6]), (pTasks, probs, bools, facialProbs));
+    DECL_THISCALL_SIMPLE(Add, _ZN9CDecision3AddEiPfPi, void, (int const iTaskType, float* pProbs, int* pBools), (iTaskType, pProbs, pBools));
     DECL_THISCALL_SIMPLE(SetDefault, _ZN9CDecision10SetDefaultEv, void);
     DECL_THISCALL_SIMPLE(HasResponse, _ZNK9CDecision11HasResponseEv, bool);
-    DECL_THISCALL_HEAD(MakeDecision, _ZNK9CDecision12MakeDecisionEibiiiiRsS0_, void, int const iEventSourceType, bool const bInVehicle, int const iTaskTypeToReject1, int const iTaskTypeToReject2, int const iTaskTypeToReject3, int const iTaskTypeToSeek, i16& iTask, i16& iFacialTask)
-    DECL_THISCALL_TAIL(MakeDecision, iEventSourceType, bInVehicle, iTaskTypeToReject1, iTaskTypeToReject2, iTaskTypeToReject3, iTaskTypeToSeek, iTask, iFacialTask)
+    DECL_THISCALL_SIMPLE(MakeDecision, _ZNK9CDecision12MakeDecisionEibiiiiRsS0_, void, (int const iEventSourceType, bool const bInVehicle, int const iTaskTypeToReject1, int const iTaskTypeToReject2, int const iTaskTypeToReject3, int const iTaskTypeToSeek, i16& iTask, i16& iFacialTask), (iEventSourceType, bInVehicle, iTaskTypeToReject1, iTaskTypeToReject2, iTaskTypeToReject3, iTaskTypeToSeek, iTask, iFacialTask));
 
     // Member values
     eTaskType m_tasks[6];
@@ -62,11 +59,9 @@ CHECKSIZE(CDecisionMaker, 0x99C, 0x99C);
 
 DECL_CLASS(CDecisionSimple)
     // Member functions
-    DECL_THISCALL_HEAD(Set, _ZN15CDecisionSimple3SetEPiPhi, void, int* pTasks, u8* pProbs, int const iSize)
-    DECL_THISCALL_TAIL(Set, pTasks, pProbs, iSize)
+    DECL_THISCALL_SIMPLE(Set, _ZN15CDecisionSimple3SetEPiPhi, void, (int* pTasks, u8* pProbs, int const iSize), (pTasks, pProbs, iSize));
     DECL_THISCALL_SIMPLE(SetDefault, _ZN15CDecisionSimple10SetDefaultEv, void);
-    DECL_THISCALL_HEAD(MakeDecision, _ZNK15CDecisionSimple12MakeDecisionEiRsRi, void, int const iTaskTypeToSeek, i16& iTaskType, int& index)
-    DECL_THISCALL_TAIL(MakeDecision, iTaskTypeToSeek, iTaskType, index)
+    DECL_THISCALL_SIMPLE(MakeDecision, _ZNK15CDecisionSimple12MakeDecisionEiRsRi, void, (int const iTaskTypeToSeek, i16& iTaskType, int& index), (iTaskTypeToSeek, iTaskType, index));
 
     // Member values
     eTaskType m_tasks[6];

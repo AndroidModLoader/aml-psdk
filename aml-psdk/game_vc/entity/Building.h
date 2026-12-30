@@ -17,8 +17,7 @@ DECL_CLASS_BASED(CBuilding, CEntity)
     DECL_VIRTUALCALL_TAIL()
 
     // Member functions
-    DECL_THISCALL_HEAD(ReplaceWithNewModel, _ZN9CBuilding19ReplaceWithNewModelEi, void, i32 modelIndex)
-    DECL_THISCALL_TAIL(ReplaceWithNewModel, modelIndex)
+    DECL_THISCALL_SIMPLE(ReplaceWithNewModel, _ZN9CBuilding19ReplaceWithNewModelEi, void, (i32 modelIndex), (modelIndex));
 DECL_CLASS_END()
 CHECKSIZE(CBuilding, 0x68, 0x80);
 

@@ -31,10 +31,8 @@ enum eZoneAttributes : u16
 DECL_CLASS(CZoneDef)
     // Member functions
     DECL_THISCALL_SIMPLE(FindCenter, _ZN8CZoneDef10FindCenterEv, CVector);
-    DECL_THISCALL_HEAD(FindBoundingBox, _ZN8CZoneDef15FindBoundingBoxEP7CVectorS1_, void, CVector *pMin, CVector *pMax)
-    DECL_THISCALL_TAIL(FindBoundingBox, pMin, pMax)
-    DECL_THISCALL_HEAD(IsPointWithin, _ZN8CZoneDef13IsPointWithinE7CVector, bool, CVector point)
-    DECL_THISCALL_TAIL(IsPointWithin, point)
+    DECL_THISCALL_SIMPLE(FindBoundingBox, _ZN8CZoneDef15FindBoundingBoxEP7CVectorS1_, void, (CVector *pMin, CVector *pMax), (pMin, pMax));
+    DECL_THISCALL_SIMPLE(IsPointWithin, _ZN8CZoneDef13IsPointWithinE7CVector, bool, (CVector point), (point));
 
     // Member values
     i16 x1;

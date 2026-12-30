@@ -34,29 +34,18 @@ DECL_CLASS_BASED(CAEMP3BankLoader, CAEBankLoader)
 
     // Member functions
     DECL_THISCALL_SIMPLE(Initialise, _ZN16CAEMP3BankLoader10InitialiseEv, u8);
-    DECL_THISCALL_HEAD(LoadSoundBank, _ZN16CAEMP3BankLoader13LoadSoundBankEts, void, u16 bankId, i16 slotId)
-    DECL_THISCALL_TAIL(LoadSoundBank, bankId, slotId)
-    DECL_THISCALL_HEAD(IsSoundBankLoaded, _ZN16CAEMP3BankLoader17IsSoundBankLoadedEts, u8, u16 bankId, i16 slotId)
-    DECL_THISCALL_TAIL(IsSoundBankLoaded, bankId, slotId)
-    DECL_THISCALL_HEAD(GetSoundHeadroom, _ZN16CAEMP3BankLoader16GetSoundHeadroomEts, float, u16 soundId, i16 slotId)
-    DECL_THISCALL_TAIL(GetSoundHeadroom, soundId, slotId)
-    DECL_THISCALL_HEAD(GetSoundBankLoadingStatus, _ZN16CAEMP3BankLoader25GetSoundBankLoadingStatusEts, u8, u16 bankId, i16 slotId)
-    DECL_THISCALL_TAIL(GetSoundBankLoadingStatus, bankId, slotId)
-    DECL_THISCALL_HEAD(LoadSound, _ZN16CAEMP3BankLoader9LoadSoundEtts, void, u16 bankId, u16 soundId, i16 slotId)
-    DECL_THISCALL_TAIL(LoadSound, bankId, soundId, slotId)
-    DECL_THISCALL_HEAD(IsSoundLoaded, _ZN16CAEMP3BankLoader13IsSoundLoadedEtts, u8, u16 bankId, u16 soundId, i16 slotId)
-    DECL_THISCALL_TAIL(IsSoundLoaded, bankId, soundId, slotId)
-    DECL_THISCALL_HEAD(GetSoundLoadingStatus, _ZN16CAEMP3BankLoader21GetSoundLoadingStatusEtts, u8, u16 bankId, u16 soundId, i16 slotId)
-    DECL_THISCALL_TAIL(GetSoundLoadingStatus, bankId, soundId, slotId)
-    DECL_THISCALL_HEAD(GetSoundBuffer, _ZN16CAEMP3BankLoader14GetSoundBufferEtsPt, OALBuffer*, u16 soundId, i16 slotId, u16* loopStart)
-    DECL_THISCALL_TAIL(GetSoundBuffer, soundId, slotId, loopStart)
-    DECL_THISCALL_HEAD(GetLoopOffset, _ZN16CAEMP3BankLoader13GetLoopOffsetEts, i32, u16 soundId, i16 slotId)
-    DECL_THISCALL_TAIL(GetLoopOffset, soundId, slotId)
-    DECL_THISCALL_HEAD(UpdateVirtualChannels, _ZN16CAEMP3BankLoader21UpdateVirtualChannelsEP23tVirtualChannelSettingsPsS2_, void, tVirtualChannelSettings* settings, i16* lengths, i16* loopStarts)
-    DECL_THISCALL_TAIL(UpdateVirtualChannels, settings, lengths, loopStarts)
+    DECL_THISCALL_SIMPLE(LoadSoundBank, _ZN16CAEMP3BankLoader13LoadSoundBankEts, void, (u16 bankId, i16 slotId), (bankId, slotId));
+    DECL_THISCALL_SIMPLE(IsSoundBankLoaded, _ZN16CAEMP3BankLoader17IsSoundBankLoadedEts, u8, (u16 bankId, i16 slotId), (bankId, slotId));
+    DECL_THISCALL_SIMPLE(GetSoundHeadroom, _ZN16CAEMP3BankLoader16GetSoundHeadroomEts, float, (u16 soundId, i16 slotId), (soundId, slotId));
+    DECL_THISCALL_SIMPLE(GetSoundBankLoadingStatus, _ZN16CAEMP3BankLoader25GetSoundBankLoadingStatusEts, u8, (u16 bankId, i16 slotId), (bankId, slotId));
+    DECL_THISCALL_SIMPLE(LoadSound, _ZN16CAEMP3BankLoader9LoadSoundEtts, void, (u16 bankId, u16 soundId, i16 slotId), (bankId, soundId, slotId));
+    DECL_THISCALL_SIMPLE(IsSoundLoaded, _ZN16CAEMP3BankLoader13IsSoundLoadedEtts, u8, (u16 bankId, u16 soundId, i16 slotId), (bankId, soundId, slotId));
+    DECL_THISCALL_SIMPLE(GetSoundLoadingStatus, _ZN16CAEMP3BankLoader21GetSoundLoadingStatusEtts, u8, (u16 bankId, u16 soundId, i16 slotId), (bankId, soundId, slotId));
+    DECL_THISCALL_SIMPLE(GetSoundBuffer, _ZN16CAEMP3BankLoader14GetSoundBufferEtsPt, OALBuffer*, (u16 soundId, i16 slotId, u16* loopStart), (soundId, slotId, loopStart));
+    DECL_THISCALL_SIMPLE(GetLoopOffset, _ZN16CAEMP3BankLoader13GetLoopOffsetEts, i32, (u16 soundId, i16 slotId), (soundId, slotId));
+    DECL_THISCALL_SIMPLE(UpdateVirtualChannels, _ZN16CAEMP3BankLoader21UpdateVirtualChannelsEP23tVirtualChannelSettingsPsS2_, void, (tVirtualChannelSettings* settings, i16* lengths, i16* loopStarts), (settings, lengths, loopStarts));
     DECL_THISCALL_SIMPLE(Service, _ZN16CAEMP3BankLoader7ServiceEv, void);
-    DECL_THISCALL_HEAD(LoadRequest, _ZN16CAEMP3BankLoader11LoadRequestEP7ZIPFileiii, void, ZIPFile* file, i32 bankId, i32 soundId, i32 slotId)
-    DECL_THISCALL_TAIL(LoadRequest, file, bankId, soundId, slotId)
+    DECL_THISCALL_SIMPLE(LoadRequest, _ZN16CAEMP3BankLoader11LoadRequestEP7ZIPFileiii, void, (ZIPFile* file, i32 bankId, i32 soundId, i32 slotId), (file, bankId, soundId, slotId));
 
     // Member values
     bool bankIsLoading;

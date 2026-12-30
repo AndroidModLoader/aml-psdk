@@ -55,8 +55,7 @@ DECL_CLASS_BASED(CClumpModelInfo, CBaseModelInfo)
     DECL_FASTCALL_SIMPLE(FillFrameArray, _ZN15CClumpModelInfo14FillFrameArrayEP7RpClumpPP7RwFrame, void, RpClump* clump, RwFrame** frames);
 
     // Member functions
-    DECL_THISCALL_HEAD(SetFrameIds, _ZN15CClumpModelInfo11SetFrameIdsEP24RwObjectNameIdAssocation, void, RwObjectNameIdAssocation* associations)
-    DECL_THISCALL_TAIL(SetFrameIds, associations)
+    DECL_THISCALL_SIMPLE(SetFrameIds, _ZN15CClumpModelInfo11SetFrameIdsEP24RwObjectNameIdAssocation, void, (RwObjectNameIdAssocation* associations), (associations));
 
     // Member values
     RpClump* m_pClump;

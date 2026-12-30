@@ -33,8 +33,7 @@ DECL_CLASS(CAnimBlendAssocGroup)
         const char *pAnimBlockName, RpClump *pClump, const char **ppRequiredAnims, i32 num)
     DECL_THISCALL_TAIL(CreateAssociations4, pAnimBlockName, pClump, ppRequiredAnims, num)
 
-    DECL_THISCALL_HEAD(InitEmptyAssociations, _ZN20CAnimBlendAssocGroup21InitEmptyAssociationsEP7RpClump, void, RpClump *pClump)
-    DECL_THISCALL_TAIL(InitEmptyAssociations, pClump)
+    DECL_THISCALL_SIMPLE(InitEmptyAssociations, _ZN20CAnimBlendAssocGroup21InitEmptyAssociationsEP7RpClump, void, (RpClump *pClump), (pClump));
 
     DECL_THISCALL_NAMED_HEAD(GetAnimation1, GetAnimation, _ZN20CAnimBlendAssocGroup12GetAnimationEPKc, CAnimBlendStaticAssociation*, const char *pName)
     DECL_THISCALL_TAIL(GetAnimation1, pName)
@@ -48,8 +47,7 @@ DECL_CLASS(CAnimBlendAssocGroup)
     DECL_THISCALL_NAMED_HEAD(CopyAnimation2, CopyAnimation, _ZN20CAnimBlendAssocGroup13CopyAnimationEj, CAnimBlendAssociation*, u32 id)
     DECL_THISCALL_TAIL(CopyAnimation2, id)
 
-    DECL_THISCALL_HEAD(GetAnimationId, _ZN20CAnimBlendAssocGroup14GetAnimationIdEPKc, u32, const char *pName)
-    DECL_THISCALL_TAIL(GetAnimationId, pName)
+    DECL_THISCALL_SIMPLE(GetAnimationId, _ZN20CAnimBlendAssocGroup14GetAnimationIdEPKc, u32, (const char *pName), (pName));
 
     // Member values
     CAnimBlock                  *m_pAnimBlock;

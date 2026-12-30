@@ -24,8 +24,7 @@ CHECKSIZE(CEscalatorAttr, 0x28, 0x28);
 
 DECL_CLASS(CEscalator)
     // Member functions
-    DECL_THISCALL_HEAD(AddThisOne, _ZN10CEscalator10AddThisOneERK7CVectorS2_S2_S2_bP7CEntity, void, CVector const& ArgPoint1, CVector const& ArgPoint2, CVector const& ArgPoint3, CVector const& ArgPoint4, bool ArgGoingDown, CEntity* pOwner)
-    DECL_THISCALL_TAIL(AddThisOne, ArgPoint1, ArgPoint2, ArgPoint3, ArgPoint4, ArgGoingDown, pOwner)
+    DECL_THISCALL_SIMPLE(AddThisOne, _ZN10CEscalator10AddThisOneERK7CVectorS2_S2_S2_bP7CEntity, void, (CVector const& ArgPoint1, CVector const& ArgPoint2, CVector const& ArgPoint3, CVector const& ArgPoint4, bool ArgGoingDown, CEntity* pOwner), (ArgPoint1, ArgPoint2, ArgPoint3, ArgPoint4, ArgGoingDown, pOwner));
     DECL_THISCALL_SIMPLE(Update, _ZN10CEscalator6UpdateEv, void);
     DECL_THISCALL_SIMPLE(SwitchOff, _ZN10CEscalator9SwitchOffEv, void);
 

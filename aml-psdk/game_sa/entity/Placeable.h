@@ -6,14 +6,11 @@
 
 DECL_CLASS(CSimpleTransform)
     // Member functions
-    DECL_THISCALL_HEAD(UpdateRwMatrix, _ZNK16CSimpleTransform14UpdateRwMatrixEP11RwMatrixTag, void, RwMatrix *pMatrix)
-    DECL_THISCALL_TAIL(UpdateRwMatrix, pMatrix)
+    DECL_THISCALL_SIMPLE(UpdateRwMatrix, _ZNK16CSimpleTransform14UpdateRwMatrixEP11RwMatrixTag, void, (RwMatrix *pMatrix), (pMatrix));
 
-    DECL_THISCALL_HEAD(UpdateMatrix, _ZNK16CSimpleTransform12UpdateMatrixEP7CMatrix, void, CMatrix *pMatrix)
-    DECL_THISCALL_TAIL(UpdateMatrix, pMatrix)
+    DECL_THISCALL_SIMPLE(UpdateMatrix, _ZNK16CSimpleTransform12UpdateMatrixEP7CMatrix, void, (CMatrix *pMatrix), (pMatrix));
 
-    DECL_THISCALL_HEAD(Invert, _ZN16CSimpleTransform6InvertERKS_, void, const CSimpleTransform& orig)
-    DECL_THISCALL_TAIL(Invert, orig)
+    DECL_THISCALL_SIMPLE(Invert, _ZN16CSimpleTransform6InvertERKS_, void, (const CSimpleTransform& orig), (orig));
 
     // Member values
     CVector m_vPosn;
@@ -38,11 +35,9 @@ DECL_CLASS_VTABLE(CPlaceable)
     DECL_THISCALL_SIMPLE(AllocateStaticMatrix, _ZN10CPlaceable20AllocateStaticMatrixEv, void);
     DECL_THISCALL_SIMPLE(FreeStaticMatrix, _ZN10CPlaceable16FreeStaticMatrixEv, void);
 
-    DECL_THISCALL_HEAD(SetMatrix, _ZN10CPlaceable9SetMatrixERK7CMatrix, void, const CMatrix& mat)
-    DECL_THISCALL_TAIL(SetMatrix, mat)
+    DECL_THISCALL_SIMPLE(SetMatrix, _ZN10CPlaceable9SetMatrixERK7CMatrix, void, (const CMatrix& mat), (mat));
 
-    DECL_THISCALL_HEAD(IsWithinArea, _ZNK10CPlaceable12IsWithinAreaEffff, b8, float x1, float y1, float x2, float y2)
-    DECL_THISCALL_TAIL(IsWithinArea, x1, y1, x2, y2)
+    DECL_THISCALL_SIMPLE(IsWithinArea, _ZNK10CPlaceable12IsWithinAreaEffff, b8, (float x1, float y1, float x2, float y2), (x1, y1, x2, y2));
     
     DECL_THISCALL_NAMED_HEAD(IsWithinArea2, IsWithinArea, _ZNK10CPlaceable12IsWithinAreaEffffff, b8, float x1, float y1, float z1, float x2, float y2, float z2)
     DECL_THISCALL_TAIL(IsWithinArea2, x1, y1, z1, x2, y2, z2)

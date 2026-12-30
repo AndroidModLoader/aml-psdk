@@ -27,12 +27,9 @@ DECL_CLASS(CAccidentManager)
 
     // Member functions
     DECL_THISCALL_SIMPLE(GetNextFreeAccident, _ZN16CAccidentManager19GetNextFreeAccidentEv, CAccident*);
-    DECL_THISCALL_HEAD(ReportAccident, _ZN16CAccidentManager14ReportAccidentEP4CPed, void, CPed* victim)
-    DECL_THISCALL_TAIL(ReportAccident, victim)
-    DECL_THISCALL_HEAD(RemoveAccident, _ZN16CAccidentManager14RemoveAccidentEP9CAccident, void, CAccident* accident)
-    DECL_THISCALL_TAIL(RemoveAccident, accident)
-    DECL_THISCALL_HEAD(FindNearestAccident, _ZN16CAccidentManager19FindNearestAccidentE7CVectorPf, CAccident*, CVector position, float* distance)
-    DECL_THISCALL_TAIL(FindNearestAccident, position, distance)
+    DECL_THISCALL_SIMPLE(ReportAccident, _ZN16CAccidentManager14ReportAccidentEP4CPed, void, (CPed* victim), (victim));
+    DECL_THISCALL_SIMPLE(RemoveAccident, _ZN16CAccidentManager14RemoveAccidentEP9CAccident, void, (CAccident* accident), (accident));
+    DECL_THISCALL_SIMPLE(FindNearestAccident, _ZN16CAccidentManager19FindNearestAccidentE7CVectorPf, CAccident*, (CVector position, float* distance), (position, distance));
     DECL_THISCALL_SIMPLE(CountActiveAccidents, _ZN16CAccidentManager20CountActiveAccidentsEv, u16);
     DECL_THISCALL_SIMPLE(UnattendedAccidents, _ZN16CAccidentManager19UnattendedAccidentsEv, bool);
     DECL_THISCALL_SIMPLE(WorkToDoForMedics, _ZN16CAccidentManager17WorkToDoForMedicsEv, bool);

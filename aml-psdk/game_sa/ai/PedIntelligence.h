@@ -47,20 +47,16 @@ DECL_CLASS(CEventHandlerHistory)
 
     // Member functions
     DECL_THISCALL_SIMPLE(Flush, _ZN20CEventHandlerHistory5FlushEv, void);
-    DECL_THISCALL_HEAD(RecordCurrentEvent, _ZN20CEventHandlerHistory18RecordCurrentEventEP4CPedRK6CEvent, void, CPed* pCPed1, CEvent const& arg2)
-    DECL_THISCALL_TAIL(RecordCurrentEvent, pCPed1, arg2)
+    DECL_THISCALL_SIMPLE(RecordCurrentEvent, _ZN20CEventHandlerHistory18RecordCurrentEventEP4CPedRK6CEvent, void, (CPed* pCPed1, CEvent const& arg2), (pCPed1, arg2));
     DECL_THISCALL_SIMPLE(ClearAllEvents, _ZN20CEventHandlerHistory14ClearAllEventsEv, void);
     DECL_THISCALL_SIMPLE(ClearTempEvent, _ZN20CEventHandlerHistory14ClearTempEventEv, void);
     DECL_THISCALL_SIMPLE(ClearNonTempEvent, _ZN20CEventHandlerHistory17ClearNonTempEventEv, void);
     DECL_THISCALL_SIMPLE(GetCurrentEventPriority, _ZNK20CEventHandlerHistory23GetCurrentEventPriorityEv, i32);
     DECL_THISCALL_SIMPLE(GetCurrentEvent, _ZNK20CEventHandlerHistory15GetCurrentEventEv, CEvent*);
     DECL_THISCALL_SIMPLE(GetStoredActiveEvent, _ZNK20CEventHandlerHistory20GetStoredActiveEventEv, CEvent*);
-    DECL_THISCALL_HEAD(IsRespondingToEvent, _ZNK20CEventHandlerHistory19IsRespondingToEventEi, bool, i32 arg1)
-    DECL_THISCALL_TAIL(IsRespondingToEvent, arg1)
-    DECL_THISCALL_HEAD(TickStoredEvent, _ZN20CEventHandlerHistory15TickStoredEventEP4CPed, void, CPed* pCPed1)
-    DECL_THISCALL_TAIL(TickStoredEvent, pCPed1)
-    DECL_THISCALL_HEAD(TakesPriorityOverCurrentEvent, _ZN20CEventHandlerHistory29TakesPriorityOverCurrentEventERK6CEvent, bool, CEvent const& arg1)
-    DECL_THISCALL_TAIL(TakesPriorityOverCurrentEvent, arg1)
+    DECL_THISCALL_SIMPLE(IsRespondingToEvent, _ZNK20CEventHandlerHistory19IsRespondingToEventEi, bool, (i32 arg1), (arg1));
+    DECL_THISCALL_SIMPLE(TickStoredEvent, _ZN20CEventHandlerHistory15TickStoredEventEP4CPed, void, (CPed* pCPed1), (pCPed1));
+    DECL_THISCALL_SIMPLE(TakesPriorityOverCurrentEvent, _ZN20CEventHandlerHistory29TakesPriorityOverCurrentEventERK6CEvent, bool, (CEvent const& arg1), (arg1));
     DECL_THISCALL_SIMPLE(StoreActiveEvent, _ZN20CEventHandlerHistory16StoreActiveEventEv, void);
 DECL_CLASS_END()
 
@@ -93,138 +89,73 @@ DECL_CLASS(CEventHandler)
     DECL_THISCALL_SIMPLE(Flush, _ZN13CEventHandler5FlushEv, void);
     DECL_THISCALL_SIMPLE(FlushImmediately, _ZN13CEventHandler16FlushImmediatelyEv, void);
     DECL_THISCALL_SIMPLE(HandleEvents, _ZN13CEventHandler12HandleEventsEv, void);
-    DECL_THISCALL_HEAD(RecordActiveEvent, _ZN13CEventHandler17RecordActiveEventERK6CEvent, void, CEvent const& arg1)
-    DECL_THISCALL_TAIL(RecordActiveEvent, arg1)
-    DECL_THISCALL_HEAD(RecordPassiveEvent, _ZN13CEventHandler18RecordPassiveEventERK6CEvent, void, CEvent const& arg1)
-    DECL_THISCALL_TAIL(RecordPassiveEvent, arg1)
+    DECL_THISCALL_SIMPLE(RecordActiveEvent, _ZN13CEventHandler17RecordActiveEventERK6CEvent, void, (CEvent const& arg1), (arg1));
+    DECL_THISCALL_SIMPLE(RecordPassiveEvent, _ZN13CEventHandler18RecordPassiveEventERK6CEvent, void, (CEvent const& arg1), (arg1));
     DECL_THISCALL_NAMED_HEAD(ComputeEventResponseTask2, ComputeEventResponseTask, _ZN13CEventHandler24ComputeEventResponseTaskEP6CEventP5CTask, void, CEvent* pCEvent1, CTask* pCTask2)
     DECL_THISCALL_TAIL(ComputeEventResponseTask2, pCEvent1, pCTask2)
-    DECL_THISCALL_HEAD(ComputeDraggedOutCarResponse, _ZN13CEventHandler28ComputeDraggedOutCarResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeDraggedOutCarResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeVehicleCollisionResponse, _ZN13CEventHandler31ComputeVehicleCollisionResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeVehicleCollisionResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputePedCollisionWithPedResponse, _ZN13CEventHandler34ComputePedCollisionWithPedResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputePedCollisionWithPedResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputePedCollisionWithPlayerResponse, _ZN13CEventHandler37ComputePedCollisionWithPlayerResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputePedCollisionWithPlayerResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputePlayerCollisionWithPedResponse, _ZN13CEventHandler37ComputePlayerCollisionWithPedResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputePlayerCollisionWithPedResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeBuildingCollisionResponse, _ZN13CEventHandler32ComputeBuildingCollisionResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeBuildingCollisionResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeObjectCollisionResponse, _ZN13CEventHandler30ComputeObjectCollisionResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeObjectCollisionResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputePersonalityResponseToDamage, _ZN13CEventHandler34ComputePersonalityResponseToDamageEP12CEventDamageP7CEntity, void, CEventDamage* pCEventDamage1, CEntity* pCEntity2)
-    DECL_THISCALL_TAIL(ComputePersonalityResponseToDamage, pCEventDamage1, pCEntity2)
-    DECL_THISCALL_HEAD(ComputeDamageResponse, _ZN13CEventHandler21ComputeDamageResponseEP6CEventP5CTaskS3_S3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3, CTask* pCTask4)
-    DECL_THISCALL_TAIL(ComputeDamageResponse, pCEvent1, pCTask2, pCTask3, pCTask4)
-    DECL_THISCALL_HEAD(ComputeDeathResponse, _ZN13CEventHandler20ComputeDeathResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeDeathResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeDeadPedResponse, _ZN13CEventHandler22ComputeDeadPedResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeDeadPedResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeVehiclePotentialCollisionResponse, _ZN13CEventHandler40ComputeVehiclePotentialCollisionResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeVehiclePotentialCollisionResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeVehiclePotentialPassiveCollisionResponse, _ZN13CEventHandler47ComputeVehiclePotentialPassiveCollisionResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeVehiclePotentialPassiveCollisionResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeVehicleHitAndRunResponse, _ZN13CEventHandler31ComputeVehicleHitAndRunResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeVehicleHitAndRunResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeShotFiredResponse, _ZN13CEventHandler24ComputeShotFiredResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeShotFiredResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputePedEnteredVehicleResponse, _ZN13CEventHandler32ComputePedEnteredVehicleResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputePedEnteredVehicleResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeReviveResponse, _ZN13CEventHandler21ComputeReviveResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeReviveResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeChatPartnerResponse, _ZN13CEventHandler26ComputeChatPartnerResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeChatPartnerResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeSexyPedResponse, _ZN13CEventHandler22ComputeSexyPedResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeSexyPedResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeSexyVehicleResponse, _ZN13CEventHandler26ComputeSexyVehicleResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeSexyVehicleResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputePedToChaseResponse, _ZN13CEventHandler25ComputePedToChaseResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputePedToChaseResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputePedToFleeResponse, _ZN13CEventHandler24ComputePedToFleeResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputePedToFleeResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeAttractorResponse, _ZN13CEventHandler24ComputeAttractorResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeAttractorResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputePotentialPedCollideResponse, _ZN13CEventHandler34ComputePotentialPedCollideResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputePotentialPedCollideResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeVehicleToStealResponse, _ZN13CEventHandler29ComputeVehicleToStealResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeVehicleToStealResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeKnockOffBikeResponse, _ZN13CEventHandler27ComputeKnockOffBikeResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeKnockOffBikeResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeGunAimedAtResponse, _ZN13CEventHandler25ComputeGunAimedAtResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeGunAimedAtResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeScriptCommandResponse, _ZN13CEventHandler28ComputeScriptCommandResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeScriptCommandResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeVehicleDiedResponse, _ZN13CEventHandler26ComputeVehicleDiedResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeVehicleDiedResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputePedFriendResponse, _ZN13CEventHandler24ComputePedFriendResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputePedFriendResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputePedThreatResponse, _ZN13CEventHandler24ComputePedThreatResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputePedThreatResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputePedThreatBadlyLitResponse, _ZN13CEventHandler32ComputePedThreatBadlyLitResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputePedThreatBadlyLitResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputePedSoundQuietResponse, _ZN13CEventHandler28ComputePedSoundQuietResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputePedSoundQuietResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeLowHealthResponse, _ZN13CEventHandler24ComputeLowHealthResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeLowHealthResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeReallyLowHealthResponse, _ZN13CEventHandler30ComputeReallyLowHealthResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeReallyLowHealthResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeLowAngerAtPlayerResponse, _ZN13CEventHandler31ComputeLowAngerAtPlayerResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeLowAngerAtPlayerResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeHighAngerAtPlayerResponse, _ZN13CEventHandler32ComputeHighAngerAtPlayerResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeHighAngerAtPlayerResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeOnFireResponse, _ZN13CEventHandler21ComputeOnFireResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeOnFireResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeBuildingCollisionPassiveResponse, _ZN13CEventHandler39ComputeBuildingCollisionPassiveResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeBuildingCollisionPassiveResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeWaterCannonResponse, _ZN13CEventHandler26ComputeWaterCannonResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeWaterCannonResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeInWaterResponse, _ZN13CEventHandler22ComputeInWaterResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeInWaterResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeInteriorUseInfoResponse, _ZN13CEventHandler30ComputeInteriorUseInfoResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeInteriorUseInfoResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeSignalAtPedResponse, _ZN13CEventHandler26ComputeSignalAtPedResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeSignalAtPedResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputePassObjectResponse, _ZN13CEventHandler25ComputePassObjectResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputePassObjectResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeCreatePartnerTaskResponse, _ZN13CEventHandler32ComputeCreatePartnerTaskResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeCreatePartnerTaskResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputePlayerWantedLevelResponse, _ZN13CEventHandler32ComputePlayerWantedLevelResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputePlayerWantedLevelResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeVehicleOnFireResponse, _ZN13CEventHandler28ComputeVehicleOnFireResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeVehicleOnFireResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeCopCarBeingStolenResponse, _ZN13CEventHandler32ComputeCopCarBeingStolenResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeCopCarBeingStolenResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeVehicleDamageResponse, _ZN13CEventHandler28ComputeVehicleDamageResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeVehicleDamageResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeSpecialResponse, _ZN13CEventHandler22ComputeSpecialResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeSpecialResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeGotKnockedOverByCarResponse, _ZN13CEventHandler34ComputeGotKnockedOverByCarResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeGotKnockedOverByCarResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeObjectCollisionPassiveResponse, _ZN13CEventHandler37ComputeObjectCollisionPassiveResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeObjectCollisionPassiveResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeCarUpsideDownResponse, _ZN13CEventHandler28ComputeCarUpsideDownResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeCarUpsideDownResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputePotentialWalkIntoFireResponse, _ZN13CEventHandler36ComputePotentialWalkIntoFireResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputePotentialWalkIntoFireResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeShotFiredWhizzedByResponse, _ZN13CEventHandler33ComputeShotFiredWhizzedByResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeShotFiredWhizzedByResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeSeenPanickedPedResponse, _ZN13CEventHandler30ComputeSeenPanickedPedResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeSeenPanickedPedResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeAreaCodesResponse, _ZN13CEventHandler24ComputeAreaCodesResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeAreaCodesResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeFireNearbyResponse, _ZN13CEventHandler25ComputeFireNearbyResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeFireNearbyResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeSeenCopResponse, _ZN13CEventHandler22ComputeSeenCopResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeSeenCopResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeOnEscalatorResponse, _ZN13CEventHandler26ComputeOnEscalatorResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeOnEscalatorResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeDangerResponse, _ZN13CEventHandler21ComputeDangerResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeDangerResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(ComputeDontJoinGroupResponse, _ZN13CEventHandler28ComputeDontJoinGroupResponseEP6CEventP5CTaskS3_, void, CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3)
-    DECL_THISCALL_TAIL(ComputeDontJoinGroupResponse, pCEvent1, pCTask2, pCTask3)
-    DECL_THISCALL_HEAD(SetEventResponseTask, _ZNK13CEventHandler20SetEventResponseTaskERK6CEvent, void, CEvent const& arg1)
-    DECL_THISCALL_TAIL(SetEventResponseTask, arg1)
+    DECL_THISCALL_SIMPLE(ComputeDraggedOutCarResponse, _ZN13CEventHandler28ComputeDraggedOutCarResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeVehicleCollisionResponse, _ZN13CEventHandler31ComputeVehicleCollisionResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputePedCollisionWithPedResponse, _ZN13CEventHandler34ComputePedCollisionWithPedResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputePedCollisionWithPlayerResponse, _ZN13CEventHandler37ComputePedCollisionWithPlayerResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputePlayerCollisionWithPedResponse, _ZN13CEventHandler37ComputePlayerCollisionWithPedResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeBuildingCollisionResponse, _ZN13CEventHandler32ComputeBuildingCollisionResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeObjectCollisionResponse, _ZN13CEventHandler30ComputeObjectCollisionResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputePersonalityResponseToDamage, _ZN13CEventHandler34ComputePersonalityResponseToDamageEP12CEventDamageP7CEntity, void, (CEventDamage* pCEventDamage1, CEntity* pCEntity2), (pCEventDamage1, pCEntity2));
+    DECL_THISCALL_SIMPLE(ComputeDamageResponse, _ZN13CEventHandler21ComputeDamageResponseEP6CEventP5CTaskS3_S3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3, CTask* pCTask4), (pCEvent1, pCTask2, pCTask3, pCTask4));
+    DECL_THISCALL_SIMPLE(ComputeDeathResponse, _ZN13CEventHandler20ComputeDeathResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeDeadPedResponse, _ZN13CEventHandler22ComputeDeadPedResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeVehiclePotentialCollisionResponse, _ZN13CEventHandler40ComputeVehiclePotentialCollisionResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeVehiclePotentialPassiveCollisionResponse, _ZN13CEventHandler47ComputeVehiclePotentialPassiveCollisionResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeVehicleHitAndRunResponse, _ZN13CEventHandler31ComputeVehicleHitAndRunResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeShotFiredResponse, _ZN13CEventHandler24ComputeShotFiredResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputePedEnteredVehicleResponse, _ZN13CEventHandler32ComputePedEnteredVehicleResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeReviveResponse, _ZN13CEventHandler21ComputeReviveResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeChatPartnerResponse, _ZN13CEventHandler26ComputeChatPartnerResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeSexyPedResponse, _ZN13CEventHandler22ComputeSexyPedResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeSexyVehicleResponse, _ZN13CEventHandler26ComputeSexyVehicleResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputePedToChaseResponse, _ZN13CEventHandler25ComputePedToChaseResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputePedToFleeResponse, _ZN13CEventHandler24ComputePedToFleeResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeAttractorResponse, _ZN13CEventHandler24ComputeAttractorResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputePotentialPedCollideResponse, _ZN13CEventHandler34ComputePotentialPedCollideResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeVehicleToStealResponse, _ZN13CEventHandler29ComputeVehicleToStealResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeKnockOffBikeResponse, _ZN13CEventHandler27ComputeKnockOffBikeResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeGunAimedAtResponse, _ZN13CEventHandler25ComputeGunAimedAtResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeScriptCommandResponse, _ZN13CEventHandler28ComputeScriptCommandResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeVehicleDiedResponse, _ZN13CEventHandler26ComputeVehicleDiedResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputePedFriendResponse, _ZN13CEventHandler24ComputePedFriendResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputePedThreatResponse, _ZN13CEventHandler24ComputePedThreatResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputePedThreatBadlyLitResponse, _ZN13CEventHandler32ComputePedThreatBadlyLitResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputePedSoundQuietResponse, _ZN13CEventHandler28ComputePedSoundQuietResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeLowHealthResponse, _ZN13CEventHandler24ComputeLowHealthResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeReallyLowHealthResponse, _ZN13CEventHandler30ComputeReallyLowHealthResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeLowAngerAtPlayerResponse, _ZN13CEventHandler31ComputeLowAngerAtPlayerResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeHighAngerAtPlayerResponse, _ZN13CEventHandler32ComputeHighAngerAtPlayerResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeOnFireResponse, _ZN13CEventHandler21ComputeOnFireResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeBuildingCollisionPassiveResponse, _ZN13CEventHandler39ComputeBuildingCollisionPassiveResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeWaterCannonResponse, _ZN13CEventHandler26ComputeWaterCannonResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeInWaterResponse, _ZN13CEventHandler22ComputeInWaterResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeInteriorUseInfoResponse, _ZN13CEventHandler30ComputeInteriorUseInfoResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeSignalAtPedResponse, _ZN13CEventHandler26ComputeSignalAtPedResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputePassObjectResponse, _ZN13CEventHandler25ComputePassObjectResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeCreatePartnerTaskResponse, _ZN13CEventHandler32ComputeCreatePartnerTaskResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputePlayerWantedLevelResponse, _ZN13CEventHandler32ComputePlayerWantedLevelResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeVehicleOnFireResponse, _ZN13CEventHandler28ComputeVehicleOnFireResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeCopCarBeingStolenResponse, _ZN13CEventHandler32ComputeCopCarBeingStolenResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeVehicleDamageResponse, _ZN13CEventHandler28ComputeVehicleDamageResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeSpecialResponse, _ZN13CEventHandler22ComputeSpecialResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeGotKnockedOverByCarResponse, _ZN13CEventHandler34ComputeGotKnockedOverByCarResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeObjectCollisionPassiveResponse, _ZN13CEventHandler37ComputeObjectCollisionPassiveResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeCarUpsideDownResponse, _ZN13CEventHandler28ComputeCarUpsideDownResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputePotentialWalkIntoFireResponse, _ZN13CEventHandler36ComputePotentialWalkIntoFireResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeShotFiredWhizzedByResponse, _ZN13CEventHandler33ComputeShotFiredWhizzedByResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeSeenPanickedPedResponse, _ZN13CEventHandler30ComputeSeenPanickedPedResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeAreaCodesResponse, _ZN13CEventHandler24ComputeAreaCodesResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeFireNearbyResponse, _ZN13CEventHandler25ComputeFireNearbyResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeSeenCopResponse, _ZN13CEventHandler22ComputeSeenCopResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeOnEscalatorResponse, _ZN13CEventHandler26ComputeOnEscalatorResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeDangerResponse, _ZN13CEventHandler21ComputeDangerResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(ComputeDontJoinGroupResponse, _ZN13CEventHandler28ComputeDontJoinGroupResponseEP6CEventP5CTaskS3_, void, (CEvent* pCEvent1, CTask* pCTask2, CTask* pCTask3), (pCEvent1, pCTask2, pCTask3));
+    DECL_THISCALL_SIMPLE(SetEventResponseTask, _ZNK13CEventHandler20SetEventResponseTaskERK6CEvent, void, (CEvent const& arg1), (arg1));
 DECL_CLASS_END()
 
 DECL_CLASS(CPedStuckChecker)
@@ -237,14 +168,12 @@ DECL_CLASS(CPedStuckChecker)
 
     // Member functions
     inline u16 GetState() const { return m_nStuck; }
-    DECL_THISCALL_HEAD(TestPedStuck, _ZN16CPedStuckChecker12TestPedStuckEP4CPedP11CEventGroup, bool, CPed* ped, CEventGroup* eventGroup)
-    DECL_THISCALL_TAIL(TestPedStuck, ped, eventGroup)
+    DECL_THISCALL_SIMPLE(TestPedStuck, _ZN16CPedStuckChecker12TestPedStuckEP4CPedP11CEventGroup, bool, (CPed* ped, CEventGroup* eventGroup), (ped, eventGroup));
 DECL_CLASS_END()
 
 DECL_CLASS(CMentalState)
     // Member functions
-    DECL_THISCALL_HEAD(Process, _ZN12CMentalState7ProcessERK4CPed, void, CPed const& arg1)
-    DECL_THISCALL_TAIL(Process, arg1)
+    DECL_THISCALL_SIMPLE(Process, _ZN12CMentalState7ProcessERK4CPed, void, (CPed const& arg1), (arg1));
 
     unsigned char m_AngerAtPlayer;
     unsigned char m_LastAngerAtPlayer;
@@ -273,62 +202,36 @@ DECL_CLASS(CPedIntelligence)
     DECL_OBJECT_PLT(i32 const, ms_iStaticCounterStuckCount, BYBIT(0x67625C, 0x84A518));
 
     // Member functions
-    DECL_THISCALL_HEAD(SetPedDecisionMakerType, _ZN16CPedIntelligence23SetPedDecisionMakerTypeEi, void, i32 dm)
-    DECL_THISCALL_TAIL(SetPedDecisionMakerType, dm)
-    DECL_THISCALL_HEAD(SetPedDecisionMakerTypeInGroup, _ZN16CPedIntelligence30SetPedDecisionMakerTypeInGroupEi, void, i32 dm)
-    DECL_THISCALL_TAIL(SetPedDecisionMakerTypeInGroup, dm)
-    DECL_THISCALL_HEAD(AddTaskPhysResponse, _ZN16CPedIntelligence19AddTaskPhysResponseEP5CTaskb, void, CTask* task, bool arg2)
-    DECL_THISCALL_TAIL(AddTaskPhysResponse, task, arg2)
-    DECL_THISCALL_HEAD(AddTaskEventResponseTemp, _ZN16CPedIntelligence24AddTaskEventResponseTempEP5CTaskb, void, CTask* task, bool arg2)
-    DECL_THISCALL_TAIL(AddTaskEventResponseTemp, task, arg2)
-    DECL_THISCALL_HEAD(AddTaskEventResponseNonTemp, _ZN16CPedIntelligence27AddTaskEventResponseNonTempEP5CTaskb, void, CTask* task, bool arg2)
-    DECL_THISCALL_TAIL(AddTaskEventResponseNonTemp, task, arg2)
-    DECL_THISCALL_HEAD(AddTaskPrimaryMaybeInGroup, _ZN16CPedIntelligence26AddTaskPrimaryMaybeInGroupEP5CTaskb, void, CTask* task, bool arg2)
-    DECL_THISCALL_TAIL(AddTaskPrimaryMaybeInGroup, task, arg2)
-    DECL_THISCALL_HEAD(FindTaskByType, _ZNK16CPedIntelligence14FindTaskByTypeEi, CTask*, i32 type)
-    DECL_THISCALL_TAIL(FindTaskByType, type)
-    DECL_THISCALL_HEAD(GetTaskHold, _ZNK16CPedIntelligence11GetTaskHoldEb, CTaskSimpleHoldEntity*, bool arg1)
-    DECL_THISCALL_TAIL(GetTaskHold, arg1)
-    DECL_THISCALL_HEAD(GetTaskDuck, _ZNK16CPedIntelligence11GetTaskDuckEb, CTaskSimpleDuck*, bool arg1)
-    DECL_THISCALL_TAIL(GetTaskDuck, arg1)
-    DECL_THISCALL_HEAD(SetTaskDuckSecondary, _ZN16CPedIntelligence20SetTaskDuckSecondaryEt, void, u16 arg1)
-    DECL_THISCALL_TAIL(SetTaskDuckSecondary, arg1)
-    DECL_THISCALL_HEAD(ClearTasks, _ZN16CPedIntelligence10ClearTasksEbb, void, bool arg1, bool arg2)
-    DECL_THISCALL_TAIL(ClearTasks, arg1, arg2)
-    DECL_THISCALL_HEAD(FlushImmediately, _ZN16CPedIntelligence16FlushImmediatelyEb, void, bool arg1)
-    DECL_THISCALL_TAIL(FlushImmediately, arg1)
-    DECL_THISCALL_HEAD(IsFriendlyWith, _ZNK16CPedIntelligence14IsFriendlyWithERK4CPed, bool, CPed const& ped)
-    DECL_THISCALL_TAIL(IsFriendlyWith, ped)
-    DECL_THISCALL_HEAD(IsThreatenedBy, _ZNK16CPedIntelligence14IsThreatenedByERK4CPed, bool, CPed const& ped)
-    DECL_THISCALL_TAIL(IsThreatenedBy, ped)
-    DECL_THISCALL_HEAD(Respects, _ZNK16CPedIntelligence8RespectsERK4CPed, bool, CPed const& ped)
-    DECL_THISCALL_TAIL(Respects, ped)
-    DECL_THISCALL_HEAD(IsRespondingToEvent, _ZNK16CPedIntelligence19IsRespondingToEventEi, bool, i32 event)
-    DECL_THISCALL_TAIL(IsRespondingToEvent, event)
-    DECL_THISCALL_HEAD(SetEffectInUse, _ZN16CPedIntelligence14SetEffectInUseEP9C2dEffect, void, C2dEffect* arg1)
-    DECL_THISCALL_TAIL(SetEffectInUse, arg1)
-    DECL_THISCALL_HEAD(SetHearingRange, _ZN16CPedIntelligence15SetHearingRangeEf, void, float range)
-    DECL_THISCALL_TAIL(SetHearingRange, range)
-    DECL_THISCALL_HEAD(SetSeeingRange, _ZN16CPedIntelligence14SetSeeingRangeEf, void, float range)
-    DECL_THISCALL_TAIL(SetSeeingRange, range)
-    DECL_THISCALL_HEAD(IsInHearingRange, _ZNK16CPedIntelligence16IsInHearingRangeERK7CVector, bool, CVector const& posn)
-    DECL_THISCALL_TAIL(IsInHearingRange, posn)
+    DECL_THISCALL_SIMPLE(SetPedDecisionMakerType, _ZN16CPedIntelligence23SetPedDecisionMakerTypeEi, void, (i32 dm), (dm));
+    DECL_THISCALL_SIMPLE(SetPedDecisionMakerTypeInGroup, _ZN16CPedIntelligence30SetPedDecisionMakerTypeInGroupEi, void, (i32 dm), (dm));
+    DECL_THISCALL_SIMPLE(AddTaskPhysResponse, _ZN16CPedIntelligence19AddTaskPhysResponseEP5CTaskb, void, (CTask* task, bool arg2), (task, arg2));
+    DECL_THISCALL_SIMPLE(AddTaskEventResponseTemp, _ZN16CPedIntelligence24AddTaskEventResponseTempEP5CTaskb, void, (CTask* task, bool arg2), (task, arg2));
+    DECL_THISCALL_SIMPLE(AddTaskEventResponseNonTemp, _ZN16CPedIntelligence27AddTaskEventResponseNonTempEP5CTaskb, void, (CTask* task, bool arg2), (task, arg2));
+    DECL_THISCALL_SIMPLE(AddTaskPrimaryMaybeInGroup, _ZN16CPedIntelligence26AddTaskPrimaryMaybeInGroupEP5CTaskb, void, (CTask* task, bool arg2), (task, arg2));
+    DECL_THISCALL_SIMPLE(FindTaskByType, _ZNK16CPedIntelligence14FindTaskByTypeEi, CTask*, (i32 type), (type));
+    DECL_THISCALL_SIMPLE(GetTaskHold, _ZNK16CPedIntelligence11GetTaskHoldEb, CTaskSimpleHoldEntity*, (bool arg1), (arg1));
+    DECL_THISCALL_SIMPLE(GetTaskDuck, _ZNK16CPedIntelligence11GetTaskDuckEb, CTaskSimpleDuck*, (bool arg1), (arg1));
+    DECL_THISCALL_SIMPLE(SetTaskDuckSecondary, _ZN16CPedIntelligence20SetTaskDuckSecondaryEt, void, (u16 arg1), (arg1));
+    DECL_THISCALL_SIMPLE(ClearTasks, _ZN16CPedIntelligence10ClearTasksEbb, void, (bool arg1, bool arg2), (arg1, arg2));
+    DECL_THISCALL_SIMPLE(FlushImmediately, _ZN16CPedIntelligence16FlushImmediatelyEb, void, (bool arg1), (arg1));
+    DECL_THISCALL_SIMPLE(IsFriendlyWith, _ZNK16CPedIntelligence14IsFriendlyWithERK4CPed, bool, (CPed const& ped), (ped));
+    DECL_THISCALL_SIMPLE(IsThreatenedBy, _ZNK16CPedIntelligence14IsThreatenedByERK4CPed, bool, (CPed const& ped), (ped));
+    DECL_THISCALL_SIMPLE(Respects, _ZNK16CPedIntelligence8RespectsERK4CPed, bool, (CPed const& ped), (ped));
+    DECL_THISCALL_SIMPLE(IsRespondingToEvent, _ZNK16CPedIntelligence19IsRespondingToEventEi, bool, (i32 event), (event));
+    DECL_THISCALL_SIMPLE(SetEffectInUse, _ZN16CPedIntelligence14SetEffectInUseEP9C2dEffect, void, (C2dEffect* arg1), (arg1));
+    DECL_THISCALL_SIMPLE(SetHearingRange, _ZN16CPedIntelligence15SetHearingRangeEf, void, (float range), (range));
+    DECL_THISCALL_SIMPLE(SetSeeingRange, _ZN16CPedIntelligence14SetSeeingRangeEf, void, (float range), (range));
+    DECL_THISCALL_SIMPLE(IsInHearingRange, _ZNK16CPedIntelligence16IsInHearingRangeERK7CVector, bool, (CVector const& posn), (posn));
     DECL_THISCALL_NAMED_HEAD(IsInSeeingRange1, IsInSeeingRange, _ZNK16CPedIntelligence15IsInSeeingRangeERK7CVector, bool, CVector const& posn)
     DECL_THISCALL_TAIL(IsInSeeingRange1, posn)
     DECL_THISCALL_NAMED_HEAD(IsInSeeingRange2, IsInSeeingRange, _ZNK16CPedIntelligence15IsInSeeingRangeEP7CEntity, bool, CEntity* posn)
     DECL_THISCALL_TAIL(IsInSeeingRange2, posn)
-    DECL_THISCALL_HEAD(CanSeeEntityWithLights, _ZNK16CPedIntelligence22CanSeeEntityWithLightsEPK7CEntityb, float, CEntity const* pEntity, bool arg2)
-    DECL_THISCALL_TAIL(CanSeeEntityWithLights, pEntity, arg2)
-    DECL_THISCALL_HEAD(TestForStealthKill, _ZN16CPedIntelligence18TestForStealthKillEP4CPedb, bool, CPed* pPed, bool arg2)
-    DECL_THISCALL_TAIL(TestForStealthKill, pPed, arg2)
-    DECL_THISCALL_HEAD(RecordEventForScript, _ZN16CPedIntelligence20RecordEventForScriptEii, void, i32 EventID, i32 EventPriority)
-    DECL_THISCALL_TAIL(RecordEventForScript, EventID, EventPriority)
-    DECL_THISCALL_HEAD(IsInterestingEntity, _ZN16CPedIntelligence19IsInterestingEntityEP7CEntity, u8, CEntity* pEntity)
-    DECL_THISCALL_TAIL(IsInterestingEntity, pEntity)
-    DECL_THISCALL_HEAD(AddInterestingEntity, _ZN16CPedIntelligence20AddInterestingEntityEP7CEntity, void, CEntity* pCEntity1)
-    DECL_THISCALL_TAIL(AddInterestingEntity, pCEntity1)
-    DECL_THISCALL_HEAD(RemoveInterestingEntity, _ZN16CPedIntelligence23RemoveInterestingEntityEP7CEntity, u8, CEntity* pCEntity1)
-    DECL_THISCALL_TAIL(RemoveInterestingEntity, pCEntity1)
+    DECL_THISCALL_SIMPLE(CanSeeEntityWithLights, _ZNK16CPedIntelligence22CanSeeEntityWithLightsEPK7CEntityb, float, (CEntity const* pEntity, bool arg2), (pEntity, arg2));
+    DECL_THISCALL_SIMPLE(TestForStealthKill, _ZN16CPedIntelligence18TestForStealthKillEP4CPedb, bool, (CPed* pPed, bool arg2), (pPed, arg2));
+    DECL_THISCALL_SIMPLE(RecordEventForScript, _ZN16CPedIntelligence20RecordEventForScriptEii, void, (i32 EventID, i32 EventPriority), (EventID, EventPriority));
+    DECL_THISCALL_SIMPLE(IsInterestingEntity, _ZN16CPedIntelligence19IsInterestingEntityEP7CEntity, u8, (CEntity* pEntity), (pEntity));
+    DECL_THISCALL_SIMPLE(AddInterestingEntity, _ZN16CPedIntelligence20AddInterestingEntityEP7CEntity, void, (CEntity* pCEntity1), (pCEntity1));
+    DECL_THISCALL_SIMPLE(RemoveInterestingEntity, _ZN16CPedIntelligence23RemoveInterestingEntityEP7CEntity, u8, (CEntity* pCEntity1), (pCEntity1));
     DECL_THISCALL_SIMPLE(Save, _ZN16CPedIntelligence4SaveEv, void);
     DECL_THISCALL_SIMPLE(Load, _ZN16CPedIntelligence4LoadEv, void);
     DECL_THISCALL_SIMPLE(GetTaskSwim, _ZNK16CPedIntelligence11GetTaskSwimEv, CTaskSimpleSwim*);

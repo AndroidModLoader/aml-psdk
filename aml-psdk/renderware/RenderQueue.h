@@ -169,8 +169,7 @@ DECL_CLASS(RenderQueue)
     DECL_FASTCALL_SIMPLE(Kill, _ZN11RenderQueue4KillEv, void);
 
     // Member functions
-    DECL_THISCALL_HEAD(ProcessCommand, _ZN11RenderQueue14ProcessCommandEPc, char*, char* command)
-    DECL_THISCALL_TAIL(ProcessCommand, command)
+    DECL_THISCALL_SIMPLE(ProcessCommand, _ZN11RenderQueue14ProcessCommandEPc, char*, (char* command), (command));
     DECL_THISCALL_SIMPLE(Process, _ZN11RenderQueue7ProcessEv, bool);
     DECL_THISCALL_SIMPLE(Reset, _ZN11RenderQueue5ResetEv, void);
     DECL_THISCALL_SIMPLE(Flush, _ZN11RenderQueue5FlushEv, void);

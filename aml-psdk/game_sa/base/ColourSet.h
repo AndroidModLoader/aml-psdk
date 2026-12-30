@@ -16,8 +16,7 @@ DECL_CLASS(CColourSet)
     DECL_CTORCALL_ARG_TAIL(weatherId, timeId)
 
     // Member functions
-    DECL_THISCALL_HEAD(Interpolate, _ZN10CColourSet11InterpolateEPS_S0_ffb, void, CColourSet *a, CColourSet *b, float factor_a, float factor_b, bool bIgnoreSky)
-    DECL_THISCALL_TAIL(Interpolate, a, b, factor_a, factor_b, bIgnoreSky)
+    DECL_THISCALL_SIMPLE(Interpolate, _ZN10CColourSet11InterpolateEPS_S0_ffb, void, (CColourSet *a, CColourSet *b, float factor_a, float factor_b, bool bIgnoreSky), (a, b, factor_a, factor_b, bIgnoreSky));
 
     // Member values
     float          m_fAmbientRed;

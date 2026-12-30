@@ -6,12 +6,9 @@
 
 DECL_CLASS(CVehicleAnimGroup)
     // Member functions
-    DECL_THISCALL_HEAD(GetGroup, _ZN17CVehicleAnimGroup8GetGroupEi, int, int const index)
-    DECL_THISCALL_TAIL(GetGroup, index)
-    DECL_THISCALL_HEAD(ComputeCriticalBlendTime, _ZN17CVehicleAnimGroup24ComputeCriticalBlendTimeEi, float, int const index)
-    DECL_THISCALL_TAIL(ComputeCriticalBlendTime, index)
-    DECL_THISCALL_HEAD(ComputeAnimDoorOffsets, _ZN17CVehicleAnimGroup22ComputeAnimDoorOffsetsEi, CVector, int const offsetType)
-    DECL_THISCALL_TAIL(ComputeAnimDoorOffsets, offsetType)
+    DECL_THISCALL_SIMPLE(GetGroup, _ZN17CVehicleAnimGroup8GetGroupEi, int, (int const index), (index));
+    DECL_THISCALL_SIMPLE(ComputeCriticalBlendTime, _ZN17CVehicleAnimGroup24ComputeCriticalBlendTimeEi, float, (int const index), (index));
+    DECL_THISCALL_SIMPLE(ComputeAnimDoorOffsets, _ZN17CVehicleAnimGroup22ComputeAnimDoorOffsetsEi, CVector, (int const offsetType), (offsetType));
 
     // Member values
     i8 m_firstGroup;

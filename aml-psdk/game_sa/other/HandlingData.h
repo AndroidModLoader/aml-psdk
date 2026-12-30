@@ -22,12 +22,11 @@ DECL_CLASS(cTransmission)
     DECL_THISCALL_SIMPLE(DisplayGearRatios, _ZN13cTransmission17DisplayGearRatiosEv, void);
     DECL_THISCALL_SIMPLE(InitGearRatios, _ZN13cTransmission14InitGearRatiosEv, void);
     
-    DECL_THISCALL_HEAD(CalculateDriveAcceleration, _ZN13cTransmission26CalculateDriveAccelerationERKfRhRfS1_PfS4_hh, float,
-        float const &fThrottleSetting, u8 &nCurrentGear, float &fGearChangeCount, float const &v, float *pEngineRevs, float *pEngineForce, u8 nDriveWheelsOnGround, u8 cheat)
-    DECL_THISCALL_TAIL(CalculateDriveAcceleration, fThrottleSetting, nCurrentGear, fGearChangeCount, v, pEngineRevs, pEngineForce, nDriveWheelsOnGround, cheat)
+    DECL_THISCALL_SIMPLE(CalculateDriveAcceleration, _ZN13cTransmission26CalculateDriveAccelerationERKfRhRfS1_PfS4_hh, float,
+        (float const &fThrottleSetting, u8 &nCurrentGear, float &fGearChangeCount, float const &v, float *pEngineRevs, float *pEngineForce, u8 nDriveWheelsOnGround, u8 cheat),
+        (fThrottleSetting, nCurrentGear, fGearChangeCount, v, pEngineRevs, pEngineForce, nDriveWheelsOnGround, cheat));
     
-    DECL_THISCALL_HEAD(CalculateGearForSimpleCar, _ZN13cTransmission25CalculateGearForSimpleCarEfRh, void, float CurrentVel, u8 &nCurrentGear)
-    DECL_THISCALL_TAIL(CalculateGearForSimpleCar, CurrentVel, nCurrentGear)
+    DECL_THISCALL_SIMPLE(CalculateGearForSimpleCar, _ZN13cTransmission25CalculateGearForSimpleCarEfRh, void, (float CurrentVel, u8 &nCurrentGear), (CurrentVel, nCurrentGear));
 
     // Member values
     tTransmissionGear m_aGears[6];
@@ -220,29 +219,21 @@ DECL_CLASS(cHandlingDataMgr)
     DECL_THISCALL_SIMPLE(Initialise, _ZN16cHandlingDataMgr10InitialiseEv, void);
     DECL_THISCALL_SIMPLE(LoadHandlingData, _ZN16cHandlingDataMgr16LoadHandlingDataEv, void);
     
-    DECL_THISCALL_HEAD(FindExactWord, _ZN16cHandlingDataMgr13FindExactWordEPcS0_ii, int, char *szLine, char *szArray, int nWidth, int nMaxCount)
-    DECL_THISCALL_TAIL(FindExactWord, szLine, szArray, nWidth, nMaxCount)
+    DECL_THISCALL_SIMPLE(FindExactWord, _ZN16cHandlingDataMgr13FindExactWordEPcS0_ii, int, (char *szLine, char *szArray, int nWidth, int nMaxCount), (szLine, szArray, nWidth, nMaxCount));
     
-    DECL_THISCALL_HEAD(GetHandlingId, _ZN16cHandlingDataMgr13GetHandlingIdEPKc, int, const char *pName)
-    DECL_THISCALL_TAIL(GetHandlingId, pName)
+    DECL_THISCALL_SIMPLE(GetHandlingId, _ZN16cHandlingDataMgr13GetHandlingIdEPKc, int, (const char *pName), (pName));
     
-    DECL_THISCALL_HEAD(ConvertDataToWorldUnits, _ZN16cHandlingDataMgr23ConvertDataToWorldUnitsEP13tHandlingData, void, tHandlingData *pHand)
-    DECL_THISCALL_TAIL(ConvertDataToWorldUnits, pHand)
+    DECL_THISCALL_SIMPLE(ConvertDataToWorldUnits, _ZN16cHandlingDataMgr23ConvertDataToWorldUnitsEP13tHandlingData, void, (tHandlingData *pHand), (pHand));
     
-    DECL_THISCALL_HEAD(ConvertDataToGameUnits, _ZN16cHandlingDataMgr22ConvertDataToGameUnitsEP13tHandlingData, void, tHandlingData *pHand)
-    DECL_THISCALL_TAIL(ConvertDataToGameUnits, pHand)
+    DECL_THISCALL_SIMPLE(ConvertDataToGameUnits, _ZN16cHandlingDataMgr22ConvertDataToGameUnitsEP13tHandlingData, void, (tHandlingData *pHand), (pHand));
     
-    DECL_THISCALL_HEAD(ConvertBikeDataToWorldUnits, _ZN16cHandlingDataMgr27ConvertBikeDataToWorldUnitsEP17tBikeHandlingData, void, tBikeHandlingData *pBikeHand)
-    DECL_THISCALL_TAIL(ConvertBikeDataToWorldUnits, pBikeHand)
+    DECL_THISCALL_SIMPLE(ConvertBikeDataToWorldUnits, _ZN16cHandlingDataMgr27ConvertBikeDataToWorldUnitsEP17tBikeHandlingData, void, (tBikeHandlingData *pBikeHand), (pBikeHand));
     
-    DECL_THISCALL_HEAD(ConvertBikeDataToGameUnits, _ZN16cHandlingDataMgr26ConvertBikeDataToGameUnitsEP17tBikeHandlingData, void, tBikeHandlingData *pBikeHand)
-    DECL_THISCALL_TAIL(ConvertBikeDataToGameUnits, pBikeHand)
+    DECL_THISCALL_SIMPLE(ConvertBikeDataToGameUnits, _ZN16cHandlingDataMgr26ConvertBikeDataToGameUnitsEP17tBikeHandlingData, void, (tBikeHandlingData *pBikeHand), (pBikeHand));
     
-    DECL_THISCALL_HEAD(GetFlyingPointer, _ZN16cHandlingDataMgr16GetFlyingPointerEh, tFlyingHandlingData*, u8 plane)
-    DECL_THISCALL_TAIL(GetFlyingPointer, plane)
+    DECL_THISCALL_SIMPLE(GetFlyingPointer, _ZN16cHandlingDataMgr16GetFlyingPointerEh, tFlyingHandlingData*, (u8 plane), (plane));
     
-    DECL_THISCALL_HEAD(GetBoatPointer, _ZN16cHandlingDataMgr14GetBoatPointerEh, tBoatHandlingData*, u8 boat)
-    DECL_THISCALL_TAIL(GetBoatPointer, boat)
+    DECL_THISCALL_SIMPLE(GetBoatPointer, _ZN16cHandlingDataMgr14GetBoatPointerEh, tBoatHandlingData*, (u8 boat), (boat));
 
     // Member values
     float               m_fCoefficientOfRestitution;

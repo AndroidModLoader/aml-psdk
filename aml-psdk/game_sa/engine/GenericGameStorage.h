@@ -17,8 +17,7 @@ CHECKSIZE(EndianBuffer, 0x8, 0x10);
 DECL_CLASS(CSimpleVariablesSaveStructure)
     // Member functions
     DECL_THISCALL_SIMPLE(Construct, _ZN29CSimpleVariablesSaveStructure9ConstructEv, void);
-    DECL_THISCALL_HEAD(Extract, _ZN29CSimpleVariablesSaveStructure7ExtractERj, void, u32& versionNum)
-    DECL_THISCALL_TAIL(Extract, versionNum)
+    DECL_THISCALL_SIMPLE(Extract, _ZN29CSimpleVariablesSaveStructure7ExtractERj, void, (u32& versionNum), (versionNum));
     // Member values
     u32 m_VersionNumber;
     GxtChar m_MissionName[100];

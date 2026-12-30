@@ -37,18 +37,12 @@ DECL_CLASS_BASED(CEventDamage, CEventEditableResponse)
     // Member functions
     DECL_THISCALL_NAMED_HEAD(Assign, operator=, _ZN12CEventDamageaSERKS_, CEventDamage&, CEventDamage const& src)
     DECL_THISCALL_TAIL(Assign, src)
-    DECL_THISCALL_HEAD(IsSameEventForAI, _ZN12CEventDamage16IsSameEventForAIEPS_, bool, CEventDamage* pEvent)
-    DECL_THISCALL_TAIL(IsSameEventForAI, pEvent)
-    DECL_THISCALL_HEAD(ComputeDeathAnim, _ZN12CEventDamage16ComputeDeathAnimEP4CPedb, void, CPed* pPed, bool bAtGenerateEventStage)
-    DECL_THISCALL_TAIL(ComputeDeathAnim, pPed, bAtGenerateEventStage)
-    DECL_THISCALL_HEAD(ComputeDamageAnim, _ZN12CEventDamage17ComputeDamageAnimEP4CPedb, void, CPed* pPed, bool bAtGenerateEventStage)
-    DECL_THISCALL_TAIL(ComputeDamageAnim, pPed, bAtGenerateEventStage)
-    DECL_THISCALL_HEAD(ComputeHeadShot, _ZNK12CEventDamage15ComputeHeadShotERb, void, bool& bHeadShot)
-    DECL_THISCALL_TAIL(ComputeHeadShot, bHeadShot)
-    DECL_THISCALL_HEAD(ComputeBodyPartToRemove, _ZNK12CEventDamage23ComputeBodyPartToRemoveERi, void, int& iBodyPartToRemove)
-    DECL_THISCALL_TAIL(ComputeBodyPartToRemove, iBodyPartToRemove)
-    DECL_THISCALL_HEAD(ProcessDamage, _ZNK12CEventDamage13ProcessDamageEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(ProcessDamage, pPed)
+    DECL_THISCALL_SIMPLE(IsSameEventForAI, _ZN12CEventDamage16IsSameEventForAIEPS_, bool, (CEventDamage* pEvent), (pEvent));
+    DECL_THISCALL_SIMPLE(ComputeDeathAnim, _ZN12CEventDamage16ComputeDeathAnimEP4CPedb, void, (CPed* pPed, bool bAtGenerateEventStage), (pPed, bAtGenerateEventStage));
+    DECL_THISCALL_SIMPLE(ComputeDamageAnim, _ZN12CEventDamage17ComputeDamageAnimEP4CPedb, void, (CPed* pPed, bool bAtGenerateEventStage), (pPed, bAtGenerateEventStage));
+    DECL_THISCALL_SIMPLE(ComputeHeadShot, _ZNK12CEventDamage15ComputeHeadShotERb, void, (bool& bHeadShot), (bHeadShot));
+    DECL_THISCALL_SIMPLE(ComputeBodyPartToRemove, _ZNK12CEventDamage23ComputeBodyPartToRemoveERi, void, (int& iBodyPartToRemove), (iBodyPartToRemove));
+    DECL_THISCALL_SIMPLE(ProcessDamage, _ZNK12CEventDamage13ProcessDamageEP4CPed, void, (CPed* pPed), (pPed));
 
     // Member values
     CEntity* m_pInflictor;
@@ -409,8 +403,7 @@ DECL_CLASS_BASED(CEventBuildingCollision, CEvent)
     DECL_FASTCALL_SIMPLE(CanTreatBuildingAsObject, _ZN23CEventBuildingCollision24CanTreatBuildingAsObjectERK9CBuilding, bool, CBuilding const& building);
 
     // Member functions
-    DECL_THISCALL_HEAD(IsHeadOnCollision, _ZNK23CEventBuildingCollision17IsHeadOnCollisionERK4CPed, bool, CPed const& ped)
-    DECL_THISCALL_TAIL(IsHeadOnCollision, ped)
+    DECL_THISCALL_SIMPLE(IsHeadOnCollision, _ZNK23CEventBuildingCollision17IsHeadOnCollisionERK4CPed, bool, (CPed const& ped), (ped));
 
     // Member values
     u16 m_iPieceType;
@@ -439,8 +432,7 @@ DECL_CLASS_BASED(CEventObjectCollision, CEvent)
     DECL_NEWCALL(CEventObjectCollision, BYBIT(_ZN6CEventnwEj, _ZN6CEventnwEm));
 
     // Member functions
-    DECL_THISCALL_HEAD(IsHeadOnCollision, _ZNK21CEventObjectCollision17IsHeadOnCollisionERK4CPed, bool, CPed const& ped)
-    DECL_THISCALL_TAIL(IsHeadOnCollision, ped)
+    DECL_THISCALL_SIMPLE(IsHeadOnCollision, _ZNK21CEventObjectCollision17IsHeadOnCollisionERK4CPed, bool, (CPed const& ped), (ped));
 
     // Member values
     u16 m_iPieceType;
@@ -588,12 +580,9 @@ DECL_CLASS_BASED(CEventKnockOffBike, CEvent)
     // Member functions
     DECL_THISCALL_NAMED_HEAD(Assign, operator=, _ZN18CEventKnockOffBikeaSERKS_, CEventKnockOffBike&, CEventKnockOffBike const& src)
     DECL_THISCALL_TAIL(Assign, src)
-    DECL_THISCALL_HEAD(SetPedOutCar, _ZN18CEventKnockOffBike12SetPedOutCarEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(SetPedOutCar, pPed)
-    DECL_THISCALL_HEAD(CalcForcesAndAnims, _ZN18CEventKnockOffBike18CalcForcesAndAnimsEP4CPed, AnimationId, CPed* pPed)
-    DECL_THISCALL_TAIL(CalcForcesAndAnims, pPed)
-    DECL_THISCALL_HEAD(SetPedSafePosition, _ZN18CEventKnockOffBike18SetPedSafePositionEP4CPed, bool, CPed* pPed)
-    DECL_THISCALL_TAIL(SetPedSafePosition, pPed)
+    DECL_THISCALL_SIMPLE(SetPedOutCar, _ZN18CEventKnockOffBike12SetPedOutCarEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(CalcForcesAndAnims, _ZN18CEventKnockOffBike18CalcForcesAndAnimsEP4CPed, AnimationId, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(SetPedSafePosition, _ZN18CEventKnockOffBike18SetPedSafePositionEP4CPed, bool, (CPed* pPed), (pPed));
 
     // Member values
     CVector m_vecColSpeed;
@@ -719,8 +708,7 @@ DECL_CLASS_BASED(CEventGroupEvent, CEvent)
     DECL_NEWCALL(CEventGroupEvent, BYBIT(_ZN6CEventnwEj, _ZN6CEventnwEm));
 
     // Member functions
-    DECL_THISCALL_HEAD(BaseEventTakesPriorityOverBaseEvent, _ZNK16CEventGroupEvent35BaseEventTakesPriorityOverBaseEventERKS_, bool, CEventGroupEvent const& other)
-    DECL_THISCALL_TAIL(BaseEventTakesPriorityOverBaseEvent, other)
+    DECL_THISCALL_SIMPLE(BaseEventTakesPriorityOverBaseEvent, _ZNK16CEventGroupEvent35BaseEventTakesPriorityOverBaseEventERKS_, bool, (CEventGroupEvent const& other), (other));
 
     // Member values
     CPed* m_pDistressedPed;

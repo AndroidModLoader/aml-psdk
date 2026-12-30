@@ -95,8 +95,7 @@ DECL_CLASS(CCollision)
     DECL_FASTCALL_SIMPLE(IsThisVehicleSittingOnMe, _ZN10CCollision24IsThisVehicleSittingOnMeEP8CVehicleS1_, bool, CVehicle* pVehicleMe, CVehicle* pVehicleTest);
 
     // Member functions
-    DECL_THISCALL_HEAD(PointInTriangle, _ZN10CCollision15PointInTriangleERK7CVectorPS1_, bool, CVector const& testPoint, CVector const* triPts)
-    DECL_THISCALL_TAIL(PointInTriangle, testPoint, triPts)
+    DECL_THISCALL_SIMPLE(PointInTriangle, _ZN10CCollision15PointInTriangleERK7CVectorPS1_, bool, (CVector const& testPoint, CVector const* triPts), (testPoint, triPts));
 
     // STATIC values
     DECL_VALUE_PLT_BOOL(bCamCollideWithVehicles, BYBIT(0x678D78, 0x84FB18));

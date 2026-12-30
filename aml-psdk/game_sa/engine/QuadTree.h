@@ -28,8 +28,7 @@ DECL_CLASS(CQuadTreeNode)
     DECL_FASTCALL_SIMPLE(InitPool, _ZN13CQuadTreeNode8InitPoolEv, void);
 
     // Member functions
-    DECL_THISCALL_HEAD(AddItem, _ZN13CQuadTreeNode7AddItemEPvRK5CRect, void, void *item, CRect const& rect)
-    DECL_THISCALL_TAIL(AddItem, item, rect)
+    DECL_THISCALL_SIMPLE(AddItem, _ZN13CQuadTreeNode7AddItemEPvRK5CRect, void, (void *item, CRect const& rect), (item, rect));
 
     DECL_THISCALL_NAMED_HEAD(DeleteItem1, DeleteItem, _ZN13CQuadTreeNode10DeleteItemEPv, void, void *item)
     DECL_THISCALL_TAIL(DeleteItem1, item)
@@ -51,8 +50,7 @@ DECL_CLASS(CQuadTreeNode)
         CVector2D const& posn, void (*callback)(CVector2D const&, void*))
     DECL_THISCALL_TAIL(ForAllMatching2, posn, callback)
 
-    DECL_THISCALL_HEAD(GetAll, _ZN13CQuadTreeNode6GetAllER18CPtrListSingleLink, void, CPtrListSingleLink& list)
-    DECL_THISCALL_TAIL(GetAll, list)
+    DECL_THISCALL_SIMPLE(GetAll, _ZN13CQuadTreeNode6GetAllER18CPtrListSingleLink, void, (CPtrListSingleLink& list), (list));
 
     DECL_THISCALL_NAMED_HEAD(GetAllMatching1, GetAllMatching, _ZN13CQuadTreeNode14GetAllMatchingERK5CRectR18CPtrListSingleLink, void,
         CRect const& rect, CPtrListSingleLink& list)
@@ -62,8 +60,7 @@ DECL_CLASS(CQuadTreeNode)
         CVector2D const& posn, CPtrListSingleLink& list)
     DECL_THISCALL_TAIL(GetAllMatching2, posn, list)
 
-    DECL_THISCALL_HEAD(InSector, _ZN13CQuadTreeNode8InSectorERK5CRecti, bool, CRect const& rect, i32 sector)
-    DECL_THISCALL_TAIL(InSector, rect, sector)
+    DECL_THISCALL_SIMPLE(InSector, _ZN13CQuadTreeNode8InSectorERK5CRecti, bool, (CRect const& rect, i32 sector), (rect, sector));
 
     // STATIC values
     DECL_OBJECT_PLT(CQuadTreeNodePool*, ms_pQuadTreeNodePool, BYBIT(0x679570, 0x850AF0));

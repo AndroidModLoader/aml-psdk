@@ -15,15 +15,13 @@ DECL_CLASS(CAEStreamThread)
     DECL_FASTCALL_SIMPLE(MainLoop, _ZN15CAEStreamThread8MainLoopEPv, unsigned int, void* pData);
 
     // Member functions
-    DECL_THISCALL_HEAD(Initialise, _ZN15CAEStreamThread10InitialiseEP19CAEStreamingChannel, bool, CAEStreamingChannel* pStreamingChannel)
-    DECL_THISCALL_TAIL(Initialise, pStreamingChannel)
+    DECL_THISCALL_SIMPLE(Initialise, _ZN15CAEStreamThread10InitialiseEP19CAEStreamingChannel, bool, (CAEStreamingChannel* pStreamingChannel), (pStreamingChannel));
     DECL_THISCALL_SIMPLE(Start, _ZN15CAEStreamThread5StartEv, void);
     DECL_THISCALL_SIMPLE(Resume, _ZN15CAEStreamThread6ResumeEv, void);
     DECL_THISCALL_SIMPLE(Pause, _ZN15CAEStreamThread5PauseEv, void);
     DECL_THISCALL_SIMPLE(Stop, _ZN15CAEStreamThread4StopEv, void);
     DECL_THISCALL_SIMPLE(WaitForExit, _ZN15CAEStreamThread11WaitForExitEv, void);
-    DECL_THISCALL_HEAD(PlayTrack, _ZN15CAEStreamThread9PlayTrackEjijcbb, void, unsigned int TrackID, int NextTrackID, unsigned int StartOffsetMs, char TrackFlags, bool bUserTrack, bool bUserNextTrack)
-    DECL_THISCALL_TAIL(PlayTrack, TrackID, NextTrackID, StartOffsetMs, TrackFlags, bUserTrack, bUserNextTrack)
+    DECL_THISCALL_SIMPLE(PlayTrack, _ZN15CAEStreamThread9PlayTrackEjijcbb, void, (unsigned int TrackID, int NextTrackID, unsigned int StartOffsetMs, char TrackFlags, bool bUserTrack, bool bUserNextTrack), (TrackID, NextTrackID, StartOffsetMs, TrackFlags, bUserTrack, bUserNextTrack));
     DECL_THISCALL_SIMPLE(StopTrack, _ZN15CAEStreamThread9StopTrackEv, void);
     DECL_THISCALL_SIMPLE(GetTrackPlayTime, _ZN15CAEStreamThread16GetTrackPlayTimeEv, long int);
     DECL_THISCALL_SIMPLE(GetTrackLengthMs, _ZN15CAEStreamThread16GetTrackLengthMsEv, int);

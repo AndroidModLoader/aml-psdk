@@ -20,8 +20,7 @@ DECL_CLASS(CAnimBlendAssocGroup)
     DECL_THISCALL_NAMED_HEAD(CreateAssociations3, CreateAssociations, _ZN20CAnimBlendAssocGroup18CreateAssociationsEPKcP7RpClumpPPci, void,
         char const* blockName, RpClump* clump, char** animations, i32 count)
     DECL_THISCALL_TAIL(CreateAssociations3, blockName, clump, animations, count)
-    DECL_THISCALL_HEAD(SetRequiredAnimations, _ZN20CAnimBlendAssocGroup21SetRequiredAnimationsEPPci, void, char** animations, i32 count)
-    DECL_THISCALL_TAIL(SetRequiredAnimations, animations, count)
+    DECL_THISCALL_SIMPLE(SetRequiredAnimations, _ZN20CAnimBlendAssocGroup21SetRequiredAnimationsEPPci, void, (char** animations, i32 count), (animations, count));
     DECL_THISCALL_NAMED_HEAD(GetAnimation1, GetAnimation, _ZN20CAnimBlendAssocGroup12GetAnimationEPKc, CAnimBlendAssociation*, char const* name)
     DECL_THISCALL_TAIL(GetAnimation1, name)
     DECL_THISCALL_NAMED_HEAD(GetAnimation2, GetAnimation, _ZN20CAnimBlendAssocGroup12GetAnimationEj, CAnimBlendAssociation*, u32 id)
@@ -32,8 +31,7 @@ DECL_CLASS(CAnimBlendAssocGroup)
     DECL_THISCALL_NAMED_HEAD(CopyAnimation2, CopyAnimation, _ZN20CAnimBlendAssocGroup13CopyAnimationEj, CAnimBlendAssociation*, u32 id)
         if(!IsValidAnimationId(id)) return nullptr;
     DECL_THISCALL_TAIL(CopyAnimation2, id)
-    DECL_THISCALL_HEAD(GetAnimationId, _ZN20CAnimBlendAssocGroup14GetAnimationIdEPKc, i32, char const* name)
-    DECL_THISCALL_TAIL(GetAnimationId, name)
+    DECL_THISCALL_SIMPLE(GetAnimationId, _ZN20CAnimBlendAssocGroup14GetAnimationIdEPKc, i32, (char const* name), (name));
 
     // Helper functions
     inline bool IsValidAnimationId(u32 id) const

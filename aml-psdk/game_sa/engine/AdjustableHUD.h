@@ -25,11 +25,9 @@ DECL_CLASS(CAdjustableHUD)
     DECL_DTORCALL(CAdjustableHUD, _ZN14CAdjustableHUDD2Ev);
 
     // Member functions
-    DECL_THISCALL_HEAD(ConstrainToDraggableRegion, _ZN14CAdjustableHUD26ConstrainToDraggableRegionER9CVector2Df, void, CVector2D& position, float radius)
-    DECL_THISCALL_TAIL(ConstrainToDraggableRegion, position, radius)
+    DECL_THISCALL_SIMPLE(ConstrainToDraggableRegion, _ZN14CAdjustableHUD26ConstrainToDraggableRegionER9CVector2Df, void, (CVector2D& position, float radius), (position, radius));
     DECL_THISCALL_SIMPLE(EnableButtons, _ZN14CAdjustableHUD13EnableButtonsEv, void);
-    DECL_THISCALL_HEAD(IsValidPosition, _ZN14CAdjustableHUD15IsValidPositionERK9CVector2DfPS0_, bool, CVector2D const& position, float radius, CVector2D* adjustedPosition)
-    DECL_THISCALL_TAIL(IsValidPosition, position, radius, adjustedPosition)
+    DECL_THISCALL_SIMPLE(IsValidPosition, _ZN14CAdjustableHUD15IsValidPositionERK9CVector2DfPS0_, bool, (CVector2D const& position, float radius, CVector2D* adjustedPosition), (position, radius, adjustedPosition));
     DECL_THISCALL_SIMPLE(RestoreDefaults, _ZN14CAdjustableHUD15RestoreDefaultsEv, void);
     DECL_THISCALL_SIMPLE(SaveToDisk, _ZN14CAdjustableHUD10SaveToDiskEv, void);
     DECL_THISCALL_SIMPLE(SetTextures, _ZN14CAdjustableHUD11SetTexturesEv, void);

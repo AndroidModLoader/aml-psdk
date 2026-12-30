@@ -130,38 +130,29 @@ DECL_CLASS_BASED(CEntity, CPlaceable)
     DECL_THISCALL_SIMPLE(RemoveEscalatorsForEntity, _ZN7CEntity25RemoveEscalatorsForEntityEv, void);
     DECL_THISCALL_SIMPLE(IsEntityOccluded, _ZN7CEntity16IsEntityOccludedEv, bool);
 
-    DECL_THISCALL_HEAD(AttachToRwObject, _ZN7CEntity16AttachToRwObjectEP8RwObjectb, void, RwObject *pObj, bool bUpdateMatrix)
-    DECL_THISCALL_TAIL(AttachToRwObject, pObj, bUpdateMatrix)
+    DECL_THISCALL_SIMPLE(AttachToRwObject, _ZN7CEntity16AttachToRwObjectEP8RwObjectb, void, (RwObject *pObj, bool bUpdateMatrix), (pObj, bUpdateMatrix));
 
     DECL_THISCALL_NAMED_HEAD(GetBoundCentre2, GetBoundCentre, _ZNK7CEntity14GetBoundCentreER7CVector, void, CVector &centre)
     DECL_THISCALL_TAIL(GetBoundCentre2, centre)
 
-    DECL_THISCALL_HEAD(GetIsTouching, _ZNK7CEntity13GetIsTouchingEPS_, bool, CEntity *pEntity)
-    DECL_THISCALL_TAIL(GetIsTouching, pEntity)
+    DECL_THISCALL_SIMPLE(GetIsTouching, _ZNK7CEntity13GetIsTouchingEPS_, bool, (CEntity *pEntity), (pEntity));
 
     DECL_THISCALL_NAMED_HEAD(GetIsTouching2, GetIsTouching, _ZNK7CEntity13GetIsTouchingERK7CVectorf, bool, const CVector &centre, float radius)
     DECL_THISCALL_TAIL(GetIsTouching2, centre, radius)
 
-    DECL_THISCALL_HEAD(LivesInThisNonOverlapSector, _ZN7CEntity27LivesInThisNonOverlapSectorEii, bool, i32 x, i32 y)
-    DECL_THISCALL_TAIL(LivesInThisNonOverlapSector, x, y)
+    DECL_THISCALL_SIMPLE(LivesInThisNonOverlapSector, _ZN7CEntity27LivesInThisNonOverlapSectorEii, bool, (i32 x, i32 y), (x, y));
 
-    DECL_THISCALL_HEAD(SetRwObjectAlpha, _ZN7CEntity16SetRwObjectAlphaEi, void, i32 nAlpha)
-    DECL_THISCALL_TAIL(SetRwObjectAlpha, nAlpha)
+    DECL_THISCALL_SIMPLE(SetRwObjectAlpha, _ZN7CEntity16SetRwObjectAlphaEi, void, (i32 nAlpha), (nAlpha));
 
-    DECL_THISCALL_HEAD(FindTriggerPointCoors, _ZN7CEntity21FindTriggerPointCoorsEi, CVector, i32 ArgIndex)
-    DECL_THISCALL_TAIL(FindTriggerPointCoors, ArgIndex)
+    DECL_THISCALL_SIMPLE(FindTriggerPointCoors, _ZN7CEntity21FindTriggerPointCoorsEi, CVector, (i32 ArgIndex), (ArgIndex));
 
-    DECL_THISCALL_HEAD(CalculateBBProjection, _ZN7CEntity21CalculateBBProjectionEP7CVectorS1_S1_S1_, void, CVector *pPoint1, CVector *pPoint2, CVector *pPoint3, CVector *pPoint4)
-    DECL_THISCALL_TAIL(CalculateBBProjection, pPoint1, pPoint2, pPoint3, pPoint4)
+    DECL_THISCALL_SIMPLE(CalculateBBProjection, _ZN7CEntity21CalculateBBProjectionEP7CVectorS1_S1_S1_, void, (CVector *pPoint1, CVector *pPoint2, CVector *pPoint3, CVector *pPoint4), (pPoint1, pPoint2, pPoint3, pPoint4));
 
-    DECL_THISCALL_HEAD(GetRandom2dEffect, _ZN7CEntity17GetRandom2dEffectEih, C2dEffect*, i32 effectType, b8 mustBeFree)
-    DECL_THISCALL_TAIL(GetRandom2dEffect, effectType, mustBeFree)
+    DECL_THISCALL_SIMPLE(GetRandom2dEffect, _ZN7CEntity17GetRandom2dEffectEih, C2dEffect*, (i32 effectType, b8 mustBeFree), (effectType, mustBeFree));
 
-    DECL_THISCALL_HEAD(RegisterReference, _ZN7CEntity17RegisterReferenceEPPS_, void, CEntity **ppAddress)
-    DECL_THISCALL_TAIL(RegisterReference, ppAddress)
+    DECL_THISCALL_SIMPLE(RegisterReference, _ZN7CEntity17RegisterReferenceEPPS_, void, (CEntity **ppAddress), (ppAddress));
 
-    DECL_THISCALL_HEAD(CleanUpOldReference, _ZN7CEntity19CleanUpOldReferenceEPPS_, void, CEntity **ppAddress)
-    DECL_THISCALL_TAIL(CleanUpOldReference, ppAddress)
+    DECL_THISCALL_SIMPLE(CleanUpOldReference, _ZN7CEntity19CleanUpOldReferenceEPPS_, void, (CEntity **ppAddress), (ppAddress));
 
     // Helper functions
     inline unsigned char GetInterior() { return m_nInterior; }
@@ -274,8 +265,7 @@ DECL_CLASS_BASED(CDummyObject, CDummy)
 
     DECL_THISCALL_SIMPLE(CreateObject, _ZN12CDummyObject12CreateObjectEv, CObject*);
     
-    DECL_THISCALL_HEAD(UpdateFromObject, _ZN12CDummyObject16UpdateFromObjectEP7CObject, void, CObject* pObject)
-    DECL_THISCALL_TAIL(UpdateFromObject, pObject)
+    DECL_THISCALL_SIMPLE(UpdateFromObject, _ZN12CDummyObject16UpdateFromObjectEP7CObject, void, (CObject* pObject), (pObject));
 DECL_CLASS_END()
 
 DECL_CLASS_BASED(CBuilding, CEntity)
@@ -287,8 +277,7 @@ DECL_CLASS_BASED(CBuilding, CEntity)
     
 
     // Member functions
-    DECL_THISCALL_HEAD(ReplaceWithNewModel, _ZN9CBuilding19ReplaceWithNewModelEi, void, int index)
-    DECL_THISCALL_TAIL(ReplaceWithNewModel, index)
+    DECL_THISCALL_SIMPLE(ReplaceWithNewModel, _ZN9CBuilding19ReplaceWithNewModelEi, void, (int index), (index));
 DECL_CLASS_END()
 CHECKSIZE(CBuilding, 0x3C, 0x60);
 

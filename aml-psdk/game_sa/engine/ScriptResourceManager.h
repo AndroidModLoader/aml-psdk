@@ -25,14 +25,13 @@ DECL_CLASS(CScriptResourceManager)
     DECL_THISCALL_SIMPLE(Save, _ZN22CScriptResourceManager4SaveEv, void);
     DECL_THISCALL_SIMPLE(Load, _ZN22CScriptResourceManager4LoadEv, void);
 
-    DECL_THISCALL_HEAD(AddToResourceManager, _ZN22CScriptResourceManager20AddToResourceManagerEijP14CRunningScript, void,
-        i32 modelId, u32 resourceType, CRunningScript* script)
-    DECL_THISCALL_TAIL(AddToResourceManager, modelId, resourceType, script)
-    DECL_THISCALL_HEAD(RemoveFromResourceManager, _ZN22CScriptResourceManager25RemoveFromResourceManagerEijP14CRunningScript, u8,
-        i32 modelId, u32 resourceType, CRunningScript* script)
-    DECL_THISCALL_TAIL(RemoveFromResourceManager, modelId, resourceType, script)
-    DECL_THISCALL_HEAD(HasResourceBeenRequested, _ZN22CScriptResourceManager24HasResourceBeenRequestedEij, u8, i32 modelId, u32 resourceType)
-    DECL_THISCALL_TAIL(HasResourceBeenRequested, modelId, resourceType)
+    DECL_THISCALL_SIMPLE(AddToResourceManager, _ZN22CScriptResourceManager20AddToResourceManagerEijP14CRunningScript, void,
+        (i32 modelId, u32 resourceType, CRunningScript* script),
+        (modelId, resourceType, script));
+    DECL_THISCALL_SIMPLE(RemoveFromResourceManager, _ZN22CScriptResourceManager25RemoveFromResourceManagerEijP14CRunningScript, u8,
+        (i32 modelId, u32 resourceType, CRunningScript* script),
+        (modelId, resourceType, script));
+    DECL_THISCALL_SIMPLE(HasResourceBeenRequested, _ZN22CScriptResourceManager24HasResourceBeenRequestedEij, u8, (i32 modelId, u32 resourceType), (modelId, resourceType));
 
     // Member values
     tScriptResource m_aScriptResources[75];

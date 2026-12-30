@@ -125,22 +125,14 @@ DECL_CLASS(CPad)
     DECL_FASTCALL_SIMPLE(EditCodesForControls, _ZN4CPad20EditCodesForControlsEPii, i32*, i32* keyCode, i32 maxCodes);
 
     // Member functions
-    DECL_THISCALL_HEAD(Clear, _ZN4CPad5ClearEb, void, bool clearDisableFlag)
-    DECL_THISCALL_TAIL(Clear, clearDisableFlag)
-    DECL_THISCALL_HEAD(Update, _ZN4CPad6UpdateEs, void, i16 padNumber)
-    DECL_THISCALL_TAIL(Update, padNumber)
-    DECL_THISCALL_HEAD(ReconcileTwoControllersInput, _ZN4CPad28ReconcileTwoControllersInputERK16CControllerStateS2_, CControllerState, CControllerState const& first, CControllerState const& second)
-    DECL_THISCALL_TAIL(ReconcileTwoControllersInput, first, second)
-    DECL_THISCALL_HEAD(SetDrunkInputDelay, _ZN4CPad18SetDrunkInputDelayEi, void, i32 frameDelay)
-    DECL_THISCALL_TAIL(SetDrunkInputDelay, frameDelay)
-    DECL_THISCALL_HEAD(StartShake, _ZN4CPad10StartShakeEsh, void, i16 duration, u8 frequency)
-    DECL_THISCALL_TAIL(StartShake, duration, frequency)
-    DECL_THISCALL_HEAD(StartShake_Distance, _ZN4CPad19StartShake_DistanceEshfff, void, i16 duration, u8 frequency, float x, float y, float z)
-    DECL_THISCALL_TAIL(StartShake_Distance, duration, frequency, x, y, z)
-    DECL_THISCALL_HEAD(StartShake_Train, _ZN4CPad16StartShake_TrainEff, void, float x, float y)
-    DECL_THISCALL_TAIL(StartShake_Train, x, y)
-    DECL_THISCALL_HEAD(AddToPCCheatString, _ZN4CPad18AddToPCCheatStringEc, void, char character)
-    DECL_THISCALL_TAIL(AddToPCCheatString, character)
+    DECL_THISCALL_SIMPLE(Clear, _ZN4CPad5ClearEb, void, (bool clearDisableFlag), (clearDisableFlag));
+    DECL_THISCALL_SIMPLE(Update, _ZN4CPad6UpdateEs, void, (i16 padNumber), (padNumber));
+    DECL_THISCALL_SIMPLE(ReconcileTwoControllersInput, _ZN4CPad28ReconcileTwoControllersInputERK16CControllerStateS2_, CControllerState, (CControllerState const& first, CControllerState const& second), (first, second));
+    DECL_THISCALL_SIMPLE(SetDrunkInputDelay, _ZN4CPad18SetDrunkInputDelayEi, void, (i32 frameDelay), (frameDelay));
+    DECL_THISCALL_SIMPLE(StartShake, _ZN4CPad10StartShakeEsh, void, (i16 duration, u8 frequency), (duration, frequency));
+    DECL_THISCALL_SIMPLE(StartShake_Distance, _ZN4CPad19StartShake_DistanceEshfff, void, (i16 duration, u8 frequency, float x, float y, float z), (duration, frequency, x, y, z));
+    DECL_THISCALL_SIMPLE(StartShake_Train, _ZN4CPad16StartShake_TrainEff, void, (float x, float y), (x, y));
+    DECL_THISCALL_SIMPLE(AddToPCCheatString, _ZN4CPad18AddToPCCheatStringEc, void, (char character), (character));
     DECL_THISCALL_SIMPLE(ResetAverageWeapon, _ZN4CPad18ResetAverageWeaponEv, void);
     DECL_THISCALL_SIMPLE(GetAverageWeapon, _ZN4CPad16GetAverageWeaponEv, i32);
     DECL_THISCALL_SIMPLE(InputHowLongAgo, _ZN4CPad15InputHowLongAgoEv, u32);

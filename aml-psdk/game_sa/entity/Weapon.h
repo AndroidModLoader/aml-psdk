@@ -67,49 +67,31 @@ DECL_CLASS(CWeapon)
     DECL_VALUE_PLT_FLT(ms_fExtinguisherAimAngle, BYBIT(0x679FCC, 0x851FA8));
 
     // Member functions
-    DECL_THISCALL_HEAD(Initialise, _ZN7CWeapon10InitialiseE11eWeaponTypeiP4CPed, void, eWeaponType weaponType, i32 ammo, CPed* owner)
-    DECL_THISCALL_TAIL(Initialise, weaponType, ammo, owner)
+    DECL_THISCALL_SIMPLE(Initialise, _ZN7CWeapon10InitialiseE11eWeaponTypeiP4CPed, void, (eWeaponType weaponType, i32 ammo, CPed* owner), (weaponType, ammo, owner));
     DECL_THISCALL_SIMPLE(Shutdown, _ZN7CWeapon8ShutdownEv, void);
     DECL_THISCALL_SIMPLE(IsTypeMelee, _ZNK7CWeapon11IsTypeMeleeEv, bool);
     DECL_THISCALL_SIMPLE(IsType2Handed, _ZN7CWeapon13IsType2HandedEv, bool);
     DECL_THISCALL_SIMPLE(IsTypeProjectile, _ZN7CWeapon16IsTypeProjectileEv, bool);
     DECL_THISCALL_NAMED_HEAD(CanBeUsedFor2Player1, CanBeUsedFor2Player, _ZN7CWeapon19CanBeUsedFor2PlayerEv, bool)
     DECL_THISCALL_TAIL(CanBeUsedFor2Player1)
-    DECL_THISCALL_HEAD(FireFromCar, _ZN7CWeapon11FireFromCarEP8CVehiclebb, bool, CVehicle* vehicle, bool leftSide, bool rightSide)
-    DECL_THISCALL_TAIL(FireFromCar, vehicle, leftSide, rightSide)
-    DECL_THISCALL_HEAD(Reload, _ZN7CWeapon6ReloadEP4CPed, void, CPed* owner)
-    DECL_THISCALL_TAIL(Reload, owner)
-    DECL_THISCALL_HEAD(Update, _ZN7CWeapon6UpdateEP4CPed, void, CPed* owner)
-    DECL_THISCALL_TAIL(Update, owner)
-    DECL_THISCALL_HEAD(Fire, _ZN7CWeapon4FireEP7CEntityP7CVectorS3_S1_S3_S3_, bool, CEntity* firingEntity, CVector* origin, CVector* muzzlePosn, CEntity* targetEntity, CVector* target, CVector* originForDriveBy)
-    DECL_THISCALL_TAIL(Fire, firingEntity, origin, muzzlePosn, targetEntity, target, originForDriveBy)
-    DECL_THISCALL_HEAD(FireInstantHit, _ZN7CWeapon14FireInstantHitEP7CEntityP7CVectorS3_S1_S3_S3_bb, bool, CEntity* firingEntity, CVector* origin, CVector* muzzlePosn, CEntity* targetEntity, CVector* target, CVector* originForDriveBy, bool arg6, bool muzzle)
-    DECL_THISCALL_TAIL(FireInstantHit, firingEntity, origin, muzzlePosn, targetEntity, target, originForDriveBy, arg6, muzzle)
-    DECL_THISCALL_HEAD(DoBulletImpact, _ZN7CWeapon14DoBulletImpactEP7CEntityS1_P7CVectorS3_P9CColPointi, void, CEntity* owner, CEntity* victim, CVector* startPoint, CVector* endPoint, CColPoint* colPoint, i32 arg5)
-    DECL_THISCALL_TAIL(DoBulletImpact, owner, victim, startPoint, endPoint, colPoint, arg5)
-    DECL_THISCALL_HEAD(FireProjectile, _ZN7CWeapon14FireProjectileEP7CEntityP7CVectorS1_S3_f, bool, CEntity* firingEntity, CVector* origin, CEntity* targetEntity, CVector* target, float force)
-    DECL_THISCALL_TAIL(FireProjectile, firingEntity, origin, targetEntity, target, force)
-    DECL_THISCALL_HEAD(FireAreaEffect, _ZN7CWeapon14FireAreaEffectEP7CEntityP7CVectorS1_S3_, bool, CEntity* firingEntity, CVector* origin, CEntity* targetEntity, CVector* target)
-    DECL_THISCALL_TAIL(FireAreaEffect, firingEntity, origin, targetEntity, target)
-    DECL_THISCALL_HEAD(FireSniper, _ZN7CWeapon10FireSniperEP4CPedP7CEntityP7CVector, bool, CPed* creator, CEntity* victim, CVector* target)
-    DECL_THISCALL_TAIL(FireSniper, creator, victim, target)
-    DECL_THISCALL_HEAD(TakePhotograph, _ZN7CWeapon14TakePhotographEP7CEntityP7CVector, bool, CEntity* owner, CVector* point)
-    DECL_THISCALL_TAIL(TakePhotograph, owner, point)
-    DECL_THISCALL_HEAD(FireM16_1stPerson, _ZN7CWeapon17FireM16_1stPersonEP4CPed, bool, CPed* owner)
-    DECL_THISCALL_TAIL(FireM16_1stPerson, owner)
-    DECL_THISCALL_HEAD(SetUpPelletCol, _ZN7CWeapon14SetUpPelletColEiP7CEntityS1_R7CVectorR9CColPointR7CMatrix, void, i32 numPellets, CEntity* owner, CEntity* victim, CVector& point, CColPoint& colPoint, CMatrix& outMatrix)
-    DECL_THISCALL_TAIL(SetUpPelletCol, numPellets, owner, victim, point, colPoint, outMatrix)
-    DECL_THISCALL_HEAD(FireInstantHitFromCar, _ZN7CWeapon21FireInstantHitFromCarEP8CVehiclebb, bool, CVehicle* vehicle, bool leftSide, bool rightSide)
-    DECL_THISCALL_TAIL(FireInstantHitFromCar, vehicle, leftSide, rightSide)
-    DECL_THISCALL_HEAD(FireInstantHitFromCar2, _ZN7CWeapon22FireInstantHitFromCar2E7CVectorS0_P8CVehicleP7CEntity, void, CVector startPoint, CVector endPoint, CVehicle* vehicle, CEntity* owner)
-    DECL_THISCALL_TAIL(FireInstantHitFromCar2, startPoint, endPoint, vehicle, owner)
-    DECL_THISCALL_HEAD(AddGunshell, _ZN7CWeapon11AddGunshellEP7CEntityRK7CVectorRK9CVector2Df, void, CEntity* creator, CVector const& position, CVector2D const& direction, float size)
-    DECL_THISCALL_TAIL(AddGunshell, creator, position, direction, size)
+    DECL_THISCALL_SIMPLE(FireFromCar, _ZN7CWeapon11FireFromCarEP8CVehiclebb, bool, (CVehicle* vehicle, bool leftSide, bool rightSide), (vehicle, leftSide, rightSide));
+    DECL_THISCALL_SIMPLE(Reload, _ZN7CWeapon6ReloadEP4CPed, void, (CPed* owner), (owner));
+    DECL_THISCALL_SIMPLE(Update, _ZN7CWeapon6UpdateEP4CPed, void, (CPed* owner), (owner));
+    DECL_THISCALL_SIMPLE(Fire, _ZN7CWeapon4FireEP7CEntityP7CVectorS3_S1_S3_S3_, bool, (CEntity* firingEntity, CVector* origin, CVector* muzzlePosn, CEntity* targetEntity, CVector* target, CVector* originForDriveBy), (firingEntity, origin, muzzlePosn, targetEntity, target, originForDriveBy));
+    DECL_THISCALL_SIMPLE(FireInstantHit, _ZN7CWeapon14FireInstantHitEP7CEntityP7CVectorS3_S1_S3_S3_bb, bool, (CEntity* firingEntity, CVector* origin, CVector* muzzlePosn, CEntity* targetEntity, CVector* target, CVector* originForDriveBy, bool arg6, bool muzzle), (firingEntity, origin, muzzlePosn, targetEntity, target, originForDriveBy, arg6, muzzle));
+    DECL_THISCALL_SIMPLE(DoBulletImpact, _ZN7CWeapon14DoBulletImpactEP7CEntityS1_P7CVectorS3_P9CColPointi, void, (CEntity* owner, CEntity* victim, CVector* startPoint, CVector* endPoint, CColPoint* colPoint, i32 arg5), (owner, victim, startPoint, endPoint, colPoint, arg5));
+    DECL_THISCALL_SIMPLE(FireProjectile, _ZN7CWeapon14FireProjectileEP7CEntityP7CVectorS1_S3_f, bool, (CEntity* firingEntity, CVector* origin, CEntity* targetEntity, CVector* target, float force), (firingEntity, origin, targetEntity, target, force));
+    DECL_THISCALL_SIMPLE(FireAreaEffect, _ZN7CWeapon14FireAreaEffectEP7CEntityP7CVectorS1_S3_, bool, (CEntity* firingEntity, CVector* origin, CEntity* targetEntity, CVector* target), (firingEntity, origin, targetEntity, target));
+    DECL_THISCALL_SIMPLE(FireSniper, _ZN7CWeapon10FireSniperEP4CPedP7CEntityP7CVector, bool, (CPed* creator, CEntity* victim, CVector* target), (creator, victim, target));
+    DECL_THISCALL_SIMPLE(TakePhotograph, _ZN7CWeapon14TakePhotographEP7CEntityP7CVector, bool, (CEntity* owner, CVector* point), (owner, point));
+    DECL_THISCALL_SIMPLE(FireM16_1stPerson, _ZN7CWeapon17FireM16_1stPersonEP4CPed, bool, (CPed* owner), (owner));
+    DECL_THISCALL_SIMPLE(SetUpPelletCol, _ZN7CWeapon14SetUpPelletColEiP7CEntityS1_R7CVectorR9CColPointR7CMatrix, void, (i32 numPellets, CEntity* owner, CEntity* victim, CVector& point, CColPoint& colPoint, CMatrix& outMatrix), (numPellets, owner, victim, point, colPoint, outMatrix));
+    DECL_THISCALL_SIMPLE(FireInstantHitFromCar, _ZN7CWeapon21FireInstantHitFromCarEP8CVehiclebb, bool, (CVehicle* vehicle, bool leftSide, bool rightSide), (vehicle, leftSide, rightSide));
+    DECL_THISCALL_SIMPLE(FireInstantHitFromCar2, _ZN7CWeapon22FireInstantHitFromCar2E7CVectorS0_P8CVehicleP7CEntity, void, (CVector startPoint, CVector endPoint, CVehicle* vehicle, CEntity* owner), (startPoint, endPoint, vehicle, owner));
+    DECL_THISCALL_SIMPLE(AddGunshell, _ZN7CWeapon11AddGunshellEP7CEntityRK7CVectorRK9CVector2Df, void, (CEntity* creator, CVector const& position, CVector2D const& direction, float size), (creator, position, direction, size));
     DECL_THISCALL_SIMPLE(HasWeaponAmmoToBeUsed, _ZN7CWeapon21HasWeaponAmmoToBeUsedEv, bool);
-    DECL_THISCALL_HEAD(LaserScopeDot, _ZN7CWeapon13LaserScopeDotEP7CVectorPf, bool, CVector* outCoord, float* outSize)
-    DECL_THISCALL_TAIL(LaserScopeDot, outCoord, outSize)
-    DECL_THISCALL_HEAD(DoWeaponEffect, _ZN7CWeapon14DoWeaponEffectE7CVectorS0_, void, CVector origin, CVector target)
-    DECL_THISCALL_TAIL(DoWeaponEffect, origin, target)
+    DECL_THISCALL_SIMPLE(LaserScopeDot, _ZN7CWeapon13LaserScopeDotEP7CVectorPf, bool, (CVector* outCoord, float* outSize), (outCoord, outSize));
+    DECL_THISCALL_SIMPLE(DoWeaponEffect, _ZN7CWeapon14DoWeaponEffectE7CVectorS0_, void, (CVector origin, CVector target), (origin, target));
     DECL_THISCALL_SIMPLE(StopWeaponEffect, _ZN7CWeapon16StopWeaponEffectEv, void);
 DECL_CLASS_END()
 CHECKSIZE(CWeapon, 0x1C, 0x20);

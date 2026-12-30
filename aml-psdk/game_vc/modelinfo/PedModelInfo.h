@@ -28,16 +28,11 @@ DECL_CLASS_BASED(CPedModelInfo, CClumpModelInfo)
     DECL_VIRTUALCALL_TAIL(clump)
 
     // Member functions
-    DECL_THISCALL_HEAD(AddXtraAtomics, _ZN13CPedModelInfo14AddXtraAtomicsEP7RpClump, void, RpClump* clump)
-    DECL_THISCALL_TAIL(AddXtraAtomics, clump)
-    DECL_THISCALL_HEAD(SetFaceTexture, _ZN13CPedModelInfo14SetFaceTextureEP9RwTexture, void, RwTexture* texture)
-    DECL_THISCALL_TAIL(SetFaceTexture, texture)
-    DECL_THISCALL_HEAD(CreateHitColModelSkinned, _ZN13CPedModelInfo24CreateHitColModelSkinnedEP7RpClump, void, RpClump* clump)
-    DECL_THISCALL_TAIL(CreateHitColModelSkinned, clump)
-    DECL_THISCALL_HEAD(AnimatePedColModelSkinned, _ZN13CPedModelInfo25AnimatePedColModelSkinnedEP7RpClump, CColModel*, RpClump* clump)
-    DECL_THISCALL_TAIL(AnimatePedColModelSkinned, clump)
-    DECL_THISCALL_HEAD(AnimatePedColModelSkinnedWorld, _ZN13CPedModelInfo30AnimatePedColModelSkinnedWorldEP7RpClump, CColModel*, RpClump* clump)
-    DECL_THISCALL_TAIL(AnimatePedColModelSkinnedWorld, clump)
+    DECL_THISCALL_SIMPLE(AddXtraAtomics, _ZN13CPedModelInfo14AddXtraAtomicsEP7RpClump, void, (RpClump* clump), (clump));
+    DECL_THISCALL_SIMPLE(SetFaceTexture, _ZN13CPedModelInfo14SetFaceTextureEP9RwTexture, void, (RwTexture* texture), (texture));
+    DECL_THISCALL_SIMPLE(CreateHitColModelSkinned, _ZN13CPedModelInfo24CreateHitColModelSkinnedEP7RpClump, void, (RpClump* clump), (clump));
+    DECL_THISCALL_SIMPLE(AnimatePedColModelSkinned, _ZN13CPedModelInfo25AnimatePedColModelSkinnedEP7RpClump, CColModel*, (RpClump* clump), (clump));
+    DECL_THISCALL_SIMPLE(AnimatePedColModelSkinnedWorld, _ZN13CPedModelInfo30AnimatePedColModelSkinnedWorldEP7RpClump, CColModel*, (RpClump* clump), (clump));
 
     // Member values
     u32 m_nAnimGroupId;

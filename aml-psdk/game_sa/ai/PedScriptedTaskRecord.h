@@ -20,16 +20,14 @@ DECL_CLASS(CPedScriptedTaskRecordData)
     DECL_THISCALL_NAMED_HEAD(Set2, Set, _ZN26CPedScriptedTaskRecordData3SetEP4CPediPK5CTask, void,
         CPed* ped, i32 commandType, CTask const* task)
     DECL_THISCALL_TAIL(Set2, ped, commandType, task)
-    DECL_THISCALL_HEAD(SetAsAttractorScriptTask, _ZN26CPedScriptedTaskRecordData24SetAsAttractorScriptTaskEP4CPediPK5CTask, void,
-        CPed* ped, i32 commandType, CTask const* task)
-    DECL_THISCALL_TAIL(SetAsAttractorScriptTask, ped, commandType, task)
-    DECL_THISCALL_HEAD(SetAsGroupTask, _ZN26CPedScriptedTaskRecordData14SetAsGroupTaskEP4CPediPK5CTask, void,
-        CPed* ped, i32 commandType, CTask const* task)
-    DECL_THISCALL_TAIL(SetAsGroupTask, ped, commandType, task)
-    DECL_THISCALL_HEAD(AssociateWithEvent, _ZN26CPedScriptedTaskRecordData18AssociateWithEventEP19CEventScriptCommand, void, CEventScriptCommand* event)
-    DECL_THISCALL_TAIL(AssociateWithEvent, event)
-    DECL_THISCALL_HEAD(AssociateWithTask, _ZN26CPedScriptedTaskRecordData17AssociateWithTaskEP5CTask, void, CTask* task)
-    DECL_THISCALL_TAIL(AssociateWithTask, task)
+    DECL_THISCALL_SIMPLE(SetAsAttractorScriptTask, _ZN26CPedScriptedTaskRecordData24SetAsAttractorScriptTaskEP4CPediPK5CTask, void,
+        (CPed* ped, i32 commandType, CTask const* task),
+        (ped, commandType, task));
+    DECL_THISCALL_SIMPLE(SetAsGroupTask, _ZN26CPedScriptedTaskRecordData14SetAsGroupTaskEP4CPediPK5CTask, void,
+        (CPed* ped, i32 commandType, CTask const* task),
+        (ped, commandType, task));
+    DECL_THISCALL_SIMPLE(AssociateWithEvent, _ZN26CPedScriptedTaskRecordData18AssociateWithEventEP19CEventScriptCommand, void, (CEventScriptCommand* event), (event));
+    DECL_THISCALL_SIMPLE(AssociateWithTask, _ZN26CPedScriptedTaskRecordData17AssociateWithTaskEP5CTask, void, (CTask* task), (task));
 
     // Member values
     i32 m_iCommandType;

@@ -21,26 +21,16 @@ DECL_CLASS(CAESoundManager)
     DECL_THISCALL_SIMPLE(Terminate, _ZN15CAESoundManager9TerminateEv, void);
     DECL_THISCALL_SIMPLE(Service, _ZN15CAESoundManager7ServiceEv, void);
     DECL_THISCALL_SIMPLE(Reset, _ZN15CAESoundManager5ResetEv, void);
-    DECL_THISCALL_HEAD(PauseManually, _ZN15CAESoundManager13PauseManuallyEh, void, u8 On)
-    DECL_THISCALL_TAIL(PauseManually, On)
-    DECL_THISCALL_HEAD(RequestNewSound, _ZN15CAESoundManager15RequestNewSoundEP8CAESound, CAESound*, CAESound* pRequestedSound)
-    DECL_THISCALL_TAIL(RequestNewSound, pRequestedSound)
-    DECL_THISCALL_HEAD(AreSoundsPlayingInBankSlot, _ZN15CAESoundManager26AreSoundsPlayingInBankSlotEs, i16, i16 BankSlotID)
-    DECL_THISCALL_TAIL(AreSoundsPlayingInBankSlot, BankSlotID)
-    DECL_THISCALL_HEAD(AreSoundsOfThisEventPlayingForThisEntity, _ZN15CAESoundManager40AreSoundsOfThisEventPlayingForThisEntityEsP14CAEAudioEntity, i16, i16 nAudioEvent, CAEAudioEntity* pAudioEntity)
-    DECL_THISCALL_TAIL(AreSoundsOfThisEventPlayingForThisEntity, nAudioEvent, pAudioEntity)
-    DECL_THISCALL_HEAD(AreSoundsOfThisEventPlayingForThisEntityAndPhysical, _ZN15CAESoundManager51AreSoundsOfThisEventPlayingForThisEntityAndPhysicalEsP14CAEAudioEntityP9CPhysical, i16, i16 nAudioEvent, CAEAudioEntity* pAudioEntity, CPhysical* pPhysical)
-    DECL_THISCALL_TAIL(AreSoundsOfThisEventPlayingForThisEntityAndPhysical, nAudioEvent, pAudioEntity, pPhysical)
-    DECL_THISCALL_HEAD(CancelSoundsOfThisEventPlayingForThisEntity, _ZN15CAESoundManager43CancelSoundsOfThisEventPlayingForThisEntityEsP14CAEAudioEntity, void, i16 nAudioEvent, CAEAudioEntity* pAudioEntity)
-    DECL_THISCALL_TAIL(CancelSoundsOfThisEventPlayingForThisEntity, nAudioEvent, pAudioEntity)
-    DECL_THISCALL_HEAD(CancelSoundsOfThisEventPlayingForThisEntityAndPhysical, _ZN15CAESoundManager54CancelSoundsOfThisEventPlayingForThisEntityAndPhysicalEsP14CAEAudioEntityP9CPhysical, void, i16 nAudioEvent, CAEAudioEntity* pAudioEntity, CPhysical* pPhysical)
-    DECL_THISCALL_TAIL(CancelSoundsOfThisEventPlayingForThisEntityAndPhysical, nAudioEvent, pAudioEntity, pPhysical)
-    DECL_THISCALL_HEAD(CancelSoundsInBankSlot, _ZN15CAESoundManager22CancelSoundsInBankSlotEsh, void, i16 BankSlotID, u8 Forget)
-    DECL_THISCALL_TAIL(CancelSoundsInBankSlot, BankSlotID, Forget)
-    DECL_THISCALL_HEAD(CancelSoundsOwnedByAudioEntity, _ZN15CAESoundManager30CancelSoundsOwnedByAudioEntityEP14CAEAudioEntityh, void, CAEAudioEntity* pAudioEntity, u8 Forget)
-    DECL_THISCALL_TAIL(CancelSoundsOwnedByAudioEntity, pAudioEntity, Forget)
-    DECL_THISCALL_HEAD(GetVirtualChannelForPhysicalChannel, _ZN15CAESoundManager35GetVirtualChannelForPhysicalChannelEs, i16, i16 PhysicalChannel)
-    DECL_THISCALL_TAIL(GetVirtualChannelForPhysicalChannel, PhysicalChannel)
+    DECL_THISCALL_SIMPLE(PauseManually, _ZN15CAESoundManager13PauseManuallyEh, void, (u8 On), (On));
+    DECL_THISCALL_SIMPLE(RequestNewSound, _ZN15CAESoundManager15RequestNewSoundEP8CAESound, CAESound*, (CAESound* pRequestedSound), (pRequestedSound));
+    DECL_THISCALL_SIMPLE(AreSoundsPlayingInBankSlot, _ZN15CAESoundManager26AreSoundsPlayingInBankSlotEs, i16, (i16 BankSlotID), (BankSlotID));
+    DECL_THISCALL_SIMPLE(AreSoundsOfThisEventPlayingForThisEntity, _ZN15CAESoundManager40AreSoundsOfThisEventPlayingForThisEntityEsP14CAEAudioEntity, i16, (i16 nAudioEvent, CAEAudioEntity* pAudioEntity), (nAudioEvent, pAudioEntity));
+    DECL_THISCALL_SIMPLE(AreSoundsOfThisEventPlayingForThisEntityAndPhysical, _ZN15CAESoundManager51AreSoundsOfThisEventPlayingForThisEntityAndPhysicalEsP14CAEAudioEntityP9CPhysical, i16, (i16 nAudioEvent, CAEAudioEntity* pAudioEntity, CPhysical* pPhysical), (nAudioEvent, pAudioEntity, pPhysical));
+    DECL_THISCALL_SIMPLE(CancelSoundsOfThisEventPlayingForThisEntity, _ZN15CAESoundManager43CancelSoundsOfThisEventPlayingForThisEntityEsP14CAEAudioEntity, void, (i16 nAudioEvent, CAEAudioEntity* pAudioEntity), (nAudioEvent, pAudioEntity));
+    DECL_THISCALL_SIMPLE(CancelSoundsOfThisEventPlayingForThisEntityAndPhysical, _ZN15CAESoundManager54CancelSoundsOfThisEventPlayingForThisEntityAndPhysicalEsP14CAEAudioEntityP9CPhysical, void, (i16 nAudioEvent, CAEAudioEntity* pAudioEntity, CPhysical* pPhysical), (nAudioEvent, pAudioEntity, pPhysical));
+    DECL_THISCALL_SIMPLE(CancelSoundsInBankSlot, _ZN15CAESoundManager22CancelSoundsInBankSlotEsh, void, (i16 BankSlotID, u8 Forget), (BankSlotID, Forget));
+    DECL_THISCALL_SIMPLE(CancelSoundsOwnedByAudioEntity, _ZN15CAESoundManager30CancelSoundsOwnedByAudioEntityEP14CAEAudioEntityh, void, (CAEAudioEntity* pAudioEntity, u8 Forget), (pAudioEntity, Forget));
+    DECL_THISCALL_SIMPLE(GetVirtualChannelForPhysicalChannel, _ZN15CAESoundManager35GetVirtualChannelForPhysicalChannelEs, i16, (i16 PhysicalChannel), (PhysicalChannel));
 
     // Member values
     u16 m_AllocatedPhysicalChannels;

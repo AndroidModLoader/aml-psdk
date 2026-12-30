@@ -20,8 +20,7 @@ DECL_CLASS_BASED(CWeaponModelInfo, CSimpleModelInfo)
 
     // Member functions
     DECL_THISCALL_SIMPLE(Init, _ZN16CWeaponModelInfo4InitEv, void);
-    DECL_THISCALL_HEAD(SetWeaponInfo, _ZN16CWeaponModelInfo13SetWeaponInfoEi, void, i32 weaponType)
-    DECL_THISCALL_TAIL(SetWeaponInfo, weaponType)
+    DECL_THISCALL_SIMPLE(SetWeaponInfo, _ZN16CWeaponModelInfo13SetWeaponInfoEi, void, (i32 weaponType), (weaponType));
     DECL_THISCALL_SIMPLE(GetWeaponInfo, _ZN16CWeaponModelInfo13GetWeaponInfoEv, i32);
 
     // Member values

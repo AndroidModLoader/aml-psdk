@@ -19,8 +19,7 @@ DECL_CLASS(CColLine)
     CColLine(CVector const& start, CVector const& end) : m_vecStart(start), m_vecEnd(end) {}
 
     // Member functions
-    DECL_THISCALL_HEAD(Set, _ZN8CColLine3SetERK7CVectorS2_, void, CVector const& start, CVector const& end)
-    DECL_THISCALL_TAIL(Set, start, end)
+    DECL_THISCALL_SIMPLE(Set, _ZN8CColLine3SetERK7CVectorS2_, void, (CVector const& start, CVector const& end), (start, end));
 
     // Member values
     CVector m_vecStart;
@@ -51,8 +50,7 @@ CHECKSIZE(CColTriangle, 0x10, 0x10);
 
 DECL_CLASS(CColTrianglePlane)
     // Member functions
-    DECL_THISCALL_HEAD(Set, _ZN17CColTrianglePlane3SetEPK7CVectorR12CColTriangle, void, CollisionVector const* vertices, CColTriangle& triangle)
-    DECL_THISCALL_TAIL(Set, vertices, triangle)
+    DECL_THISCALL_SIMPLE(Set, _ZN17CColTrianglePlane3SetEPK7CVectorR12CColTriangle, void, (CollisionVector const* vertices, CColTriangle& triangle), (vertices, triangle));
 
     inline void GetNormal(CVector& normal) const { normal = m_normal; }
     inline float GetNormalX() const { return m_normal.x; }
@@ -127,17 +125,13 @@ DECL_CLASS(CCollisionData)
     int32_t            *m_modelSec;
 
     // Member functions
-    DECL_THISCALL_HEAD(Copy, _ZN14CCollisionData4CopyERKS_, CCollisionData&, CCollisionData const& arg0)
-    DECL_THISCALL_TAIL(Copy, arg0)
+    DECL_THISCALL_SIMPLE(Copy, _ZN14CCollisionData4CopyERKS_, CCollisionData&, (CCollisionData const& arg0), (arg0));
     DECL_THISCALL_SIMPLE(RemoveCollisionVolumes, _ZN14CCollisionData22RemoveCollisionVolumesEv, void);
-    DECL_THISCALL_HEAD(GetTrianglePoint, _ZNK14CCollisionData16GetTrianglePointER7CVectori, void, CVector& outVec, i32 vertId)
-    DECL_THISCALL_TAIL(GetTrianglePoint, outVec, vertId)
-    DECL_THISCALL_HEAD(GetShadTrianglePoint, _ZNK14CCollisionData20GetShadTrianglePointER7CVectori, void, CVector& outVec, i32 vertId)
-    DECL_THISCALL_TAIL(GetShadTrianglePoint, outVec, vertId)
+    DECL_THISCALL_SIMPLE(GetTrianglePoint, _ZNK14CCollisionData16GetTrianglePointER7CVectori, void, (CVector& outVec, i32 vertId), (outVec, vertId));
+    DECL_THISCALL_SIMPLE(GetShadTrianglePoint, _ZNK14CCollisionData20GetShadTrianglePointER7CVectori, void, (CVector& outVec, i32 vertId), (outVec, vertId));
     DECL_THISCALL_SIMPLE(CalculateTrianglePlanes, _ZN14CCollisionData23CalculateTrianglePlanesEv, void);
     DECL_THISCALL_SIMPLE(RemoveTrianglePlanes, _ZN14CCollisionData20RemoveTrianglePlanesEv, void);
-    DECL_THISCALL_HEAD(SetLinkPtr, _ZN14CCollisionData10SetLinkPtrEP5CLinkIPS_E, void, CLink<CCollisionData *>* link)
-    DECL_THISCALL_TAIL(SetLinkPtr, link)
+    DECL_THISCALL_SIMPLE(SetLinkPtr, _ZN14CCollisionData10SetLinkPtrEP5CLinkIPS_E, void, (CLink<CCollisionData *>* link), (link));
     DECL_THISCALL_SIMPLE(GetLinkPtr, _ZN14CCollisionData10GetLinkPtrEv, CLink<CCollisionData *>*);
     DECL_THISCALL_SIMPLE(GetNoVectors, _ZNK14CCollisionData12GetNoVectorsEv, i32);
     DECL_THISCALL_SIMPLE(GetNoShadVectors, _ZNK14CCollisionData16GetNoShadVectorsEv, i32);
@@ -165,8 +159,7 @@ CHECKSIZE(ColData, 0x3, 0x3);
 
 DECL_CLASS(CBox)
     // Member functions
-    DECL_THISCALL_HEAD(Set, _ZN4CBox3SetERK7CVectorS2_, void, CVector const& vecMin, CVector const& vecMax)
-    DECL_THISCALL_TAIL(Set, vecMin, vecMax)
+    DECL_THISCALL_SIMPLE(Set, _ZN4CBox3SetERK7CVectorS2_, void, (CVector const& vecMin, CVector const& vecMax), (vecMin, vecMax));
     DECL_THISCALL_SIMPLE(Recalc, _ZN4CBox6RecalcEv, void);
 
     CVector m_vecMin;
@@ -271,8 +264,7 @@ DECL_CLASS_BASED(CColBox, CBox)
     DECL_THISCALL_TAIL(Assign, box)
 
     // Member functions
-    DECL_THISCALL_HEAD(Set, _ZN7CColBox3SetERK7CVectorS2_hhh, void, CVector const& sup, CVector const& inf, u8 material, u8 flags, u8 lighting)
-    DECL_THISCALL_TAIL(Set, sup, inf, material, flags, lighting)
+    DECL_THISCALL_SIMPLE(Set, _ZN7CColBox3SetERK7CVectorS2_hhh, void, (CVector const& sup, CVector const& inf, u8 material, u8 flags, u8 lighting), (sup, inf, material, flags, lighting));
 
     ColData m_data;
 DECL_CLASS_END()
@@ -323,16 +315,11 @@ CHECKSIZE(CSphere, 0x10, 0x10);
 
 DECL_CLASS_BASED(CColSphere, CSphere)
     // Member functions
-    DECL_THISCALL_HEAD(Set, _ZN10CColSphere3SetEfRK7CVectorhhh, void, float radius, CVector const& center, u8 material, u8 flags, u8 lighting)
-    DECL_THISCALL_TAIL(Set, radius, center, material, flags, lighting)
-    DECL_THISCALL_HEAD(IntersectRay, _ZNK10CColSphere12IntersectRayERK7CVectorS2_RS0_S3_, bool, CVector const& rayStart, CVector const& rayEnd, CVector& intPoint1, CVector& intPoint2)
-    DECL_THISCALL_TAIL(IntersectRay, rayStart, rayEnd, intPoint1, intPoint2)
-    DECL_THISCALL_HEAD(IntersectEdge, _ZNK10CColSphere13IntersectEdgeERK7CVectorS2_RS0_S3_, bool, CVector const& arg1, CVector const& arg2, CVector& arg3, CVector& arg4)
-    DECL_THISCALL_TAIL(IntersectEdge, arg1, arg2, arg3, arg4)
-    DECL_THISCALL_HEAD(IntersectPoint, _ZNK10CColSphere14IntersectPointERK7CVector, bool, CVector const& arg1)
-    DECL_THISCALL_TAIL(IntersectPoint, arg1)
-    DECL_THISCALL_HEAD(IntersectSphere, _ZNK10CColSphere15IntersectSphereERKS_, bool, CColSphere const& arg1)
-    DECL_THISCALL_TAIL(IntersectSphere, arg1)
+    DECL_THISCALL_SIMPLE(Set, _ZN10CColSphere3SetEfRK7CVectorhhh, void, (float radius, CVector const& center, u8 material, u8 flags, u8 lighting), (radius, center, material, flags, lighting));
+    DECL_THISCALL_SIMPLE(IntersectRay, _ZNK10CColSphere12IntersectRayERK7CVectorS2_RS0_S3_, bool, (CVector const& rayStart, CVector const& rayEnd, CVector& intPoint1, CVector& intPoint2), (rayStart, rayEnd, intPoint1, intPoint2));
+    DECL_THISCALL_SIMPLE(IntersectEdge, _ZNK10CColSphere13IntersectEdgeERK7CVectorS2_RS0_S3_, bool, (CVector const& arg1, CVector const& arg2, CVector& arg3, CVector& arg4), (arg1, arg2, arg3, arg4));
+    DECL_THISCALL_SIMPLE(IntersectPoint, _ZNK10CColSphere14IntersectPointERK7CVector, bool, (CVector const& arg1), (arg1));
+    DECL_THISCALL_SIMPLE(IntersectSphere, _ZNK10CColSphere15IntersectSphereERKS_, bool, (CColSphere const& arg1), (arg1));
 
     ColData m_data;
 DECL_CLASS_END()

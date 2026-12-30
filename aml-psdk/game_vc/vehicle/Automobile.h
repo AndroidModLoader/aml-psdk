@@ -130,38 +130,22 @@ DECL_CLASS_BASED(CAutomobile, CVehicle)
     DECL_THISCALL_SIMPLE(SetupSuspensionLines, _ZN11CAutomobile20SetupSuspensionLinesEv, void);
     DECL_THISCALL_SIMPLE(ShowAllComps, _ZN11CAutomobile12ShowAllCompsEv, void);
     DECL_THISCALL_SIMPLE(TankControl, _ZN11CAutomobile11TankControlEv, void);
-    DECL_THISCALL_HEAD(AddWheelDirtAndWater, _ZN11CAutomobile20AddWheelDirtAndWaterER9CColPointj, i32, CColPoint& colPoint, u32 wheel)
-    DECL_THISCALL_TAIL(AddWheelDirtAndWater, colPoint, wheel)
-    DECL_THISCALL_HEAD(dmgDrawCarCollidingParticles, _ZN11CAutomobile28dmgDrawCarCollidingParticlesERK7CVectorf, void, CVector const& position, float force)
-    DECL_THISCALL_TAIL(dmgDrawCarCollidingParticles, position, force)
-    DECL_THISCALL_HEAD(KnockPedOutCar, _ZN11CAutomobile14KnockPedOutCarE11eWeaponTypetP4CPed, CPed*, eWeaponType weapon, u16 door, CPed* ped)
-    DECL_THISCALL_TAIL(KnockPedOutCar, weapon, door, ped)
-    DECL_THISCALL_HEAD(ProcessSwingingDoor, _ZN11CAutomobile19ProcessSwingingDoorEi6eDoors, void, i32 nodeIndex, eDoors door)
-    DECL_THISCALL_TAIL(ProcessSwingingDoor, nodeIndex, door)
-    DECL_THISCALL_HEAD(RcbanditCheck1CarWheels, _ZN11CAutomobile23RcbanditCheck1CarWheelsER8CPtrList, i16, CPtrList& list)
-    DECL_THISCALL_TAIL(RcbanditCheck1CarWheels, list)
-    DECL_THISCALL_HEAD(SetBumperDamage, _ZN11CAutomobile15SetBumperDamageEi7ePanelsb, void, i32 nodeIndex, ePanels panel, bool withoutVisualEffect)
-    DECL_THISCALL_TAIL(SetBumperDamage, nodeIndex, panel, withoutVisualEffect)
-    DECL_THISCALL_HEAD(SetBusDoorTimer, _ZN11CAutomobile15SetBusDoorTimerEjh, void, u32 time, u8 type)
-    DECL_THISCALL_TAIL(SetBusDoorTimer, time, type)
-    DECL_THISCALL_HEAD(SetComponentVisibility, _ZN11CAutomobile22SetComponentVisibilityEP7RwFramej, void, RwFrame* frame, u32 flags)
-    DECL_THISCALL_TAIL(SetComponentVisibility, frame, flags)
-    DECL_THISCALL_HEAD(SetDoorDamage, _ZN11CAutomobile13SetDoorDamageEi6eDoorsb, void, i32 nodeIndex, eDoors door, bool withoutVisualEffect)
-    DECL_THISCALL_TAIL(SetDoorDamage, nodeIndex, door, withoutVisualEffect)
-    DECL_THISCALL_HEAD(SetHeliOrientation, _ZN11CAutomobile18SetHeliOrientationEf, void, float angle)
-    DECL_THISCALL_TAIL(SetHeliOrientation, angle)
-    DECL_THISCALL_HEAD(SetPanelDamage, _ZN11CAutomobile14SetPanelDamageEi7ePanelsb, void, i32 nodeIndex, ePanels panel, bool createWindowGlass)
-    DECL_THISCALL_TAIL(SetPanelDamage, nodeIndex, panel, createWindowGlass)
-    DECL_THISCALL_HEAD(SetTaxiLight, _ZN11CAutomobile12SetTaxiLightEb, void, bool enable)
-    DECL_THISCALL_TAIL(SetTaxiLight, enable)
-    DECL_THISCALL_HEAD(SpawnFlyingComponent, _ZN11CAutomobile20SpawnFlyingComponentEij, CObject*, i32 nodeIndex, u32 collisionType)
-    DECL_THISCALL_TAIL(SpawnFlyingComponent, nodeIndex, collisionType)
-    DECL_THISCALL_HEAD(TellHeliToGoToCoors, _ZN11CAutomobile19TellHeliToGoToCoorsEfffh, void, float x, float y, float z, u8 speed)
-    DECL_THISCALL_TAIL(TellHeliToGoToCoors, x, y, z, speed)
-    DECL_THISCALL_HEAD(TellPlaneToGoToCoors, _ZN11CAutomobile20TellPlaneToGoToCoorsEfffh, void, float x, float y, float z, u8 speed)
-    DECL_THISCALL_TAIL(TellPlaneToGoToCoors, x, y, z, speed)
-    DECL_THISCALL_HEAD(VehicleDamage, _ZN11CAutomobile13VehicleDamageEft, void, float intensity, u16 damagedPiece)
-    DECL_THISCALL_TAIL(VehicleDamage, intensity, damagedPiece)
+    DECL_THISCALL_SIMPLE(AddWheelDirtAndWater, _ZN11CAutomobile20AddWheelDirtAndWaterER9CColPointj, i32, (CColPoint& colPoint, u32 wheel), (colPoint, wheel));
+    DECL_THISCALL_SIMPLE(dmgDrawCarCollidingParticles, _ZN11CAutomobile28dmgDrawCarCollidingParticlesERK7CVectorf, void, (CVector const& position, float force), (position, force));
+    DECL_THISCALL_SIMPLE(KnockPedOutCar, _ZN11CAutomobile14KnockPedOutCarE11eWeaponTypetP4CPed, CPed*, (eWeaponType weapon, u16 door, CPed* ped), (weapon, door, ped));
+    DECL_THISCALL_SIMPLE(ProcessSwingingDoor, _ZN11CAutomobile19ProcessSwingingDoorEi6eDoors, void, (i32 nodeIndex, eDoors door), (nodeIndex, door));
+    DECL_THISCALL_SIMPLE(RcbanditCheck1CarWheels, _ZN11CAutomobile23RcbanditCheck1CarWheelsER8CPtrList, i16, (CPtrList& list), (list));
+    DECL_THISCALL_SIMPLE(SetBumperDamage, _ZN11CAutomobile15SetBumperDamageEi7ePanelsb, void, (i32 nodeIndex, ePanels panel, bool withoutVisualEffect), (nodeIndex, panel, withoutVisualEffect));
+    DECL_THISCALL_SIMPLE(SetBusDoorTimer, _ZN11CAutomobile15SetBusDoorTimerEjh, void, (u32 time, u8 type), (time, type));
+    DECL_THISCALL_SIMPLE(SetComponentVisibility, _ZN11CAutomobile22SetComponentVisibilityEP7RwFramej, void, (RwFrame* frame, u32 flags), (frame, flags));
+    DECL_THISCALL_SIMPLE(SetDoorDamage, _ZN11CAutomobile13SetDoorDamageEi6eDoorsb, void, (i32 nodeIndex, eDoors door, bool withoutVisualEffect), (nodeIndex, door, withoutVisualEffect));
+    DECL_THISCALL_SIMPLE(SetHeliOrientation, _ZN11CAutomobile18SetHeliOrientationEf, void, (float angle), (angle));
+    DECL_THISCALL_SIMPLE(SetPanelDamage, _ZN11CAutomobile14SetPanelDamageEi7ePanelsb, void, (i32 nodeIndex, ePanels panel, bool createWindowGlass), (nodeIndex, panel, createWindowGlass));
+    DECL_THISCALL_SIMPLE(SetTaxiLight, _ZN11CAutomobile12SetTaxiLightEb, void, (bool enable), (enable));
+    DECL_THISCALL_SIMPLE(SpawnFlyingComponent, _ZN11CAutomobile20SpawnFlyingComponentEij, CObject*, (i32 nodeIndex, u32 collisionType), (nodeIndex, collisionType));
+    DECL_THISCALL_SIMPLE(TellHeliToGoToCoors, _ZN11CAutomobile19TellHeliToGoToCoorsEfffh, void, (float x, float y, float z, u8 speed), (x, y, z, speed));
+    DECL_THISCALL_SIMPLE(TellPlaneToGoToCoors, _ZN11CAutomobile20TellPlaneToGoToCoorsEfffh, void, (float x, float y, float z, u8 speed), (x, y, z, speed));
+    DECL_THISCALL_SIMPLE(VehicleDamage, _ZN11CAutomobile13VehicleDamageEft, void, (float intensity, u16 damagedPiece), (intensity, damagedPiece));
 
     // Static values
     DECL_VALUE_PLT_BOOL(m_sAllTaxiLights, BYBIT(0x395454, 0x578910));

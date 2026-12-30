@@ -33,8 +33,7 @@ DECL_CLASS(CHoldEffect)
 
     // Member functions
     DECL_THISCALL_SIMPLE(Draw, _ZN11CHoldEffect4DrawEv, void);
-    DECL_THISCALL_HEAD(SetVertices, _ZN11CHoldEffect11SetVerticesEiPfS0_RK5CRGBA, void, i32 arg1, float* pfloat2, float* pfloat3, CRGBA const& arg4)
-    DECL_THISCALL_TAIL(SetVertices, arg1, pfloat2, pfloat3, arg4)
+    DECL_THISCALL_SIMPLE(SetVertices, _ZN11CHoldEffect11SetVerticesEiPfS0_RK5CRGBA, void, (i32 arg1, float* pfloat2, float* pfloat3, CRGBA const& arg4), (arg1, pfloat2, pfloat3, arg4));
 
     // Member values
     CHoldEffect* m_pPrev;
@@ -185,24 +184,19 @@ DECL_CLASS_BASED(CWidget, SimpleVTable)
     DECL_THISCALL_SIMPLE(GetEnabled, _ZN7CWidget10GetEnabledEv, bool);
     DECL_THISCALL_SIMPLE(ManageAlpha, _ZN7CWidget11ManageAlphaEv, void);
 
-    DECL_THISCALL_HEAD(CreateHoldEffect, _ZN7CWidget16CreateHoldEffectEPKcb5CRGBAb, void,
-        const char *pTextureName, bool square, CRGBA color, bool explicitRender)
-    DECL_THISCALL_TAIL(CreateHoldEffect, pTextureName, square, color, explicitRender)
+    DECL_THISCALL_SIMPLE(CreateHoldEffect, _ZN7CWidget16CreateHoldEffectEPKcb5CRGBAb, void,
+        (const char *pTextureName, bool square, CRGBA color, bool explicitRender),
+        (pTextureName, square, color, explicitRender));
 
-    DECL_THISCALL_HEAD(GetGradientColor, _ZN7CWidget16GetGradientColorEfi, CRGBA, float progress, i32 alpha)
-    DECL_THISCALL_TAIL(GetGradientColor, progress, alpha)
+    DECL_THISCALL_SIMPLE(GetGradientColor, _ZN7CWidget16GetGradientColorEfi, CRGBA, (float progress, i32 alpha), (progress, alpha));
 
-    DECL_THISCALL_HEAD(GetNumTapsInTime, _ZN7CWidget16GetNumTapsInTimeEf, i32, float time)
-    DECL_THISCALL_TAIL(GetNumTapsInTime, time)
+    DECL_THISCALL_SIMPLE(GetNumTapsInTime, _ZN7CWidget16GetNumTapsInTimeEf, i32, (float time), (time));
 
-    DECL_THISCALL_HEAD(SetEnabled, _ZN7CWidget10SetEnabledEb, void, bool enabled)
-    DECL_THISCALL_TAIL(SetEnabled, enabled)
+    DECL_THISCALL_SIMPLE(SetEnabled, _ZN7CWidget10SetEnabledEb, void, (bool enabled), (enabled));
 
-    DECL_THISCALL_HEAD(SetScreenRect, _ZN7CWidget13SetScreenRectERK5CRect, void, CRect const& rect)
-    DECL_THISCALL_TAIL(SetScreenRect, rect)
+    DECL_THISCALL_SIMPLE(SetScreenRect, _ZN7CWidget13SetScreenRectERK5CRect, void, (CRect const& rect), (rect));
 
-    DECL_THISCALL_HEAD(SetTexture, _ZN7CWidget10SetTextureER9CSprite2dPcb, void, CSprite2d& sprite, char *pTextureName, bool bilinear)
-    DECL_THISCALL_TAIL(SetTexture, sprite, pTextureName, bilinear)
+    DECL_THISCALL_SIMPLE(SetTexture, _ZN7CWidget10SetTextureER9CSprite2dPcb, void, (CSprite2d& sprite, char *pTextureName, bool bilinear), (sprite, pTextureName, bilinear));
 
     // Member values
     HIDMapping m_HIDMapping;
@@ -833,8 +827,7 @@ DECL_CLASS_BASED(CWidgetButton, CWidget)
     static constexpr i32 BUTTON_FLAG_MAPPING_DISABLED = 16;
 
     // Member functions
-    DECL_THISCALL_HEAD(SetFillSprite, _ZN13CWidgetButton13SetFillSpriteEPKcff, void, char const* text, float value1, float value2)
-    DECL_THISCALL_TAIL(SetFillSprite, text, value1, value2)
+    DECL_THISCALL_SIMPLE(SetFillSprite, _ZN13CWidgetButton13SetFillSpriteEPKcff, void, (char const* text, float value1, float value2), (text, value1, value2));
 
     // Member values
     u32 m_nButtonFlags;
@@ -887,23 +880,17 @@ DECL_CLASS_BASED(CWidgetHelpText, CWidget)
     static constexpr i32 CONDITION_FLAG_GRAB = 8192;
 
     // Member functions
-    DECL_THISCALL_HEAD(ConditionSatisfiedInstance, _ZN15CWidgetHelpText26ConditionSatisfiedInstanceEj, void, u32 flags)
-    DECL_THISCALL_TAIL(ConditionSatisfiedInstance, flags)
+    DECL_THISCALL_SIMPLE(ConditionSatisfiedInstance, _ZN15CWidgetHelpText26ConditionSatisfiedInstanceEj, void, (u32 flags), (flags));
     DECL_THISCALL_SIMPLE(RenderTopStyle, _ZN15CWidgetHelpText14RenderTopStyleEv, void);
     DECL_THISCALL_SIMPLE(ProcessMidScreenStyle, _ZN15CWidgetHelpText21ProcessMidScreenStyleEv, void);
     DECL_THISCALL_SIMPLE(ProcessTopStyle, _ZN15CWidgetHelpText15ProcessTopStyleEv, void);
-    DECL_THISCALL_HEAD(RenderStat, _ZN15CWidgetHelpText10RenderStatEffbf, void, float value1, float value2, bool enabled, float value3)
-    DECL_THISCALL_TAIL(RenderStat, value1, value2, enabled, value3)
-    DECL_THISCALL_HEAD(SetFontProps, _ZN15CWidgetHelpText12SetFontPropsEPt, i32, u16* text)
-    DECL_THISCALL_TAIL(SetFontProps, text)
+    DECL_THISCALL_SIMPLE(RenderStat, _ZN15CWidgetHelpText10RenderStatEffbf, void, (float value1, float value2, bool enabled, float value3), (value1, value2, enabled, value3));
+    DECL_THISCALL_SIMPLE(SetFontProps, _ZN15CWidgetHelpText12SetFontPropsEPt, i32, (u16* text), (text));
     DECL_THISCALL_SIMPLE(UseTopStyle, _ZN15CWidgetHelpText11UseTopStyleEv, bool);
-    DECL_THISCALL_HEAD(AddMessageToQueue, _ZN15CWidgetHelpText17AddMessageToQueueEPtbtffj, void, u16* text, bool enabled, u16 text1, float value1, float value2, u32 flags)
-    DECL_THISCALL_TAIL(AddMessageToQueue, text, enabled, text1, value1, value2, flags)
-    DECL_THISCALL_HEAD(ClearQueue, _ZN15CWidgetHelpText10ClearQueueEb, void, bool enabled)
-    DECL_THISCALL_TAIL(ClearQueue, enabled)
+    DECL_THISCALL_SIMPLE(AddMessageToQueue, _ZN15CWidgetHelpText17AddMessageToQueueEPtbtffj, void, (u16* text, bool enabled, u16 text1, float value1, float value2, u32 flags), (text, enabled, text1, value1, value2, flags));
+    DECL_THISCALL_SIMPLE(ClearQueue, _ZN15CWidgetHelpText10ClearQueueEb, void, (bool enabled), (enabled));
     DECL_THISCALL_SIMPLE(GetNumQueuedMessages, _ZN15CWidgetHelpText20GetNumQueuedMessagesEv, i32);
-    DECL_THISCALL_HEAD(IsStringQueued, _ZN15CWidgetHelpText14IsStringQueuedEPt, bool, u16* text)
-    DECL_THISCALL_TAIL(IsStringQueued, text)
+    DECL_THISCALL_SIMPLE(IsStringQueued, _ZN15CWidgetHelpText14IsStringQueuedEPt, bool, (u16* text), (text));
     DECL_THISCALL_SIMPLE(Process, _ZN15CWidgetHelpText7ProcessEv, void);
 
     // Member values
@@ -972,8 +959,7 @@ DECL_CLASS_BASED(CWidgetInfoFrame, CWidget)
     DECL_OBJECT_PLT(CWidgetInfoFrame*, m_pChainTail, BYBIT(0x679dc4, 0x851ba0));
 
     // Member functions
-    DECL_THISCALL_HEAD(RenderRowText, _ZN16CWidgetInfoFrame13RenderRowTextE5CRectPKcf, void, CRect rect, char const* text, float value)
-    DECL_THISCALL_TAIL(RenderRowText, rect, text, value)
+    DECL_THISCALL_SIMPLE(RenderRowText, _ZN16CWidgetInfoFrame13RenderRowTextE5CRectPKcf, void, (CRect rect, char const* text, float value), (rect, text, value));
 
     // Member values
     CWidgetInfoFrame* m_pPrev;
@@ -1024,14 +1010,10 @@ DECL_CLASS_BASED(CWidgetList, CWidget)
     DECL_FASTCALL_SIMPLE(AlphabetizeSort, _ZN11CWidgetList15AlphabetizeSortEPKvS1_, i32, void const* value1, void const* value2);
 
     // Member functions
-    DECL_THISCALL_HEAD(Alphebetize, _ZN11CWidgetList11AlphebetizeEPPKci, void, char const** value, i32 index)
-    DECL_THISCALL_TAIL(Alphebetize, value, index)
-    DECL_THISCALL_HEAD(GetAlphaAtIndex, _ZN11CWidgetList15GetAlphaAtIndexEi, float, i32 index)
-    DECL_THISCALL_TAIL(GetAlphaAtIndex, index)
-    DECL_THISCALL_HEAD(GetSelectedEntry, _ZN11CWidgetList16GetSelectedEntryEPc, i32, char* text)
-    DECL_THISCALL_TAIL(GetSelectedEntry, text)
-    DECL_THISCALL_HEAD(ShrinkTextToFit, _ZN11CWidgetList15ShrinkTextToFitEf, void, float value)
-    DECL_THISCALL_TAIL(ShrinkTextToFit, value)
+    DECL_THISCALL_SIMPLE(Alphebetize, _ZN11CWidgetList11AlphebetizeEPPKci, void, (char const** value, i32 index), (value, index));
+    DECL_THISCALL_SIMPLE(GetAlphaAtIndex, _ZN11CWidgetList15GetAlphaAtIndexEi, float, (i32 index), (index));
+    DECL_THISCALL_SIMPLE(GetSelectedEntry, _ZN11CWidgetList16GetSelectedEntryEPc, i32, (char* text), (text));
+    DECL_THISCALL_SIMPLE(ShrinkTextToFit, _ZN11CWidgetList15ShrinkTextToFitEf, void, (float value), (value));
 
     // Member values
     ItemData m_ItemData[256];
@@ -1116,18 +1098,13 @@ DECL_CLASS_BASED(CWidgetPlayerInfo, CWidget)
     DECL_VIRTUALCALL_TAIL()
 
     // Member functions
-    DECL_THISCALL_HEAD(DrawAmmo, _ZN17CWidgetPlayerInfo8DrawAmmoEP4CPed5CRectf, void, CPed* ped, CRect rect, float value)
-    DECL_THISCALL_TAIL(DrawAmmo, ped, rect, value)
+    DECL_THISCALL_SIMPLE(DrawAmmo, _ZN17CWidgetPlayerInfo8DrawAmmoEP4CPed5CRectf, void, (CPed* ped, CRect rect, float value), (ped, rect, value));
     DECL_THISCALL_SIMPLE(DrawWanted, _ZN17CWidgetPlayerInfo10DrawWantedEv, void);
-    DECL_THISCALL_HEAD(DrawWeaponIcon, _ZN17CWidgetPlayerInfo14DrawWeaponIconEP4CPed5CRectf, void, CPed* ped, CRect rect, float value)
-    DECL_THISCALL_TAIL(DrawWeaponIcon, ped, rect, value)
+    DECL_THISCALL_SIMPLE(DrawWeaponIcon, _ZN17CWidgetPlayerInfo14DrawWeaponIconEP4CPed5CRectf, void, (CPed* ped, CRect rect, float value), (ped, rect, value));
     DECL_THISCALL_SIMPLE(PassesDisplayConditions, _ZN17CWidgetPlayerInfo23PassesDisplayConditionsEv, bool);
-    DECL_THISCALL_HEAD(RenderArmorBar, _ZN17CWidgetPlayerInfo14RenderArmorBarEif, void, i32 index, float value)
-    DECL_THISCALL_TAIL(RenderArmorBar, index, value)
-    DECL_THISCALL_HEAD(RenderBreathBar, _ZN17CWidgetPlayerInfo15RenderBreathBarEif, void, i32 index, float value)
-    DECL_THISCALL_TAIL(RenderBreathBar, index, value)
-    DECL_THISCALL_HEAD(RenderHealthBar, _ZN17CWidgetPlayerInfo15RenderHealthBarEif, void, i32 index, float value)
-    DECL_THISCALL_TAIL(RenderHealthBar, index, value)
+    DECL_THISCALL_SIMPLE(RenderArmorBar, _ZN17CWidgetPlayerInfo14RenderArmorBarEif, void, (i32 index, float value), (index, value));
+    DECL_THISCALL_SIMPLE(RenderBreathBar, _ZN17CWidgetPlayerInfo15RenderBreathBarEif, void, (i32 index, float value), (index, value));
+    DECL_THISCALL_SIMPLE(RenderHealthBar, _ZN17CWidgetPlayerInfo15RenderHealthBarEif, void, (i32 index, float value), (index, value));
 
     // Member values
     i32 m_LastWanted;
@@ -1178,8 +1155,7 @@ DECL_CLASS_BASED(CWidgetRaceResults, CWidget)
     DECL_VIRTUALCALL_TAIL()
 
     // Member functions
-    DECL_THISCALL_HEAD(RenderTitleText, _ZN18CWidgetRaceResults15RenderTitleTextE5CRectf, void, CRect rect, float value)
-    DECL_THISCALL_TAIL(RenderTitleText, rect, value)
+    DECL_THISCALL_SIMPLE(RenderTitleText, _ZN18CWidgetRaceResults15RenderTitleTextE5CRectf, void, (CRect rect, float value), (rect, value));
 
     // Member values
     SDataCell m_DataCell[5];
@@ -1206,8 +1182,7 @@ DECL_CLASS_BASED(CWidgetRacing, CWidget)
     DECL_VIRTUALCALL_TAIL()
 
     // Member functions
-    DECL_THISCALL_HEAD(RenderRowText, _ZN13CWidgetRacing13RenderRowTextEPKc5CRectS1_f, void, char const* text1, CRect rect, char const* text2, float value)
-    DECL_THISCALL_TAIL(RenderRowText, text1, rect, text2, value)
+    DECL_THISCALL_SIMPLE(RenderRowText, _ZN13CWidgetRacing13RenderRowTextEPKc5CRectS1_f, void, (char const* text1, CRect rect, char const* text2, float value), (text1, rect, text2, value));
 
     // Member values
     i32 m_nPlace;
@@ -1254,12 +1229,9 @@ DECL_CLASS_BASED(CWidgetRegion, CWidget)
     DECL_VIRTUALCALL_TAIL()
 
     // Member functions
-    DECL_THISCALL_HEAD(DrawFrame, _ZN13CWidgetRegion9DrawFrameEf5CRectf, void, float value1, CRect rect, float value2)
-    DECL_THISCALL_TAIL(DrawFrame, value1, rect, value2)
-    DECL_THISCALL_HEAD(StretchX, _ZN13CWidgetRegion8StretchXEf, float, float value)
-    DECL_THISCALL_TAIL(StretchX, value)
-    DECL_THISCALL_HEAD(StretchY, _ZN13CWidgetRegion8StretchYEf, float, float value)
-    DECL_THISCALL_TAIL(StretchY, value)
+    DECL_THISCALL_SIMPLE(DrawFrame, _ZN13CWidgetRegion9DrawFrameEf5CRectf, void, (float value1, CRect rect, float value2), (value1, rect, value2));
+    DECL_THISCALL_SIMPLE(StretchX, _ZN13CWidgetRegion8StretchXEf, float, (float value), (value));
+    DECL_THISCALL_SIMPLE(StretchY, _ZN13CWidgetRegion8StretchYEf, float, (float value), (value));
 
 DECL_CLASS_END()
 CHECKSIZE(CWidgetRegion, 0x90, 0xa8);
@@ -1370,8 +1342,7 @@ DECL_CLASS_BASED(CWidgetSlider, CWidget)
     // Member functions
     DECL_THISCALL_SIMPLE(GetNotchedValue, _ZN13CWidgetSlider15GetNotchedValueEv, float);
     DECL_THISCALL_SIMPLE(GetTweenedValue, _ZN13CWidgetSlider15GetTweenedValueEv, float);
-    DECL_THISCALL_HEAD(SetupNotches, _ZN13CWidgetSlider12SetupNotchesEiff, void, i32 index, float value1, float value2)
-    DECL_THISCALL_TAIL(SetupNotches, index, value1, value2)
+    DECL_THISCALL_SIMPLE(SetupNotches, _ZN13CWidgetSlider12SetupNotchesEiff, void, (i32 index, float value1, float value2), (index, value1, value2));
 
     // Member values
     i32 m_nNotches;
@@ -1497,10 +1468,8 @@ DECL_CLASS_BASED(CWidgetWager, CWidget)
     DECL_VIRTUALCALL_TAIL()
 
     // Member functions
-    DECL_THISCALL_HEAD(RenderRowText, _ZN12CWidgetWager13RenderRowTextEPtS0_5CRectif, void, u16* text1, u16* text2, CRect rect, i32 index, float value)
-    DECL_THISCALL_TAIL(RenderRowText, text1, text2, rect, index, value)
-    DECL_THISCALL_HEAD(RenderTitleText, _ZN12CWidgetWager15RenderTitleTextE5CRectf, void, CRect rect, float value)
-    DECL_THISCALL_TAIL(RenderTitleText, rect, value)
+    DECL_THISCALL_SIMPLE(RenderRowText, _ZN12CWidgetWager13RenderRowTextEPtS0_5CRectif, void, (u16* text1, u16* text2, CRect rect, i32 index, float value), (text1, text2, rect, index, value));
+    DECL_THISCALL_SIMPLE(RenderTitleText, _ZN12CWidgetWager15RenderTitleTextE5CRectf, void, (CRect rect, float value), (rect, value));
 
     // Member values
     char m_szTitle[128];
@@ -1623,8 +1592,7 @@ DECL_CLASS_BASED(CWidgetButtonEnterCar, CWidgetButton)
     DECL_VIRTUALCALL_TAIL()
 
     // Member functions
-    DECL_THISCALL_HEAD(SetEnterCarVehicleType, _ZN21CWidgetButtonEnterCar22SetEnterCarVehicleTypeEiibRK7CVectori, void, i32 index1, i32 index2, bool enabled, CVector const& pos, i32 index3)
-    DECL_THISCALL_TAIL(SetEnterCarVehicleType, index1, index2, enabled, pos, index3)
+    DECL_THISCALL_SIMPLE(SetEnterCarVehicleType, _ZN21CWidgetButtonEnterCar22SetEnterCarVehicleTypeEiibRK7CVectori, void, (i32 index1, i32 index2, bool enabled, CVector const& pos, i32 index3), (index1, index2, enabled, pos, index3));
 
     // Member values
     float m_fRadians;
@@ -1924,8 +1892,7 @@ DECL_CLASS_BASED(CWidgetListShop, CWidgetList)
     DECL_OBJECT_ARRAY_PLT(SFileEntry, m_FileEntry, BYBIT(0x677598, 0x84cb70));
 
     // Member functions
-    DECL_THISCALL_HEAD(AssignImage, _ZN15CWidgetListShop11AssignImageEi, void, i32 index)
-    DECL_THISCALL_TAIL(AssignImage, index)
+    DECL_THISCALL_SIMPLE(AssignImage, _ZN15CWidgetListShop11AssignImageEi, void, (i32 index), (index));
     DECL_THISCALL_SIMPLE(AssignImages, _ZN15CWidgetListShop12AssignImagesEv, void);
 
     // Member values

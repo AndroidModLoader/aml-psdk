@@ -34,15 +34,11 @@ struct CVehicle;
 #pragma pack(push, 4)
 DECL_CLASS(CPickup)
     // Member functions
-    DECL_THISCALL_HEAD(Update, _ZN7CPickup6UpdateEP10CPlayerPedP8CVehiclei, bool, CPlayerPed* player, CVehicle* vehicle, i32 playerId)
-    DECL_THISCALL_TAIL(Update, player, vehicle, playerId)
-    DECL_THISCALL_HEAD(GiveUsAPickUpObject, _ZN7CPickup19GiveUsAPickUpObjectEPP7CObjectS2_ii, void, CObject** object, CObject** extraObject, i32 objectIndex, i32 extraObjectIndex)
-    DECL_THISCALL_TAIL(GiveUsAPickUpObject, object, extraObject, objectIndex, extraObjectIndex)
+    DECL_THISCALL_SIMPLE(Update, _ZN7CPickup6UpdateEP10CPlayerPedP8CVehiclei, bool, (CPlayerPed* player, CVehicle* vehicle, i32 playerId), (player, vehicle, playerId));
+    DECL_THISCALL_SIMPLE(GiveUsAPickUpObject, _ZN7CPickup19GiveUsAPickUpObjectEPP7CObjectS2_ii, void, (CObject** object, CObject** extraObject, i32 objectIndex, i32 extraObjectIndex), (object, extraObject, objectIndex, extraObjectIndex));
     DECL_THISCALL_SIMPLE(GetRidOfObjects, _ZN7CPickup15GetRidOfObjectsEv, void);
-    DECL_THISCALL_HEAD(ProcessGunShot, _ZN7CPickup14ProcessGunShotEP7CVectorS1_, void, CVector* start, CVector* end)
-    DECL_THISCALL_TAIL(ProcessGunShot, start, end)
-    DECL_THISCALL_HEAD(ExtractAmmoFromPickup, _ZN7CPickup21ExtractAmmoFromPickupEP10CPlayerPed, void, CPlayerPed* player)
-    DECL_THISCALL_TAIL(ExtractAmmoFromPickup, player)
+    DECL_THISCALL_SIMPLE(ProcessGunShot, _ZN7CPickup14ProcessGunShotEP7CVectorS1_, void, (CVector* start, CVector* end), (start, end));
+    DECL_THISCALL_SIMPLE(ExtractAmmoFromPickup, _ZN7CPickup21ExtractAmmoFromPickupEP10CPlayerPed, void, (CPlayerPed* player), (player));
 
     // Member values
     CVector vecPos;

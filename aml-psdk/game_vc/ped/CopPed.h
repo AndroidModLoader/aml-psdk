@@ -34,10 +34,8 @@ DECL_CLASS_BASED(CCopPed, CPed)
     DECL_THISCALL_SIMPLE(ProcessHeliSwat, _ZN7CCopPed15ProcessHeliSwatEv, void);
     DECL_THISCALL_SIMPLE(ProcessStingerCop, _ZN7CCopPed17ProcessStingerCopEv, void);
     DECL_THISCALL_SIMPLE(PositionStingerCop, _ZN7CCopPed18PositionStingerCopEv, void);
-    DECL_THISCALL_HEAD(SetArrestPlayer, _ZN7CCopPed15SetArrestPlayerEP4CPed, void, CPed* ped)
-    DECL_THISCALL_TAIL(SetArrestPlayer, ped)
-    DECL_THISCALL_HEAD(SetPursuit, _ZN7CCopPed10SetPursuitEb, void, bool ignoreCopLimit)
-    DECL_THISCALL_TAIL(SetPursuit, ignoreCopLimit)
+    DECL_THISCALL_SIMPLE(SetArrestPlayer, _ZN7CCopPed15SetArrestPlayerEP4CPed, void, (CPed* ped), (ped));
+    DECL_THISCALL_SIMPLE(SetPursuit, _ZN7CCopPed10SetPursuitEb, void, (bool ignoreCopLimit), (ignoreCopLimit));
 
     // Member values
     CVehicle* m_pRoadblockVehicle;

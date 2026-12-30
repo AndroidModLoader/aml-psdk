@@ -46,8 +46,7 @@ DECL_CLASS(CAEBankLoader)
 
     // Member functions
     DECL_THISCALL_SIMPLE(Initialise, _ZN13CAEBankLoader10InitialiseEv, u8);
-    DECL_THISCALL_HEAD(GetBankLookup, _ZN13CAEBankLoader13GetBankLookupEt, tBankLookup*, u16 bankId)
-    DECL_THISCALL_TAIL(GetBankLookup, bankId)
+    DECL_THISCALL_SIMPLE(GetBankLookup, _ZN13CAEBankLoader13GetBankLookupEt, tBankLookup*, (u16 bankId), (bankId));
     DECL_THISCALL_SIMPLE(LoadBankSlotFile, _ZN13CAEBankLoader16LoadBankSlotFileEv, u8);
     DECL_THISCALL_SIMPLE(LoadBankLookupFile, _ZN13CAEBankLoader18LoadBankLookupFileEv, u8);
     DECL_THISCALL_SIMPLE(LoadSFXPakLookupFile, _ZN13CAEBankLoader20LoadSFXPakLookupFileEv, u8);

@@ -610,9 +610,12 @@ inline Ret CallFnVariadic(uintptr_t address, Args... args)
 #define CLASS_DECONSTRUCT(_clsName, ...) \
     _clsName::FuncProxy_dtor##_clsName(__VA_ARGS__)
 
-#define DECL_THISCALL_SIMPLE(_name, _sym, _ret) \
-    DECL_THISCALL_HEAD(_name, _sym, _ret) \
-    DECL_THISCALL_TAIL(_name)
+#define DECL_THISCALL_SIMPLE(_name, _sym, _ret, ...) \
+    PSDK_THISCALL_SIMPLE(_name, _sym, _ret, ##__VA_ARGS__, (), ())
+
+#define PSDK_THISCALL_SIMPLE(_name, _sym, _ret, _params, _args, ...) \
+    DECL_THISCALL_HEAD(_name, _sym, _ret, PSDK_SYMBOL_REMOVE_PARENS _params) \
+    DECL_THISCALL_TAIL(_name, PSDK_SYMBOL_REMOVE_PARENS _args)
 
 #define DECL_THISCALL(_name, _sym, _ret, ...) \
     static PSDK_FUNCTION(FuncProxy_##_name, _sym, _ret(*)(ThisClass* VA_ARGS(__VA_ARGS__))); \

@@ -12,10 +12,8 @@ DECL_CLASS(CAnimBlendHierarchy)
     DECL_DTORCALL(CAnimBlendHierarchy, _ZN19CAnimBlendHierarchyD2Ev);
 
     // Member functions
-    DECL_THISCALL_HEAD(SetName, _ZN19CAnimBlendHierarchy7SetNameEPKc, void, char const* name)
-    DECL_THISCALL_TAIL(SetName, name)
-    DECL_THISCALL_HEAD(FindSequence, _ZN19CAnimBlendHierarchy12FindSequenceEPc, CAnimBlendSequence*, char* name)
-    DECL_THISCALL_TAIL(FindSequence, name)
+    DECL_THISCALL_SIMPLE(SetName, _ZN19CAnimBlendHierarchy7SetNameEPKc, void, (char const* name), (name));
+    DECL_THISCALL_SIMPLE(FindSequence, _ZN19CAnimBlendHierarchy12FindSequenceEPc, CAnimBlendSequence*, (char* name), (name));
     DECL_THISCALL_SIMPLE(Shutdown, _ZN19CAnimBlendHierarchy8ShutdownEv, void);
     DECL_THISCALL_SIMPLE(RemoveAnimSequences, _ZN19CAnimBlendHierarchy19RemoveAnimSequencesEv, void);
     DECL_THISCALL_SIMPLE(CalcTotalTime, _ZN19CAnimBlendHierarchy13CalcTotalTimeEv, void);

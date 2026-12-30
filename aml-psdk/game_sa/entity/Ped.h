@@ -41,13 +41,10 @@ DECL_CLASS(CAccidentManager)
     DECL_DTORCALL(CAccidentManager, _ZN16CAccidentManagerD2Ev);
 
     // Member functions
-    DECL_THISCALL_HEAD(ReportAccident, _ZN16CAccidentManager14ReportAccidentEP4CPed, void, CPed* ped)
-    DECL_THISCALL_TAIL(ReportAccident, ped)
+    DECL_THISCALL_SIMPLE(ReportAccident, _ZN16CAccidentManager14ReportAccidentEP4CPed, void, (CPed* ped), (ped));
     DECL_THISCALL_SIMPLE(ComputeNoOfFreeAccidents, _ZNK16CAccidentManager24ComputeNoOfFreeAccidentsEv, i32);
-    DECL_THISCALL_HEAD(GetNearestFreeAccident, _ZN16CAccidentManager22GetNearestFreeAccidentERK7CVectorb, CAccident*, CVector const& pos, bool ignoreHeadless)
-    DECL_THISCALL_TAIL(GetNearestFreeAccident, pos, ignoreHeadless)
-    DECL_THISCALL_HEAD(GetNearestFreeAccidentExceptThisOne, _ZN16CAccidentManager35GetNearestFreeAccidentExceptThisOneERK7CVectorP9CAccidentb, CAccident*, CVector const& pos, CAccident* exceptThisOne, bool ignoreHeadless)
-    DECL_THISCALL_TAIL(GetNearestFreeAccidentExceptThisOne, pos, exceptThisOne, ignoreHeadless)
+    DECL_THISCALL_SIMPLE(GetNearestFreeAccident, _ZN16CAccidentManager22GetNearestFreeAccidentERK7CVectorb, CAccident*, (CVector const& pos, bool ignoreHeadless), (pos, ignoreHeadless));
+    DECL_THISCALL_SIMPLE(GetNearestFreeAccidentExceptThisOne, _ZN16CAccidentManager35GetNearestFreeAccidentExceptThisOneERK7CVectorP9CAccidentb, CAccident*, (CVector const& pos, CAccident* exceptThisOne, bool ignoreHeadless), (pos, exceptThisOne, ignoreHeadless));
 
     // Member values
     CAccident m_accidents[MAX_NUM_ACCIDENTS];
@@ -67,10 +64,8 @@ DECL_CLASS(CCoverPoint)
 
     // Member functions
     DECL_THISCALL_SIMPLE(CanAccomodateAnotherPed, _ZN11CCoverPoint23CanAccomodateAnotherPedEv, bool);
-    DECL_THISCALL_HEAD(ReserveCoverPointForPed, _ZN11CCoverPoint23ReserveCoverPointForPedEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(ReserveCoverPointForPed, pPed)
-    DECL_THISCALL_HEAD(ReleaseCoverPointForPed, _ZN11CCoverPoint23ReleaseCoverPointForPedEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(ReleaseCoverPointForPed, pPed)
+    DECL_THISCALL_SIMPLE(ReserveCoverPointForPed, _ZN11CCoverPoint23ReserveCoverPointForPedEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(ReleaseCoverPointForPed, _ZN11CCoverPoint23ReleaseCoverPointForPedEP4CPed, void, (CPed* pPed), (pPed));
 
     // Member values
     i8 m_Type;
@@ -84,16 +79,11 @@ CHECKSIZE(CCoverPoint, 0x1C, 0x28);
 
 DECL_CLASS(CPedAcquaintance)
     // Member functions
-    DECL_THISCALL_HEAD(SetAcquaintances, _ZN13CAcquaintance16SetAcquaintancesEij, void, i32 arg1, u32 arg2)
-    DECL_THISCALL_TAIL(SetAcquaintances, arg1, arg2)
-    DECL_THISCALL_HEAD(GetAcquaintances, _ZNK13CAcquaintance16GetAcquaintancesEi, u32, i32 arg1)
-    DECL_THISCALL_TAIL(GetAcquaintances, arg1)
-    DECL_THISCALL_HEAD(SetAsAcquaintance, _ZN13CAcquaintance17SetAsAcquaintanceEij, void, i32 arg1, u32 arg2)
-    DECL_THISCALL_TAIL(SetAsAcquaintance, arg1, arg2)
-    DECL_THISCALL_HEAD(ClearAsAcquaintance, _ZN13CAcquaintance19ClearAsAcquaintanceEij, void, i32 arg1, u32 arg2)
-    DECL_THISCALL_TAIL(ClearAsAcquaintance, arg1, arg2)
-    DECL_THISCALL_HEAD(ClearAcquaintances, _ZN13CAcquaintance18ClearAcquaintancesEi, void, i32 arg1)
-    DECL_THISCALL_TAIL(ClearAcquaintances, arg1)
+    DECL_THISCALL_SIMPLE(SetAcquaintances, _ZN13CAcquaintance16SetAcquaintancesEij, void, (i32 arg1, u32 arg2), (arg1, arg2));
+    DECL_THISCALL_SIMPLE(GetAcquaintances, _ZNK13CAcquaintance16GetAcquaintancesEi, u32, (i32 arg1), (arg1));
+    DECL_THISCALL_SIMPLE(SetAsAcquaintance, _ZN13CAcquaintance17SetAsAcquaintanceEij, void, (i32 arg1, u32 arg2), (arg1, arg2));
+    DECL_THISCALL_SIMPLE(ClearAsAcquaintance, _ZN13CAcquaintance19ClearAsAcquaintanceEij, void, (i32 arg1, u32 arg2), (arg1, arg2));
+    DECL_THISCALL_SIMPLE(ClearAcquaintances, _ZN13CAcquaintance18ClearAcquaintancesEi, void, (i32 arg1), (arg1));
 
     unsigned int m_nRespect;
     unsigned int m_nLike;
@@ -144,26 +134,19 @@ DECL_CLASS(CPedIK)
 
     DECL_THISCALL_SIMPLE(PitchForSlope, _ZN6CPedIK13PitchForSlopeEv, void);
 
-    DECL_THISCALL_HEAD(ExtractYawAndPitchWorld, _ZN6CPedIK23ExtractYawAndPitchWorldEP11RwMatrixTagRfS2_, void, RwMatrix* pMatrix, float& yaw, float& pitch)
-    DECL_THISCALL_TAIL(ExtractYawAndPitchWorld, pMatrix, yaw, pitch)
+    DECL_THISCALL_SIMPLE(ExtractYawAndPitchWorld, _ZN6CPedIK23ExtractYawAndPitchWorldEP11RwMatrixTagRfS2_, void, (RwMatrix* pMatrix, float& yaw, float& pitch), (pMatrix, yaw, pitch));
 
-    DECL_THISCALL_HEAD(MoveLimb1, _ZN6CPedIK8MoveLimbER15LimbOrientationffR16LimbMovementInfo, MoveLimbResult, LimbOrientation& limb, float yaw, float pitch, LimbMovementInfo& limbInfo)
-    DECL_THISCALL_TAIL(MoveLimb1, limb, yaw, pitch, limbInfo)
+    DECL_THISCALL_SIMPLE(MoveLimb1, _ZN6CPedIK8MoveLimbER15LimbOrientationffR16LimbMovementInfo, MoveLimbResult, (LimbOrientation& limb, float yaw, float pitch, LimbMovementInfo& limbInfo), (limb, yaw, pitch, limbInfo));
 
-    DECL_THISCALL_HEAD(MoveLimb2, _ZN6CPedIK8MoveLimbER15LimbOrientationffR16LimbMovementInfof, MoveLimbResult, LimbOrientation& limb, float yaw, float pitch, LimbMovementInfo& limbInfo, float fBlendAmount)
-    DECL_THISCALL_TAIL(MoveLimb2, limb, yaw, pitch, limbInfo, fBlendAmount)
+    DECL_THISCALL_SIMPLE(MoveLimb2, _ZN6CPedIK8MoveLimbER15LimbOrientationffR16LimbMovementInfof, MoveLimbResult, (LimbOrientation& limb, float yaw, float pitch, LimbMovementInfo& limbInfo, float fBlendAmount), (limb, yaw, pitch, limbInfo, fBlendAmount));
 
-    DECL_THISCALL_HEAD(PointGunAtPosition, _ZN6CPedIK18PointGunAtPositionERK7CVectorf, bool, const CVector& pos, float fBlendAmount)
-    DECL_THISCALL_TAIL(PointGunAtPosition, pos, fBlendAmount)
+    DECL_THISCALL_SIMPLE(PointGunAtPosition, _ZN6CPedIK18PointGunAtPositionERK7CVectorf, bool, (const CVector& pos, float fBlendAmount), (pos, fBlendAmount));
 
-    DECL_THISCALL_HEAD(PointGunInDirection, _ZN6CPedIK19PointGunInDirectionEffbf, bool, float yaw, float pitch, bool bRollPitch, float fBlendAmount)
-    DECL_THISCALL_TAIL(PointGunInDirection, yaw, pitch, bRollPitch, fBlendAmount)
+    DECL_THISCALL_SIMPLE(PointGunInDirection, _ZN6CPedIK19PointGunInDirectionEffbf, bool, (float yaw, float pitch, bool bRollPitch, float fBlendAmount), (yaw, pitch, bRollPitch, fBlendAmount));
 
-    DECL_THISCALL_HEAD(RotateTorso, _ZN6CPedIK11RotateTorsoEP18AnimBlendFrameDataR15LimbOrientationb, void, AnimBlendFrameData* pFrameData, LimbOrientation& torso, bool bCancelRoll)
-    DECL_THISCALL_TAIL(RotateTorso, pFrameData, torso, bCancelRoll)
+    DECL_THISCALL_SIMPLE(RotateTorso, _ZN6CPedIK11RotateTorsoEP18AnimBlendFrameDataR15LimbOrientationb, void, (AnimBlendFrameData* pFrameData, LimbOrientation& torso, bool bCancelRoll), (pFrameData, torso, bCancelRoll));
 
-    DECL_THISCALL_HEAD(RotateTorsoForArm, _ZN6CPedIK17RotateTorsoForArmERK7CVector, void, const CVector& vecTarget)
-    DECL_THISCALL_TAIL(RotateTorsoForArm, vecTarget)
+    DECL_THISCALL_SIMPLE(RotateTorsoForArm, _ZN6CPedIK17RotateTorsoForArmERK7CVector, void, (const CVector& vecTarget), (vecTarget));
 
     // Helper functions
     inline i32 MoveLimb(LimbOrientation& limb, float yaw, float pitch, LimbMovementInfo& limbInfo)
@@ -291,53 +274,37 @@ DECL_CLASS_BASED(CPed, CPhysical)
 
     
 
-    DECL_THISCALL_HEAD(SetCharCreatedBy, _ZN4CPed16SetCharCreatedByEh, void, u8 const createdBy)
-    DECL_THISCALL_TAIL(SetCharCreatedBy, createdBy)
+    DECL_THISCALL_SIMPLE(SetCharCreatedBy, _ZN4CPed16SetCharCreatedByEh, void, (u8 const createdBy), (createdBy));
 
-    DECL_THISCALL_HEAD(DisablePedSpeech, _ZN4CPed16DisablePedSpeechEs, void, i16 stopCurrentSpeech)
-    DECL_THISCALL_TAIL(DisablePedSpeech, stopCurrentSpeech)
+    DECL_THISCALL_SIMPLE(DisablePedSpeech, _ZN4CPed16DisablePedSpeechEs, void, (i16 stopCurrentSpeech), (stopCurrentSpeech));
 
-    DECL_THISCALL_HEAD(DisablePedSpeechForScriptSpeech, _ZN4CPed31DisablePedSpeechForScriptSpeechEs, void, i16 stopCurrentSpeech)
-    DECL_THISCALL_TAIL(DisablePedSpeechForScriptSpeech, stopCurrentSpeech)
+    DECL_THISCALL_SIMPLE(DisablePedSpeechForScriptSpeech, _ZN4CPed31DisablePedSpeechForScriptSpeechEs, void, (i16 stopCurrentSpeech), (stopCurrentSpeech));
 
-    DECL_THISCALL_HEAD(SayScript, _ZN4CPed9SayScriptEihhh, void, i32 audioEvent, u8 overrideSilence, u8 forceAudible, u8 frontEnd)
-    DECL_THISCALL_TAIL(SayScript, audioEvent, overrideSilence, forceAudible, frontEnd)
+    DECL_THISCALL_SIMPLE(SayScript, _ZN4CPed9SayScriptEihhh, void, (i32 audioEvent, u8 overrideSilence, u8 forceAudible, u8 frontEnd), (audioEvent, overrideSilence, forceAudible, frontEnd));
 
-    DECL_THISCALL_HEAD(Say, _ZN4CPed3SayEtjfhhh, i16, u16 audioEvent, u32 delay, float probability, u8 overrideSilence, u8 forceAudible, u8 frontEnd)
-    DECL_THISCALL_TAIL(Say, audioEvent, delay, probability, overrideSilence, forceAudible, frontEnd)
+    DECL_THISCALL_SIMPLE(Say, _ZN4CPed3SayEtjfhhh, i16, (u16 audioEvent, u32 delay, float probability, u8 overrideSilence, u8 forceAudible, u8 frontEnd), (audioEvent, delay, probability, overrideSilence, forceAudible, frontEnd));
 
-    DECL_THISCALL_HEAD(SetPedStats, _ZN4CPed11SetPedStatsE9ePedStats, void, ePedStats pedStats)
-    DECL_THISCALL_TAIL(SetPedStats, pedStats)
+    DECL_THISCALL_SIMPLE(SetPedStats, _ZN4CPed11SetPedStatsE9ePedStats, void, (ePedStats pedStats), (pedStats));
 
-    DECL_THISCALL_HEAD(WorkOutHeadingForMovingFirstPerson, _ZN4CPed34WorkOutHeadingForMovingFirstPersonEf, float, float heading)
-    DECL_THISCALL_TAIL(WorkOutHeadingForMovingFirstPerson, heading)
+    DECL_THISCALL_SIMPLE(WorkOutHeadingForMovingFirstPerson, _ZN4CPed34WorkOutHeadingForMovingFirstPersonEf, float, (float heading), (heading));
 
-    DECL_THISCALL_HEAD(OurPedCanSeeThisEntity, _ZN4CPed22OurPedCanSeeThisEntityEP7CEntityb, bool, CEntity* pEntity, bool isSpotted)
-    DECL_THISCALL_TAIL(OurPedCanSeeThisEntity, pEntity, isSpotted)
+    DECL_THISCALL_SIMPLE(OurPedCanSeeThisEntity, _ZN4CPed22OurPedCanSeeThisEntityEP7CEntityb, bool, (CEntity* pEntity, bool isSpotted), (pEntity, isSpotted));
 
-    DECL_THISCALL_HEAD(SortPeds, _ZN4CPed8SortPedsEPPS_ii, void, CPed** ppPeds, i32 start, i32 end)
-    DECL_THISCALL_TAIL(SortPeds, ppPeds, start, end)
+    DECL_THISCALL_SIMPLE(SortPeds, _ZN4CPed8SortPedsEPPS_ii, void, (CPed** ppPeds, i32 start, i32 end), (ppPeds, start, end));
 
-    DECL_THISCALL_HEAD(GetLocalDirection, _ZN4CPed17GetLocalDirectionERK9CVector2D, i32, CVector2D const& offset)
-    DECL_THISCALL_TAIL(GetLocalDirection, offset)
+    DECL_THISCALL_SIMPLE(GetLocalDirection, _ZN4CPed17GetLocalDirectionERK9CVector2D, i32, (CVector2D const& offset), (offset));
 
-    DECL_THISCALL_HEAD(DoFootLanded, _ZN4CPed12DoFootLandedEbh, void, bool leftFoot, u8 playSound)
-    DECL_THISCALL_TAIL(DoFootLanded, leftFoot, playSound)
+    DECL_THISCALL_SIMPLE(DoFootLanded, _ZN4CPed12DoFootLandedEbh, void, (bool leftFoot, u8 playSound), (leftFoot, playSound));
 
-    DECL_THISCALL_HEAD(SetWeaponLockOnTarget, _ZN4CPed21SetWeaponLockOnTargetEP7CEntity, void, CEntity* pEntity)
-    DECL_THISCALL_TAIL(SetWeaponLockOnTarget, pEntity)
+    DECL_THISCALL_SIMPLE(SetWeaponLockOnTarget, _ZN4CPed21SetWeaponLockOnTargetEP7CEntity, void, (CEntity* pEntity), (pEntity));
 
-    DECL_THISCALL_HEAD(GetHeadAndFootPositions, _ZN4CPed23GetHeadAndFootPositionsER7CVectorS1_b, void, CVector& headPos, CVector& footPos, bool isTransformed)
-    DECL_THISCALL_TAIL(GetHeadAndFootPositions, headPos, footPos, isTransformed)
+    DECL_THISCALL_SIMPLE(GetHeadAndFootPositions, _ZN4CPed23GetHeadAndFootPositionsER7CVectorS1_b, void, (CVector& headPos, CVector& footPos, bool isTransformed), (headPos, footPos, isTransformed));
 
-    DECL_THISCALL_HEAD(AddWeaponModel, _ZN4CPed14AddWeaponModelEi, void, i32 modelId)
-    DECL_THISCALL_TAIL(AddWeaponModel, modelId)
+    DECL_THISCALL_SIMPLE(AddWeaponModel, _ZN4CPed14AddWeaponModelEi, void, (i32 modelId), (modelId));
 
-    DECL_THISCALL_HEAD(RemoveWeaponModel, _ZN4CPed17RemoveWeaponModelEi, void, i32 modelId)
-    DECL_THISCALL_TAIL(RemoveWeaponModel, modelId)
+    DECL_THISCALL_SIMPLE(RemoveWeaponModel, _ZN4CPed17RemoveWeaponModelEi, void, (i32 modelId), (modelId));
 
-    DECL_THISCALL_HEAD(AddGogglesModel, _ZN4CPed15AddGogglesModelEiPb, void, i32 modelId, bool* pGogglesState)
-    DECL_THISCALL_TAIL(AddGogglesModel, modelId, pGogglesState)
+    DECL_THISCALL_SIMPLE(AddGogglesModel, _ZN4CPed15AddGogglesModelEiPb, void, (i32 modelId, bool* pGogglesState), (modelId, pGogglesState));
 
     DECL_THISCALL_NAMED_HEAD(SetCurrentWeapon1, SetCurrentWeapon, _ZN4CPed16SetCurrentWeaponEi, void, i32 weapon)
     DECL_THISCALL_TAIL(SetCurrentWeapon1, weapon)
@@ -345,44 +312,32 @@ DECL_CLASS_BASED(CPed, CPhysical)
     DECL_THISCALL_NAMED_HEAD(SetCurrentWeapon2, SetCurrentWeapon, _ZN4CPed16SetCurrentWeaponE11eWeaponType, void, eWeaponType weapon)
     DECL_THISCALL_TAIL(SetCurrentWeapon2, weapon)
 
-    DECL_THISCALL_HEAD(GiveWeapon, _ZN4CPed10GiveWeaponE11eWeaponTypejb, i32, eWeaponType weaponType, u32 ammo, bool makeCurrent)
-    DECL_THISCALL_TAIL(GiveWeapon, weaponType, ammo, makeCurrent)
+    DECL_THISCALL_SIMPLE(GiveWeapon, _ZN4CPed10GiveWeaponE11eWeaponTypejb, i32, (eWeaponType weaponType, u32 ammo, bool makeCurrent), (weaponType, ammo, makeCurrent));
 
-    DECL_THISCALL_HEAD(GiveDelayedWeapon, _ZN4CPed17GiveDelayedWeaponE11eWeaponTypej, void, eWeaponType weaponType, u32 ammo)
-    DECL_THISCALL_TAIL(GiveDelayedWeapon, weaponType, ammo)
+    DECL_THISCALL_SIMPLE(GiveDelayedWeapon, _ZN4CPed17GiveDelayedWeaponE11eWeaponTypej, void, (eWeaponType weaponType, u32 ammo), (weaponType, ammo));
 
-    DECL_THISCALL_HEAD(GetWeaponSlot, _ZN4CPed13GetWeaponSlotE11eWeaponType, i32, eWeaponType weaponType)
-    DECL_THISCALL_TAIL(GetWeaponSlot, weaponType)
+    DECL_THISCALL_SIMPLE(GetWeaponSlot, _ZN4CPed13GetWeaponSlotE11eWeaponType, i32, (eWeaponType weaponType), (weaponType));
 
-    DECL_THISCALL_HEAD(GrantAmmo, _ZN4CPed9GrantAmmoE11eWeaponTypej, void, eWeaponType weaponType, u32 ammo)
-    DECL_THISCALL_TAIL(GrantAmmo, weaponType, ammo)
+    DECL_THISCALL_SIMPLE(GrantAmmo, _ZN4CPed9GrantAmmoE11eWeaponTypej, void, (eWeaponType weaponType, u32 ammo), (weaponType, ammo));
 
-    DECL_THISCALL_HEAD(SetAmmo, _ZN4CPed7SetAmmoE11eWeaponTypej, void, eWeaponType weaponType, u32 ammo)
-    DECL_THISCALL_TAIL(SetAmmo, weaponType, ammo)
+    DECL_THISCALL_SIMPLE(SetAmmo, _ZN4CPed7SetAmmoE11eWeaponTypej, void, (eWeaponType weaponType, u32 ammo), (weaponType, ammo));
 
-    DECL_THISCALL_HEAD(ClearWeapon, _ZN4CPed11ClearWeaponE11eWeaponType, void, eWeaponType weaponType)
-    DECL_THISCALL_TAIL(ClearWeapon, weaponType)
+    DECL_THISCALL_SIMPLE(ClearWeapon, _ZN4CPed11ClearWeaponE11eWeaponType, void, (eWeaponType weaponType), (weaponType));
 
-    DECL_THISCALL_HEAD(DoWeHaveWeaponAvailable, _ZN4CPed23DoWeHaveWeaponAvailableE11eWeaponType, bool, eWeaponType weaponType)
-    DECL_THISCALL_TAIL(DoWeHaveWeaponAvailable, weaponType)
+    DECL_THISCALL_SIMPLE(DoWeHaveWeaponAvailable, _ZN4CPed23DoWeHaveWeaponAvailableE11eWeaponType, bool, (eWeaponType weaponType), (weaponType));
 
-    DECL_THISCALL_HEAD(RemoveWeaponWhenEnteringVehicle, _ZN4CPed31RemoveWeaponWhenEnteringVehicleEi, void, i32 vehicleType)
-    DECL_THISCALL_TAIL(RemoveWeaponWhenEnteringVehicle, vehicleType)
+    DECL_THISCALL_SIMPLE(RemoveWeaponWhenEnteringVehicle, _ZN4CPed31RemoveWeaponWhenEnteringVehicleEi, void, (i32 vehicleType), (vehicleType));
 
-    DECL_THISCALL_HEAD(DoGunFlash, _ZN4CPed10DoGunFlashEib, bool, i32 duration, bool leftHand)
-    DECL_THISCALL_TAIL(DoGunFlash, duration, leftHand)
+    DECL_THISCALL_SIMPLE(DoGunFlash, _ZN4CPed10DoGunFlashEib, bool, (i32 duration, bool leftHand), (duration, leftHand));
 
-    DECL_THISCALL_HEAD(SetGunFlashAlpha, _ZN4CPed16SetGunFlashAlphaEb, void, bool leftHand)
-    DECL_THISCALL_TAIL(SetGunFlashAlpha, leftHand)
+    DECL_THISCALL_SIMPLE(SetGunFlashAlpha, _ZN4CPed16SetGunFlashAlphaEb, void, (bool leftHand), (leftHand));
 
     DECL_THISCALL_NAMED_HEAD(GetWeaponSkill2, GetWeaponSkill, _ZN4CPed14GetWeaponSkillE11eWeaponType, i8, eWeaponType weaponType)
     DECL_THISCALL_TAIL(GetWeaponSkill2, weaponType)
 
-    DECL_THISCALL_HEAD(SetWeaponSkill, _ZN4CPed14SetWeaponSkillE11eWeaponTypea, void, eWeaponType weaponType, i8 skill)
-    DECL_THISCALL_TAIL(SetWeaponSkill, weaponType, skill)
+    DECL_THISCALL_SIMPLE(SetWeaponSkill, _ZN4CPed14SetWeaponSkillE11eWeaponTypea, void, (eWeaponType weaponType, i8 skill), (weaponType, skill));
 
-    DECL_THISCALL_HEAD(SetPedState, _ZN4CPed11SetPedStateE9ePedState, void, ePedState const pedState)
-    DECL_THISCALL_TAIL(SetPedState, pedState)
+    DECL_THISCALL_SIMPLE(SetPedState, _ZN4CPed11SetPedStateE9ePedState, void, (ePedState const pedState), (pedState));
 
     DECL_THISCALL_NAMED_HEAD(SetLook1, SetLook, _ZN4CPed7SetLookEf, void, float target)
     DECL_THISCALL_TAIL(SetLook1, target)
@@ -390,8 +345,7 @@ DECL_CLASS_BASED(CPed, CPhysical)
     DECL_THISCALL_NAMED_HEAD(SetLook2, SetLook, _ZN4CPed7SetLookEP7CEntity, void, CEntity* target)
     DECL_THISCALL_TAIL(SetLook2, target)
 
-    DECL_THISCALL_HEAD(SetLookTimer, _ZN4CPed12SetLookTimerEj, void, u32 time)
-    DECL_THISCALL_TAIL(SetLookTimer, time)
+    DECL_THISCALL_SIMPLE(SetLookTimer, _ZN4CPed12SetLookTimerEj, void, (u32 time), (time));
 
     DECL_THISCALL_NAMED_HEAD(SetAimFlag1, SetAimFlag, _ZN4CPed10SetAimFlagEf, void, float target)
     DECL_THISCALL_TAIL(SetAimFlag1, target)
@@ -405,71 +359,51 @@ DECL_CLASS_BASED(CPed, CPhysical)
     DECL_THISCALL_NAMED_HEAD(SetLookFlag2, SetLookFlag, _ZN4CPed11SetLookFlagEP7CEntitybb, void, CEntity* target, bool keepTrying, bool ignoreLookTimer)
     DECL_THISCALL_TAIL(SetLookFlag2, target, keepTrying, ignoreLookTimer)
 
-    DECL_THISCALL_HEAD(SetMoveState, _ZN4CPed12SetMoveStateE10eMoveState, void, eMoveState moveState)
-    DECL_THISCALL_TAIL(SetMoveState, moveState)
+    DECL_THISCALL_SIMPLE(SetMoveState, _ZN4CPed12SetMoveStateE10eMoveState, void, (eMoveState moveState), (moveState));
 
-    DECL_THISCALL_HEAD(SetMoveAnimSpeed, _ZN4CPed16SetMoveAnimSpeedEP21CAnimBlendAssociation, void, CAnimBlendAssociation* pAssociation)
-    DECL_THISCALL_TAIL(SetMoveAnimSpeed, pAssociation)
+    DECL_THISCALL_SIMPLE(SetMoveAnimSpeed, _ZN4CPed16SetMoveAnimSpeedEP21CAnimBlendAssociation, void, (CAnimBlendAssociation* pAssociation), (pAssociation));
 
-    DECL_THISCALL_HEAD(KillPedWithCar, _ZN4CPed14KillPedWithCarEP8CVehiclefb, void, CVehicle* pVehicle, float damageIntensity, bool playDeadAnimation)
-    DECL_THISCALL_TAIL(KillPedWithCar, pVehicle, damageIntensity, playDeadAnimation)
+    DECL_THISCALL_SIMPLE(KillPedWithCar, _ZN4CPed14KillPedWithCarEP8CVehiclefb, void, (CVehicle* pVehicle, float damageIntensity, bool playDeadAnimation), (pVehicle, damageIntensity, playDeadAnimation));
 
-    DECL_THISCALL_HEAD(CanSeeEntity, _ZN4CPed12CanSeeEntityEP7CEntityf, bool, CEntity* pEntity, float limitAngle)
-    DECL_THISCALL_TAIL(CanSeeEntity, pEntity, limitAngle)
+    DECL_THISCALL_SIMPLE(CanSeeEntity, _ZN4CPed12CanSeeEntityEP7CEntityf, bool, (CEntity* pEntity, float limitAngle), (pEntity, limitAngle));
 
-    DECL_THISCALL_HEAD(CreateDeadPedPickupCoors, _ZN4CPed24CreateDeadPedPickupCoorsEPfS0_S0_, void, float* pX, float* pY, float* pZ)
-    DECL_THISCALL_TAIL(CreateDeadPedPickupCoors, pX, pY, pZ)
+    DECL_THISCALL_SIMPLE(CreateDeadPedPickupCoors, _ZN4CPed24CreateDeadPedPickupCoorsEPfS0_S0_, void, (float* pX, float* pY, float* pZ), (pX, pY, pZ));
 
-    DECL_THISCALL_HEAD(RemoveBodyPart, _ZN4CPed14RemoveBodyPartEia, void, i32 boneId, i8 direction)
-    DECL_THISCALL_TAIL(RemoveBodyPart, boneId, direction)
+    DECL_THISCALL_SIMPLE(RemoveBodyPart, _ZN4CPed14RemoveBodyPartEia, void, (i32 boneId, i8 direction), (boneId, direction));
 
-    DECL_THISCALL_HEAD(SpawnFlyingComponent, _ZN4CPed20SpawnFlyingComponentEia, void, i32 boneId, i8 direction)
-    DECL_THISCALL_TAIL(SpawnFlyingComponent, boneId, direction)
+    DECL_THISCALL_SIMPLE(SpawnFlyingComponent, _ZN4CPed20SpawnFlyingComponentEia, void, (i32 boneId, i8 direction), (boneId, direction));
 
-    DECL_THISCALL_HEAD(DoesLOSBulletHitPed, _ZN4CPed19DoesLOSBulletHitPedER9CColPoint, u8, CColPoint& colPoint)
-    DECL_THISCALL_TAIL(DoesLOSBulletHitPed, colPoint)
+    DECL_THISCALL_SIMPLE(DoesLOSBulletHitPed, _ZN4CPed19DoesLOSBulletHitPedER9CColPoint, u8, (CColPoint& colPoint), (colPoint));
 
-    DECL_THISCALL_HEAD(IsPedHeadAbovePos, _ZN4CPed17IsPedHeadAbovePosEf, u8, float height)
-    DECL_THISCALL_TAIL(IsPedHeadAbovePos, height)
+    DECL_THISCALL_SIMPLE(IsPedHeadAbovePos, _ZN4CPed17IsPedHeadAbovePosEf, u8, (float height), (height));
 
     DECL_FASTCALL_SIMPLE(RestoreHeadingRateCB, _ZN4CPed20RestoreHeadingRateCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* pAssociation, void* pData);
 
-    DECL_THISCALL_HEAD(MakeTyresMuddySectorList, _ZN4CPed24MakeTyresMuddySectorListER8CPtrList, void, CPtrList& list)
-    DECL_THISCALL_TAIL(MakeTyresMuddySectorList, list)
+    DECL_THISCALL_SIMPLE(MakeTyresMuddySectorList, _ZN4CPed24MakeTyresMuddySectorListER8CPtrList, void, (CPtrList& list), (list));
 
-    DECL_THISCALL_HEAD(RemoveWeaponAnims, _ZN4CPed17RemoveWeaponAnimsEif, void, i32 animGroup, float blendDelta)
-    DECL_THISCALL_TAIL(RemoveWeaponAnims, animGroup, blendDelta)
+    DECL_THISCALL_SIMPLE(RemoveWeaponAnims, _ZN4CPed17RemoveWeaponAnimsEif, void, (i32 animGroup, float blendDelta), (animGroup, blendDelta));
 
-    DECL_THISCALL_HEAD(PositionPedOutOfCollision, _ZN4CPed25PositionPedOutOfCollisionEiP8CVehicleb, bool, i32 vehicleDoor, CVehicle* pVehicle, bool findClosestNode)
-    DECL_THISCALL_TAIL(PositionPedOutOfCollision, vehicleDoor, pVehicle, findClosestNode)
+    DECL_THISCALL_SIMPLE(PositionPedOutOfCollision, _ZN4CPed25PositionPedOutOfCollisionEiP8CVehicleb, bool, (i32 vehicleDoor, CVehicle* pVehicle, bool findClosestNode), (vehicleDoor, pVehicle, findClosestNode));
 
     DECL_FASTCALL_SIMPLE(FinishJumpCB, _ZN4CPed12FinishJumpCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* pAssociation, void* pData);
 
-    DECL_THISCALL_HEAD(AttachPedToEntity, _ZN4CPed17AttachPedToEntityEP7CEntity7CVectortf11eWeaponType, CEntity*, CEntity* pEntity, CVector offset, u16 position, float angle, eWeaponType weaponType)
-    DECL_THISCALL_TAIL(AttachPedToEntity, pEntity, offset, position, angle, weaponType)
+    DECL_THISCALL_SIMPLE(AttachPedToEntity, _ZN4CPed17AttachPedToEntityEP7CEntity7CVectortf11eWeaponType, CEntity*, (CEntity* pEntity, CVector offset, u16 position, float angle, eWeaponType weaponType), (pEntity, offset, position, angle, weaponType));
 
-    DECL_THISCALL_HEAD(AttachPedToBike, _ZN4CPed15AttachPedToBikeEP7CEntity7CVectortff11eWeaponType, CEntity*, CEntity* pEntity, CVector offset, u16 position, float angle, float verticalLimit, eWeaponType weaponType)
-    DECL_THISCALL_TAIL(AttachPedToBike, pEntity, offset, position, angle, verticalLimit, weaponType)
+    DECL_THISCALL_SIMPLE(AttachPedToBike, _ZN4CPed15AttachPedToBikeEP7CEntity7CVectortff11eWeaponType, CEntity*, (CEntity* pEntity, CVector offset, u16 position, float angle, float verticalLimit, eWeaponType weaponType), (pEntity, offset, position, angle, verticalLimit, weaponType));
 
-    DECL_THISCALL_HEAD(Undress, _ZN4CPed7UndressEPc, void, char* pModelName)
-    DECL_THISCALL_TAIL(Undress, pModelName)
+    DECL_THISCALL_SIMPLE(Undress, _ZN4CPed7UndressEPc, void, (char* pModelName), (pModelName));
 
-    DECL_THISCALL_HEAD(DropEntityThatThisPedIsHolding, _ZN4CPed30DropEntityThatThisPedIsHoldingEh, void, u8 deleteEntity)
-    DECL_THISCALL_TAIL(DropEntityThatThisPedIsHolding, deleteEntity)
+    DECL_THISCALL_SIMPLE(DropEntityThatThisPedIsHolding, _ZN4CPed30DropEntityThatThisPedIsHoldingEh, void, (u8 deleteEntity), (deleteEntity));
 
-    DECL_THISCALL_HEAD(PedIsReadyForConversation, _ZN4CPed25PedIsReadyForConversationEb, bool, bool checkPedState)
-    DECL_THISCALL_TAIL(PedIsReadyForConversation, checkPedState)
+    DECL_THISCALL_SIMPLE(PedIsReadyForConversation, _ZN4CPed25PedIsReadyForConversationEb, bool, (bool checkPedState), (checkPedState));
 
     DECL_FASTCALL_SIMPLE(ShoulderBoneRotation, _ZN4CPed20ShoulderBoneRotationEP7RpClump, void, RpClump* pClump);
 
-    DECL_THISCALL_HEAD(GetBonePosition, _ZN4CPed15GetBonePositionER5RwV3djb, void, RwV3d& pos, u32 boneId, bool updateSkinBones)
-    DECL_THISCALL_TAIL(GetBonePosition, pos, boneId, updateSkinBones)
+    DECL_THISCALL_SIMPLE(GetBonePosition, _ZN4CPed15GetBonePositionER5RwV3djb, void, (RwV3d& pos, u32 boneId, bool updateSkinBones), (pos, boneId, updateSkinBones));
 
-    DECL_THISCALL_HEAD(GetTransformedBonePosition, _ZN4CPed26GetTransformedBonePositionER5RwV3djb, void, RwV3d& pos, u32 boneId, bool updateSkinBones)
-    DECL_THISCALL_TAIL(GetTransformedBonePosition, pos, boneId, updateSkinBones)
+    DECL_THISCALL_SIMPLE(GetTransformedBonePosition, _ZN4CPed26GetTransformedBonePositionER5RwV3djb, void, (RwV3d& pos, u32 boneId, bool updateSkinBones), (pos, boneId, updateSkinBones));
 
-    DECL_THISCALL_HEAD(GiveObjectToPedToHold, _ZN4CPed21GiveObjectToPedToHoldEih, CEntity*, i32 modelId, u8 replaceObject)
-    DECL_THISCALL_TAIL(GiveObjectToPedToHold, modelId, replaceObject)
+    DECL_THISCALL_SIMPLE(GiveObjectToPedToHold, _ZN4CPed21GiveObjectToPedToHoldEih, CEntity*, (i32 modelId, u8 replaceObject), (modelId, replaceObject));
 
     // Helper functions
     inline float GetHealth()
@@ -735,14 +669,11 @@ DECL_CLASS_BASED(CCopPed, CPed)
     // Member functions
     DECL_THISCALL_SIMPLE(ClearCriminalsToKill, _ZN7CCopPed20ClearCriminalsToKillEv, void);
 
-    DECL_THISCALL_HEAD(SetPartner, _ZN7CCopPed10SetPartnerEPS_, void, CCopPed *pPed)
-    DECL_THISCALL_TAIL(SetPartner, pPed)
+    DECL_THISCALL_SIMPLE(SetPartner, _ZN7CCopPed10SetPartnerEPS_, void, (CCopPed *pPed), (pPed));
 
-    DECL_THISCALL_HEAD(AddCriminalToKill, _ZN7CCopPed17AddCriminalToKillEP4CPed, i32, CPed *pCriminal)
-    DECL_THISCALL_TAIL(AddCriminalToKill, pCriminal)
+    DECL_THISCALL_SIMPLE(AddCriminalToKill, _ZN7CCopPed17AddCriminalToKillEP4CPed, i32, (CPed *pCriminal), (pCriminal));
 
-    DECL_THISCALL_HEAD(RemoveCriminalToKill, _ZN7CCopPed20RemoveCriminalToKillEP4CPedi, void, CPed *pCriminal, i32 i)
-    DECL_THISCALL_TAIL(RemoveCriminalToKill, pCriminal, i)
+    DECL_THISCALL_SIMPLE(RemoveCriminalToKill, _ZN7CCopPed20RemoveCriminalToKillEP4CPedi, void, (CPed *pCriminal, i32 i), (pCriminal, i));
 
     // Member values
     bool           m_bRoadBlockCop;
@@ -778,8 +709,7 @@ DECL_CLASS_BASED(CEmergencyPed, CPed)
     DECL_VIRTUALCALL_HEAD(CEmergencyPed, ProcessControl, _ZTV13CEmergencyPed, 11, void)
     DECL_VIRTUALCALL_TAIL()
 
-    DECL_THISCALL_HEAD(InRange, _ZN13CEmergencyPed7InRangeEP4CPed, bool, CPed* ped)
-    DECL_THISCALL_TAIL(InRange, ped)
+    DECL_THISCALL_SIMPLE(InRange, _ZN13CEmergencyPed7InRangeEP4CPed, bool, (CPed* ped), (ped));
 DECL_CLASS_END()
 CHECKSIZE(CEmergencyPed, 0x7A4, 0x988);
 

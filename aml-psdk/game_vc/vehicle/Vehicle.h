@@ -199,52 +199,32 @@ DECL_CLASS_BASED(CVehicle, CPhysical)
     DECL_THISCALL_SIMPLE(UsesSiren, _ZN8CVehicle9UsesSirenEv, bool);
     DECL_THISCALL_SIMPLE(ActivateBomb, BYBIT(_ZN8CVehicle12ActivateBombEv, _ZN8CVehicle15ActivateCarBombEv), void);
     DECL_THISCALL_SIMPLE(ActivateBombWhenEntered, _ZN8CVehicle23ActivateBombWhenEnteredEv, void);
-    DECL_THISCALL_HEAD(AddPassenger, _ZN8CVehicle12AddPassengerEP4CPed, bool, CPed* passenger)
-    DECL_THISCALL_TAIL(AddPassenger, passenger)
+    DECL_THISCALL_SIMPLE(AddPassenger, _ZN8CVehicle12AddPassengerEP4CPed, bool, (CPed* passenger), (passenger));
     DECL_THISCALL_NAMED_HEAD(AddPassenger1, AddPassenger, _ZN8CVehicle12AddPassengerEP4CPedh, bool, CPed* passenger, u8 seat)
     DECL_THISCALL_TAIL(AddPassenger1, passenger, seat)
-    DECL_THISCALL_HEAD(CanPedExitCar, _ZN8CVehicle13CanPedExitCarEb, bool, bool jumpOut)
-    DECL_THISCALL_TAIL(CanPedExitCar, jumpOut)
-    DECL_THISCALL_HEAD(CanPedOpenLocks, _ZN8CVehicle15CanPedOpenLocksEPK4CPed, bool, CPed const* ped)
-    DECL_THISCALL_TAIL(CanPedOpenLocks, ped)
-    DECL_THISCALL_HEAD(ChangeLawEnforcerState, _ZN8CVehicle22ChangeLawEnforcerStateEh, void, u8 state)
-    DECL_THISCALL_TAIL(ChangeLawEnforcerState, state)
-    DECL_THISCALL_HEAD(FindTyreNearestPoint, _ZN8CVehicle20FindTyreNearestPointEff, i32, float x, float y)
-    DECL_THISCALL_TAIL(FindTyreNearestPoint, x, y)
-    DECL_THISCALL_HEAD(FlyingControl, _ZN8CVehicle13FlyingControlE12eFlightModel, void, eFlightModel flightModel)
-    DECL_THISCALL_TAIL(FlyingControl, flightModel)
-    DECL_THISCALL_HEAD(InflictDamage, _ZN8CVehicle13InflictDamageEP7CEntity11eWeaponTypef7CVector, void, CEntity* damager, eWeaponType weapon, float intensity, CVector position)
-    DECL_THISCALL_TAIL(InflictDamage, damager, weapon, intensity, position)
-    DECL_THISCALL_HEAD(IsDriver, _ZN8CVehicle8IsDriverEP4CPed, bool, CPed* ped)
-    DECL_THISCALL_TAIL(IsDriver, ped)
+    DECL_THISCALL_SIMPLE(CanPedExitCar, _ZN8CVehicle13CanPedExitCarEb, bool, (bool jumpOut), (jumpOut));
+    DECL_THISCALL_SIMPLE(CanPedOpenLocks, _ZN8CVehicle15CanPedOpenLocksEPK4CPed, bool, (CPed const* ped), (ped));
+    DECL_THISCALL_SIMPLE(ChangeLawEnforcerState, _ZN8CVehicle22ChangeLawEnforcerStateEh, void, (u8 state), (state));
+    DECL_THISCALL_SIMPLE(FindTyreNearestPoint, _ZN8CVehicle20FindTyreNearestPointEff, i32, (float x, float y), (x, y));
+    DECL_THISCALL_SIMPLE(FlyingControl, _ZN8CVehicle13FlyingControlE12eFlightModel, void, (eFlightModel flightModel), (flightModel));
+    DECL_THISCALL_SIMPLE(InflictDamage, _ZN8CVehicle13InflictDamageEP7CEntity11eWeaponTypef7CVector, void, (CEntity* damager, eWeaponType weapon, float intensity, CVector position), (damager, weapon, intensity, position));
+    DECL_THISCALL_SIMPLE(IsDriver, _ZN8CVehicle8IsDriverEP4CPed, bool, (CPed* ped), (ped));
     DECL_THISCALL_NAMED_HEAD(IsDriver1, IsDriver, _ZN8CVehicle8IsDriverEi, bool, i32 modelIndex)
     DECL_THISCALL_TAIL(IsDriver1, modelIndex)
-    DECL_THISCALL_HEAD(IsPassenger, _ZN8CVehicle11IsPassengerEP4CPed, bool, CPed* ped)
-    DECL_THISCALL_TAIL(IsPassenger, ped)
+    DECL_THISCALL_SIMPLE(IsPassenger, _ZN8CVehicle11IsPassengerEP4CPed, bool, (CPed* ped), (ped));
     DECL_THISCALL_NAMED_HEAD(IsPassenger1, IsPassenger, _ZN8CVehicle11IsPassengerEi, bool, i32 modelIndex)
     DECL_THISCALL_TAIL(IsPassenger1, modelIndex)
-    DECL_THISCALL_HEAD(IsSphereTouchingVehicle, _ZN8CVehicle23IsSphereTouchingVehicleEffff, bool, float x, float y, float z, float radius)
-    DECL_THISCALL_TAIL(IsSphereTouchingVehicle, x, y, z, radius)
-    DECL_THISCALL_HEAD(MakeNonDraggedPedsLeaveVehicle, _ZN8CVehicle30MakeNonDraggedPedsLeaveVehicleEP4CPedS1_RP10CPlayerPedRP7CCopPed, void, CPed* ped1, CPed* ped2, CPlayerPed*& player, CCopPed*& cop)
-    DECL_THISCALL_TAIL(MakeNonDraggedPedsLeaveVehicle, ped1, ped2, player, cop)
-    DECL_THISCALL_HEAD(RemovePassenger, _ZN8CVehicle15RemovePassengerEP4CPed, void, CPed* passenger)
-    DECL_THISCALL_TAIL(RemovePassenger, passenger)
-    DECL_THISCALL_HEAD(SetComponentAtomicAlpha, _ZN8CVehicle23SetComponentAtomicAlphaEP8RpAtomici, void, RpAtomic* atomic, i32 alpha)
-    DECL_THISCALL_TAIL(SetComponentAtomicAlpha, atomic, alpha)
-    DECL_THISCALL_HEAD(SetDriver, _ZN8CVehicle9SetDriverEP4CPed, void, CPed* driver)
-    DECL_THISCALL_TAIL(SetDriver, driver)
-    DECL_THISCALL_HEAD(SetupPassenger, _ZN8CVehicle14SetupPassengerEi, CPed*, i32 seat)
-    DECL_THISCALL_TAIL(SetupPassenger, seat)
-    DECL_THISCALL_HEAD(ProcessWheelRotation, _ZN8CVehicle20ProcessWheelRotationE11tWheelStateRK7CVectorS3_f, float, tWheelState wheelState, CVector const& forward, CVector const& speed, float radius)
-    DECL_THISCALL_TAIL(ProcessWheelRotation, wheelState, forward, speed, radius)
-    DECL_THISCALL_HEAD(ProcessWheel, _ZN8CVehicle12ProcessWheelER7CVectorS1_S1_S1_ifffcPfP11tWheelStatet, void, CVector& forward, CVector& right, CVector& contactSpeed, CVector& contactPoint, i32 wheelsOnGround, float thrust, float brake, float adhesion, char wheelId, float* wheelSpeed, tWheelState* wheelState, u16 wheelStatus)
-    DECL_THISCALL_TAIL(ProcessWheel, forward, right, contactSpeed, contactPoint, wheelsOnGround, thrust, brake, adhesion, wheelId, wheelSpeed, wheelState, wheelStatus)
-    DECL_THISCALL_HEAD(ProcessBikeWheel, _ZN8CVehicle16ProcessBikeWheelER7CVectorS1_S1_S1_iffffcPfP11tWheelState17eBikeWheelSpecialt, void, CVector& forward, CVector& right, CVector& contactSpeed, CVector& contactPoint, i32 wheelsOnGround, float thrust, float brake, float adhesion, float destabilization, char wheelId, float* wheelSpeed, tWheelState* wheelState, eBikeWheelSpecial special, u16 wheelStatus)
-    DECL_THISCALL_TAIL(ProcessBikeWheel, forward, right, contactSpeed, contactPoint, wheelsOnGround, thrust, brake, adhesion, destabilization, wheelId, wheelSpeed, wheelState, special, wheelStatus)
-    DECL_THISCALL_HEAD(DoBladeCollision, _ZN8CVehicle16DoBladeCollisionE7CVectorR7CMatrixsff, bool, CVector position, CMatrix& matrix, i16 rotorType, float radius, float damageMultiplier)
-    DECL_THISCALL_TAIL(DoBladeCollision, position, matrix, rotorType, radius, damageMultiplier)
-    DECL_THISCALL_HEAD(BladeColSectorList, _ZN8CVehicle18BladeColSectorListER8CPtrListR9CColModelR7CMatrixsf, bool, CPtrList& list, CColModel& colModel, CMatrix& matrix, i16 rotorType, float damageMultiplier)
-    DECL_THISCALL_TAIL(BladeColSectorList, list, colModel, matrix, rotorType, damageMultiplier)
+    DECL_THISCALL_SIMPLE(IsSphereTouchingVehicle, _ZN8CVehicle23IsSphereTouchingVehicleEffff, bool, (float x, float y, float z, float radius), (x, y, z, radius));
+    DECL_THISCALL_SIMPLE(MakeNonDraggedPedsLeaveVehicle, _ZN8CVehicle30MakeNonDraggedPedsLeaveVehicleEP4CPedS1_RP10CPlayerPedRP7CCopPed, void, (CPed* ped1, CPed* ped2, CPlayerPed*& player, CCopPed*& cop), (ped1, ped2, player, cop));
+    DECL_THISCALL_SIMPLE(RemovePassenger, _ZN8CVehicle15RemovePassengerEP4CPed, void, (CPed* passenger), (passenger));
+    DECL_THISCALL_SIMPLE(SetComponentAtomicAlpha, _ZN8CVehicle23SetComponentAtomicAlphaEP8RpAtomici, void, (RpAtomic* atomic, i32 alpha), (atomic, alpha));
+    DECL_THISCALL_SIMPLE(SetDriver, _ZN8CVehicle9SetDriverEP4CPed, void, (CPed* driver), (driver));
+    DECL_THISCALL_SIMPLE(SetupPassenger, _ZN8CVehicle14SetupPassengerEi, CPed*, (i32 seat), (seat));
+    DECL_THISCALL_SIMPLE(ProcessWheelRotation, _ZN8CVehicle20ProcessWheelRotationE11tWheelStateRK7CVectorS3_f, float, (tWheelState wheelState, CVector const& forward, CVector const& speed, float radius), (wheelState, forward, speed, radius));
+    DECL_THISCALL_SIMPLE(ProcessWheel, _ZN8CVehicle12ProcessWheelER7CVectorS1_S1_S1_ifffcPfP11tWheelStatet, void, (CVector& forward, CVector& right, CVector& contactSpeed, CVector& contactPoint, i32 wheelsOnGround, float thrust, float brake, float adhesion, char wheelId, float* wheelSpeed, tWheelState* wheelState, u16 wheelStatus), (forward, right, contactSpeed, contactPoint, wheelsOnGround, thrust, brake, adhesion, wheelId, wheelSpeed, wheelState, wheelStatus));
+    DECL_THISCALL_SIMPLE(ProcessBikeWheel, _ZN8CVehicle16ProcessBikeWheelER7CVectorS1_S1_S1_iffffcPfP11tWheelState17eBikeWheelSpecialt, void, (CVector& forward, CVector& right, CVector& contactSpeed, CVector& contactPoint, i32 wheelsOnGround, float thrust, float brake, float adhesion, float destabilization, char wheelId, float* wheelSpeed, tWheelState* wheelState, eBikeWheelSpecial special, u16 wheelStatus), (forward, right, contactSpeed, contactPoint, wheelsOnGround, thrust, brake, adhesion, destabilization, wheelId, wheelSpeed, wheelState, special, wheelStatus));
+    DECL_THISCALL_SIMPLE(DoBladeCollision, _ZN8CVehicle16DoBladeCollisionE7CVectorR7CMatrixsff, bool, (CVector position, CMatrix& matrix, i16 rotorType, float radius, float damageMultiplier), (position, matrix, rotorType, radius, damageMultiplier));
+    DECL_THISCALL_SIMPLE(BladeColSectorList, _ZN8CVehicle18BladeColSectorListER8CPtrListR9CColModelR7CMatrixsf, bool, (CPtrList& list, CColModel& colModel, CMatrix& matrix, i16 rotorType, float damageMultiplier), (list, colModel, matrix, rotorType, damageMultiplier));
     inline bool IsUpsideDown() const
     {
         static auto func = GetMainLibrarySymbol<bool(*)(CVehicle const*)>("_ZNK8CVehicle12IsUpsideDownEv");

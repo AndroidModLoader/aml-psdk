@@ -176,10 +176,8 @@ DECL_CLASS(cTransmission)
     // Member functions
     DECL_THISCALL_SIMPLE(DisplayGearRatios, _ZN13cTransmission17DisplayGearRatiosEv, void);
     DECL_THISCALL_SIMPLE(InitGearRatios, _ZN13cTransmission14InitGearRatiosEv, void);
-    DECL_THISCALL_HEAD(CalculateGearForSimpleCar, _ZN13cTransmission25CalculateGearForSimpleCarEfRh, void, float velocity, u8& currentGear)
-    DECL_THISCALL_TAIL(CalculateGearForSimpleCar, velocity, currentGear)
-    DECL_THISCALL_HEAD(CalculateDriveAcceleration, _ZN13cTransmission26CalculateDriveAccelerationERKfRhRfS1_b, float, float const& gasPedal, u8& currentGear, float& gearChangeTime, float const& velocity, bool cheat)
-    DECL_THISCALL_TAIL(CalculateDriveAcceleration, gasPedal, currentGear, gearChangeTime, velocity, cheat)
+    DECL_THISCALL_SIMPLE(CalculateGearForSimpleCar, _ZN13cTransmission25CalculateGearForSimpleCarEfRh, void, (float velocity, u8& currentGear), (velocity, currentGear));
+    DECL_THISCALL_SIMPLE(CalculateDriveAcceleration, _ZN13cTransmission26CalculateDriveAccelerationERKfRhRfS1_b, float, (float const& gasPedal, u8& currentGear, float& gearChangeTime, float const& velocity, bool cheat), (gasPedal, currentGear, gearChangeTime, velocity, cheat));
 
     // Member values
     tTransmissionGear m_aGears[6];
@@ -293,28 +291,17 @@ DECL_CLASS(cHandlingDataMgr)
     // Member functions
     DECL_THISCALL_SIMPLE(Initialise, _ZN16cHandlingDataMgr10InitialiseEv, void);
     DECL_THISCALL_SIMPLE(LoadHandlingData, _ZN16cHandlingDataMgr16LoadHandlingDataEv, void);
-    DECL_THISCALL_HEAD(FindExactWord, _ZN16cHandlingDataMgr13FindExactWordEPcS0_ii, i32, char* word, char* words, i32 wordLength, i32 wordCount)
-    DECL_THISCALL_TAIL(FindExactWord, word, words, wordLength, wordCount)
-    DECL_THISCALL_HEAD(GetHandlingId, _ZN16cHandlingDataMgr13GetHandlingIdEPKc, i32, char const* name)
-    DECL_THISCALL_TAIL(GetHandlingId, name)
-    DECL_THISCALL_HEAD(ConvertDataToWorldUnits, _ZN16cHandlingDataMgr23ConvertDataToWorldUnitsEP13tHandlingData, void, tHandlingData* handling)
-    DECL_THISCALL_TAIL(ConvertDataToWorldUnits, handling)
-    DECL_THISCALL_HEAD(ConvertDataToGameUnits, _ZN16cHandlingDataMgr22ConvertDataToGameUnitsEP13tHandlingData, void, tHandlingData* handling)
-    DECL_THISCALL_TAIL(ConvertDataToGameUnits, handling)
-    DECL_THISCALL_HEAD(ConvertBikeDataToWorldUnits, _ZN16cHandlingDataMgr27ConvertBikeDataToWorldUnitsEP17tBikeHandlingData, void, tBikeHandlingData* handling)
-    DECL_THISCALL_TAIL(ConvertBikeDataToWorldUnits, handling)
-    DECL_THISCALL_HEAD(ConvertBikeDataToGameUnits, _ZN16cHandlingDataMgr26ConvertBikeDataToGameUnitsEP17tBikeHandlingData, void, tBikeHandlingData* handling)
-    DECL_THISCALL_TAIL(ConvertBikeDataToGameUnits, handling)
-    DECL_THISCALL_HEAD(GetFlyingPointer, _ZN16cHandlingDataMgr16GetFlyingPointerEh, tFlyingHandlingData*, u8 handlingId)
-    DECL_THISCALL_TAIL(GetFlyingPointer, handlingId)
-    DECL_THISCALL_HEAD(GetBoatPointer, _ZN16cHandlingDataMgr14GetBoatPointerEh, tBoatHandlingData*, u8 handlingId)
-    DECL_THISCALL_TAIL(GetBoatPointer, handlingId)
-    DECL_THISCALL_HEAD(RangeCheck, _ZN16cHandlingDataMgr10RangeCheckEP13tHandlingData, void, tHandlingData* handling)
-    DECL_THISCALL_TAIL(RangeCheck, handling)
-    DECL_THISCALL_HEAD(DisplayHandlingData, _ZN16cHandlingDataMgr19DisplayHandlingDataEP8CVehicleP13tHandlingDatahb, void, CVehicle* vehicle, tHandlingData* handling, u8 field, bool displayAll)
-    DECL_THISCALL_TAIL(DisplayHandlingData, vehicle, handling, field, displayAll)
-    DECL_THISCALL_HEAD(ModifyHandlingValue, _ZN16cHandlingDataMgr19ModifyHandlingValueEP8CVehicleRK12tVehicleTypeRK6tFieldRKb, void, CVehicle* vehicle, tVehicleType const& handlingId, tField const& field, bool const& increase)
-    DECL_THISCALL_TAIL(ModifyHandlingValue, vehicle, handlingId, field, increase)
+    DECL_THISCALL_SIMPLE(FindExactWord, _ZN16cHandlingDataMgr13FindExactWordEPcS0_ii, i32, (char* word, char* words, i32 wordLength, i32 wordCount), (word, words, wordLength, wordCount));
+    DECL_THISCALL_SIMPLE(GetHandlingId, _ZN16cHandlingDataMgr13GetHandlingIdEPKc, i32, (char const* name), (name));
+    DECL_THISCALL_SIMPLE(ConvertDataToWorldUnits, _ZN16cHandlingDataMgr23ConvertDataToWorldUnitsEP13tHandlingData, void, (tHandlingData* handling), (handling));
+    DECL_THISCALL_SIMPLE(ConvertDataToGameUnits, _ZN16cHandlingDataMgr22ConvertDataToGameUnitsEP13tHandlingData, void, (tHandlingData* handling), (handling));
+    DECL_THISCALL_SIMPLE(ConvertBikeDataToWorldUnits, _ZN16cHandlingDataMgr27ConvertBikeDataToWorldUnitsEP17tBikeHandlingData, void, (tBikeHandlingData* handling), (handling));
+    DECL_THISCALL_SIMPLE(ConvertBikeDataToGameUnits, _ZN16cHandlingDataMgr26ConvertBikeDataToGameUnitsEP17tBikeHandlingData, void, (tBikeHandlingData* handling), (handling));
+    DECL_THISCALL_SIMPLE(GetFlyingPointer, _ZN16cHandlingDataMgr16GetFlyingPointerEh, tFlyingHandlingData*, (u8 handlingId), (handlingId));
+    DECL_THISCALL_SIMPLE(GetBoatPointer, _ZN16cHandlingDataMgr14GetBoatPointerEh, tBoatHandlingData*, (u8 handlingId), (handlingId));
+    DECL_THISCALL_SIMPLE(RangeCheck, _ZN16cHandlingDataMgr10RangeCheckEP13tHandlingData, void, (tHandlingData* handling), (handling));
+    DECL_THISCALL_SIMPLE(DisplayHandlingData, _ZN16cHandlingDataMgr19DisplayHandlingDataEP8CVehicleP13tHandlingDatahb, void, (CVehicle* vehicle, tHandlingData* handling, u8 field, bool displayAll), (vehicle, handling, field, displayAll));
+    DECL_THISCALL_SIMPLE(ModifyHandlingValue, _ZN16cHandlingDataMgr19ModifyHandlingValueEP8CVehicleRK12tVehicleTypeRK6tFieldRKb, void, (CVehicle* vehicle, tVehicleType const& handlingId, tField const& field, bool const& increase), (vehicle, handlingId, field, increase));
 
     // Member values
     float m_fCoefficientOfRestitution;

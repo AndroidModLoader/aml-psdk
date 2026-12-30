@@ -28,46 +28,28 @@ DECL_CLASS(CMatrix)
     DECL_THISCALL_SIMPLE(Reorthogonalise, _ZN7CMatrix15ReorthogonaliseEv, void);
     DECL_THISCALL_SIMPLE(CheckIntegrity, _ZN7CMatrix14CheckIntegrityEv, void);
 
-    DECL_THISCALL_HEAD(Attach, _ZN7CMatrix6AttachEP11RwMatrixTagb, void, RwMatrix* matrix, bool owner)
-    DECL_THISCALL_TAIL(Attach, matrix, owner)
-    DECL_THISCALL_HEAD(AttachRW, _ZN7CMatrix8AttachRWEP11RwMatrixTagb, void, RwMatrix* matrix, bool owner)
-    DECL_THISCALL_TAIL(AttachRW, matrix, owner)
-    DECL_THISCALL_HEAD(CopyOnlyMatrix, _ZN7CMatrix14CopyOnlyMatrixERKS_, void, CMatrix const& matrix)
-    DECL_THISCALL_TAIL(CopyOnlyMatrix, matrix)
-    DECL_THISCALL_HEAD(CopyToRwMatrix, _ZN7CMatrix14CopyToRwMatrixEP11RwMatrixTag, RwMatrix*, RwMatrix* matrix)
-    DECL_THISCALL_TAIL(CopyToRwMatrix, matrix)
+    DECL_THISCALL_SIMPLE(Attach, _ZN7CMatrix6AttachEP11RwMatrixTagb, void, (RwMatrix* matrix, bool owner), (matrix, owner));
+    DECL_THISCALL_SIMPLE(AttachRW, _ZN7CMatrix8AttachRWEP11RwMatrixTagb, void, (RwMatrix* matrix, bool owner), (matrix, owner));
+    DECL_THISCALL_SIMPLE(CopyOnlyMatrix, _ZN7CMatrix14CopyOnlyMatrixERKS_, void, (CMatrix const& matrix), (matrix));
+    DECL_THISCALL_SIMPLE(CopyToRwMatrix, _ZN7CMatrix14CopyToRwMatrixEP11RwMatrixTag, RwMatrix*, (RwMatrix* matrix), (matrix));
 
-    DECL_THISCALL_HEAD(SetScale, _ZN7CMatrix8SetScaleEfff, void, float x, float y, float z)
-    DECL_THISCALL_TAIL(SetScale, x, y, z)
+    DECL_THISCALL_SIMPLE(SetScale, _ZN7CMatrix8SetScaleEfff, void, (float x, float y, float z), (x, y, z));
     DECL_THISCALL_NAMED_HEAD(SetScale1, SetScale, _ZN7CMatrix8SetScaleEf, void, float scale)
     DECL_THISCALL_TAIL(SetScale1, scale)
-    DECL_THISCALL_HEAD(SetTranslate, _ZN7CMatrix12SetTranslateEfff, void, float x, float y, float z)
-    DECL_THISCALL_TAIL(SetTranslate, x, y, z)
-    DECL_THISCALL_HEAD(SetTranslateOnly, _ZN7CMatrix16SetTranslateOnlyEfff, void, float x, float y, float z)
-    DECL_THISCALL_TAIL(SetTranslateOnly, x, y, z)
+    DECL_THISCALL_SIMPLE(SetTranslate, _ZN7CMatrix12SetTranslateEfff, void, (float x, float y, float z), (x, y, z));
+    DECL_THISCALL_SIMPLE(SetTranslateOnly, _ZN7CMatrix16SetTranslateOnlyEfff, void, (float x, float y, float z), (x, y, z));
 
-    DECL_THISCALL_HEAD(SetRotateXOnly, _ZN7CMatrix14SetRotateXOnlyEf, void, float angle)
-    DECL_THISCALL_TAIL(SetRotateXOnly, angle)
-    DECL_THISCALL_HEAD(SetRotateYOnly, _ZN7CMatrix14SetRotateYOnlyEf, void, float angle)
-    DECL_THISCALL_TAIL(SetRotateYOnly, angle)
-    DECL_THISCALL_HEAD(SetRotateZOnly, _ZN7CMatrix14SetRotateZOnlyEf, void, float angle)
-    DECL_THISCALL_TAIL(SetRotateZOnly, angle)
-    DECL_THISCALL_HEAD(SetRotateX, _ZN7CMatrix10SetRotateXEf, void, float angle)
-    DECL_THISCALL_TAIL(SetRotateX, angle)
-    DECL_THISCALL_HEAD(SetRotateY, _ZN7CMatrix10SetRotateYEf, void, float angle)
-    DECL_THISCALL_TAIL(SetRotateY, angle)
-    DECL_THISCALL_HEAD(SetRotateZ, _ZN7CMatrix10SetRotateZEf, void, float angle)
-    DECL_THISCALL_TAIL(SetRotateZ, angle)
-    DECL_THISCALL_HEAD(SetRotate, _ZN7CMatrix9SetRotateEfff, void, float x, float y, float z)
-    DECL_THISCALL_TAIL(SetRotate, x, y, z)
-    DECL_THISCALL_HEAD(RotateX, _ZN7CMatrix7RotateXEf, void, float angle)
-    DECL_THISCALL_TAIL(RotateX, angle)
-    DECL_THISCALL_HEAD(RotateY, _ZN7CMatrix7RotateYEf, void, float angle)
-    DECL_THISCALL_TAIL(RotateY, angle)
-    DECL_THISCALL_HEAD(RotateZ, _ZN7CMatrix7RotateZEf, void, float angle)
-    DECL_THISCALL_TAIL(RotateZ, angle)
-    DECL_THISCALL_HEAD(Rotate, _ZN7CMatrix6RotateEfff, void, float x, float y, float z)
-    DECL_THISCALL_TAIL(Rotate, x, y, z)
+    DECL_THISCALL_SIMPLE(SetRotateXOnly, _ZN7CMatrix14SetRotateXOnlyEf, void, (float angle), (angle));
+    DECL_THISCALL_SIMPLE(SetRotateYOnly, _ZN7CMatrix14SetRotateYOnlyEf, void, (float angle), (angle));
+    DECL_THISCALL_SIMPLE(SetRotateZOnly, _ZN7CMatrix14SetRotateZOnlyEf, void, (float angle), (angle));
+    DECL_THISCALL_SIMPLE(SetRotateX, _ZN7CMatrix10SetRotateXEf, void, (float angle), (angle));
+    DECL_THISCALL_SIMPLE(SetRotateY, _ZN7CMatrix10SetRotateYEf, void, (float angle), (angle));
+    DECL_THISCALL_SIMPLE(SetRotateZ, _ZN7CMatrix10SetRotateZEf, void, (float angle), (angle));
+    DECL_THISCALL_SIMPLE(SetRotate, _ZN7CMatrix9SetRotateEfff, void, (float x, float y, float z), (x, y, z));
+    DECL_THISCALL_SIMPLE(RotateX, _ZN7CMatrix7RotateXEf, void, (float angle), (angle));
+    DECL_THISCALL_SIMPLE(RotateY, _ZN7CMatrix7RotateYEf, void, (float angle), (angle));
+    DECL_THISCALL_SIMPLE(RotateZ, _ZN7CMatrix7RotateZEf, void, (float angle), (angle));
+    DECL_THISCALL_SIMPLE(Rotate, _ZN7CMatrix6RotateEfff, void, (float x, float y, float z), (x, y, z));
 
     // Helper functions
     inline CVector& GetRight() { return right; }

@@ -24,20 +24,15 @@ DECL_CLASS_BASED(CSimpleModelInfo, CBaseModelInfo)
 
     // Member functions
     DECL_THISCALL_SIMPLE(Init, _ZN16CSimpleModelInfo4InitEv, void);
-    DECL_THISCALL_HEAD(SetLodDistances, _ZN16CSimpleModelInfo15SetLodDistancesEPf, void, float* distances)
-    DECL_THISCALL_TAIL(SetLodDistances, distances)
-    DECL_THISCALL_HEAD(GetLodDistance, _ZN16CSimpleModelInfo14GetLodDistanceEi, float, i32 index)
-    DECL_THISCALL_TAIL(GetLodDistance, index)
+    DECL_THISCALL_SIMPLE(SetLodDistances, _ZN16CSimpleModelInfo15SetLodDistancesEPf, void, (float* distances), (distances));
+    DECL_THISCALL_SIMPLE(GetLodDistance, _ZN16CSimpleModelInfo14GetLodDistanceEi, float, (i32 index), (index));
     DECL_THISCALL_SIMPLE(GetLargestLodDistance, _ZN16CSimpleModelInfo21GetLargestLodDistanceEv, float);
-    DECL_THISCALL_HEAD(GetAtomicFromDistance, _ZN16CSimpleModelInfo21GetAtomicFromDistanceEf, RpAtomic*, float distance)
-    DECL_THISCALL_TAIL(GetAtomicFromDistance, distance)
+    DECL_THISCALL_SIMPLE(GetAtomicFromDistance, _ZN16CSimpleModelInfo21GetAtomicFromDistanceEf, RpAtomic*, (float distance), (distance));
     DECL_THISCALL_SIMPLE(GetLastAtomic, _ZN16CSimpleModelInfo13GetLastAtomicEv, RpAtomic*);
     DECL_THISCALL_NAMED_HEAD(GetLastAtomic1, GetLastAtomic, _ZN16CSimpleModelInfo13GetLastAtomicEf, RpAtomic*, float distance)
     DECL_THISCALL_TAIL(GetLastAtomic1, distance)
-    DECL_THISCALL_HEAD(FindRelatedModel, _ZN16CSimpleModelInfo16FindRelatedModelEii, void, i32 first, i32 last)
-    DECL_THISCALL_TAIL(FindRelatedModel, first, last)
-    DECL_THISCALL_HEAD(SetupBigBuilding, _ZN16CSimpleModelInfo16SetupBigBuildingEii, void, i32 first, i32 last)
-    DECL_THISCALL_TAIL(SetupBigBuilding, first, last)
+    DECL_THISCALL_SIMPLE(FindRelatedModel, _ZN16CSimpleModelInfo16FindRelatedModelEii, void, (i32 first, i32 last), (first, last));
+    DECL_THISCALL_SIMPLE(SetupBigBuilding, _ZN16CSimpleModelInfo16SetupBigBuildingEii, void, (i32 first, i32 last), (first, last));
 
     // Member values
     RpAtomic* m_apAtomics[2];

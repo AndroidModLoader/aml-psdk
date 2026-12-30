@@ -32,10 +32,8 @@ enum eCarLockState : i32
 
 DECL_CLASS(CVehicleSaveStructure)
     // Member functions
-    DECL_THISCALL_HEAD(Construct, _ZN21CVehicleSaveStructure9ConstructEP8CVehicle, void, CVehicle* source)
-    DECL_THISCALL_TAIL(Construct, source)
-    DECL_THISCALL_HEAD(Extract, _ZN21CVehicleSaveStructure7ExtractEP8CVehicle, void, CVehicle* destination)
-    DECL_THISCALL_TAIL(Extract, destination)
+    DECL_THISCALL_SIMPLE(Construct, _ZN21CVehicleSaveStructure9ConstructEP8CVehicle, void, (CVehicle* source), (source));
+    DECL_THISCALL_SIMPLE(Extract, _ZN21CVehicleSaveStructure7ExtractEP8CVehicle, void, (CVehicle* destination), (destination));
 
     // Member values
     CMatrixSerialize m_Matrix;
@@ -62,10 +60,8 @@ CHECKSIZE(CVehicleSaveStructure, 0x80, 0x80);
 #pragma pack(push, 2)
 DECL_CLASS(CObjectSaveStructure)
     // Member functions
-    DECL_THISCALL_HEAD(Construct, _ZN20CObjectSaveStructure9ConstructEP7CObject, void, CObject* source)
-    DECL_THISCALL_TAIL(Construct, source)
-    DECL_THISCALL_HEAD(Extract, _ZN20CObjectSaveStructure7ExtractEP7CObject, void, CObject* destination)
-    DECL_THISCALL_TAIL(Extract, destination)
+    DECL_THISCALL_SIMPLE(Construct, _ZN20CObjectSaveStructure9ConstructEP7CObject, void, (CObject* source), (source));
+    DECL_THISCALL_SIMPLE(Extract, _ZN20CObjectSaveStructure7ExtractEP7CObject, void, (CObject* destination), (destination));
 
     // Member values
     CCompressedMatrix m_CompressedMatrix;
@@ -86,10 +82,8 @@ CHECKSIZE(CObjectSaveStructure, 0x34, 0x34);
 
 DECL_CLASS(CPedSaveStructure)
     // Member functions
-    DECL_THISCALL_HEAD(Construct, _ZN17CPedSaveStructure9ConstructEP4CPed, void, CPed* source)
-    DECL_THISCALL_TAIL(Construct, source)
-    DECL_THISCALL_HEAD(Extract, _ZN17CPedSaveStructure7ExtractEP4CPed, void, CPed* destination)
-    DECL_THISCALL_TAIL(Extract, destination)
+    DECL_THISCALL_SIMPLE(Construct, _ZN17CPedSaveStructure9ConstructEP4CPed, void, (CPed* source), (source));
+    DECL_THISCALL_SIMPLE(Extract, _ZN17CPedSaveStructure7ExtractEP4CPed, void, (CPed* destination), (destination));
 
     // Member values
     CVector m_Position;
@@ -110,10 +104,8 @@ CHECKSIZE(CPedSaveStructure, 0x1A4, 0x1A4);
 
 DECL_CLASS(CPlayerInfoSaveStructure)
     // Member functions
-    DECL_THISCALL_HEAD(Construct, _ZN24CPlayerInfoSaveStructure9ConstructEP11CPlayerInfo, void, CPlayerInfo* source)
-    DECL_THISCALL_TAIL(Construct, source)
-    DECL_THISCALL_HEAD(Extract, _ZN24CPlayerInfoSaveStructure7ExtractEP11CPlayerInfo, void, CPlayerInfo* destination)
-    DECL_THISCALL_TAIL(Extract, destination)
+    DECL_THISCALL_SIMPLE(Construct, _ZN24CPlayerInfoSaveStructure9ConstructEP11CPlayerInfo, void, (CPlayerInfo* source), (source));
+    DECL_THISCALL_SIMPLE(Extract, _ZN24CPlayerInfoSaveStructure7ExtractEP11CPlayerInfo, void, (CPlayerInfo* destination), (destination));
 
     // Member values
     i32 m_Score;
@@ -139,10 +131,8 @@ CHECKSIZE(CPlayerInfoSaveStructure, 0x28, 0x28);
 
 DECL_CLASS(CPlayerPedDataSaveStructure)
     // Member functions
-    DECL_THISCALL_HEAD(Construct, _ZN27CPlayerPedDataSaveStructure9ConstructEP14CPlayerPedData, void, CPlayerPedData* source)
-    DECL_THISCALL_TAIL(Construct, source)
-    DECL_THISCALL_HEAD(Extract, _ZN27CPlayerPedDataSaveStructure7ExtractEP14CPlayerPedData, void, CPlayerPedData* destination)
-    DECL_THISCALL_TAIL(Extract, destination)
+    DECL_THISCALL_SIMPLE(Construct, _ZN27CPlayerPedDataSaveStructure9ConstructEP14CPlayerPedData, void, (CPlayerPedData* source), (source));
+    DECL_THISCALL_SIMPLE(Extract, _ZN27CPlayerPedDataSaveStructure7ExtractEP14CPlayerPedData, void, (CPlayerPedData* destination), (destination));
 
     // Member values
     i32 m_nWantedLevel;
@@ -155,8 +145,7 @@ CHECKSIZE(CPlayerPedDataSaveStructure, 0x88, 0x88);
 
 DECL_CLASS(CPostEffectsSaveStructure)
     // Member functions
-    DECL_THISCALL_HEAD(CopyValues, _ZN25CPostEffectsSaveStructure10CopyValuesEb, void, bool load)
-    DECL_THISCALL_TAIL(CopyValues, load)
+    DECL_THISCALL_SIMPLE(CopyValues, _ZN25CPostEffectsSaveStructure10CopyValuesEb, void, (bool load), (load));
 
     // Member values
     float m_colour1Multiplier;
@@ -292,10 +281,8 @@ CHECKSIZE(CGangWarsSaveStructure, 0x60, 0x60);
 
 DECL_CLASS(CSaveGarage)
     // Member functions
-    DECL_THISCALL_HEAD(CopyGarageIntoSaveGarage, _ZN11CSaveGarage24CopyGarageIntoSaveGarageEP7CGarage, void, CGarage* garage)
-    DECL_THISCALL_TAIL(CopyGarageIntoSaveGarage, garage)
-    DECL_THISCALL_HEAD(CopyGarageOutOfSaveGarage, _ZN11CSaveGarage25CopyGarageOutOfSaveGarageEP7CGarage, void, CGarage* garage)
-    DECL_THISCALL_TAIL(CopyGarageOutOfSaveGarage, garage)
+    DECL_THISCALL_SIMPLE(CopyGarageIntoSaveGarage, _ZN11CSaveGarage24CopyGarageIntoSaveGarageEP7CGarage, void, (CGarage* garage), (garage));
+    DECL_THISCALL_SIMPLE(CopyGarageOutOfSaveGarage, _ZN11CSaveGarage25CopyGarageOutOfSaveGarageEP7CGarage, void, (CGarage* garage), (garage));
 
     // Member values
     u8 Type;

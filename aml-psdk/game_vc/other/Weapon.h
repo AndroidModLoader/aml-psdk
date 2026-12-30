@@ -87,45 +87,28 @@ DECL_CLASS(CWeapon)
     DECL_VALUE_PLT_BOOL(bPhotographHasBeenTaken, BYBIT(0x395C98, 0x579948));
 
     // Member functions
-    DECL_THISCALL_HEAD(Initialise, _ZN7CWeapon10InitialiseE11eWeaponTypei, void, eWeaponType type, i32 ammo)
-    DECL_THISCALL_TAIL(Initialise, type, ammo)
+    DECL_THISCALL_SIMPLE(Initialise, _ZN7CWeapon10InitialiseE11eWeaponTypei, void, (eWeaponType type, i32 ammo), (type, ammo));
     DECL_THISCALL_SIMPLE(Shutdown, _ZN7CWeapon8ShutdownEv, void);
-    DECL_THISCALL_HEAD(Fire, _ZN7CWeapon4FireEP7CEntityP7CVector, bool, CEntity* owner, CVector* source)
-    DECL_THISCALL_TAIL(Fire, owner, source)
-    DECL_THISCALL_HEAD(FireFromCar, _ZN7CWeapon11FireFromCarEP8CVehiclebb, bool, CVehicle* vehicle, bool left, bool right)
-    DECL_THISCALL_TAIL(FireFromCar, vehicle, left, right)
-    DECL_THISCALL_HEAD(FireInstantHit, _ZN7CWeapon14FireInstantHitEP7CEntityP7CVector, bool, CEntity* owner, CVector* source)
-    DECL_THISCALL_TAIL(FireInstantHit, owner, source)
-    DECL_THISCALL_HEAD(AddGunshell, _ZN7CWeapon11AddGunshellEP7CEntityRK7CVectorRK9CVector2Df, void, CEntity* owner, CVector const& source, CVector2D const& direction, float size)
-    DECL_THISCALL_TAIL(AddGunshell, owner, source, direction, size)
-    DECL_THISCALL_HEAD(DoBulletImpact, _ZN7CWeapon14DoBulletImpactEP7CEntityS1_P7CVectorS3_P9CColPoint9CVector2D, void, CEntity* owner, CEntity* victim, CVector* start, CVector* end, CColPoint* colPoint, CVector2D ahead)
-    DECL_THISCALL_TAIL(DoBulletImpact, owner, victim, start, end, colPoint, ahead)
-    DECL_THISCALL_HEAD(FireShotgun, _ZN7CWeapon11FireShotgunEP7CEntityP7CVector, bool, CEntity* owner, CVector* source)
-    DECL_THISCALL_TAIL(FireShotgun, owner, source)
-    DECL_THISCALL_HEAD(FireProjectile, _ZN7CWeapon14FireProjectileEP7CEntityP7CVectorf, bool, CEntity* owner, CVector* source, float force)
-    DECL_THISCALL_TAIL(FireProjectile, owner, source, force)
-    DECL_THISCALL_HEAD(FireAreaEffect, _ZN7CWeapon14FireAreaEffectEP7CEntityP7CVector, bool, CEntity* owner, CVector* source)
-    DECL_THISCALL_TAIL(FireAreaEffect, owner, source)
-    DECL_THISCALL_HEAD(LaserScopeDot, _ZN7CWeapon13LaserScopeDotEP7CVectorPf, bool, CVector* position, float* distance)
-    DECL_THISCALL_TAIL(LaserScopeDot, position, distance)
-    DECL_THISCALL_HEAD(FireSniper, _ZN7CWeapon10FireSniperEP7CEntity, bool, CEntity* owner)
-    DECL_THISCALL_TAIL(FireSniper, owner)
-    DECL_THISCALL_HEAD(TakePhotograph, _ZN7CWeapon14TakePhotographEP7CEntity, bool, CEntity* owner)
-    DECL_THISCALL_TAIL(TakePhotograph, owner)
-    DECL_THISCALL_HEAD(FireM16_1stPerson, _ZN7CWeapon17FireM16_1stPersonEP7CEntity, bool, CEntity* owner)
-    DECL_THISCALL_TAIL(FireM16_1stPerson, owner)
-    DECL_THISCALL_HEAD(FireInstantHitFromCar, _ZN7CWeapon21FireInstantHitFromCarEP8CVehiclebb, bool, CVehicle* vehicle, bool left, bool right)
-    DECL_THISCALL_TAIL(FireInstantHitFromCar, vehicle, left, right)
+    DECL_THISCALL_SIMPLE(Fire, _ZN7CWeapon4FireEP7CEntityP7CVector, bool, (CEntity* owner, CVector* source), (owner, source));
+    DECL_THISCALL_SIMPLE(FireFromCar, _ZN7CWeapon11FireFromCarEP8CVehiclebb, bool, (CVehicle* vehicle, bool left, bool right), (vehicle, left, right));
+    DECL_THISCALL_SIMPLE(FireInstantHit, _ZN7CWeapon14FireInstantHitEP7CEntityP7CVector, bool, (CEntity* owner, CVector* source), (owner, source));
+    DECL_THISCALL_SIMPLE(AddGunshell, _ZN7CWeapon11AddGunshellEP7CEntityRK7CVectorRK9CVector2Df, void, (CEntity* owner, CVector const& source, CVector2D const& direction, float size), (owner, source, direction, size));
+    DECL_THISCALL_SIMPLE(DoBulletImpact, _ZN7CWeapon14DoBulletImpactEP7CEntityS1_P7CVectorS3_P9CColPoint9CVector2D, void, (CEntity* owner, CEntity* victim, CVector* start, CVector* end, CColPoint* colPoint, CVector2D ahead), (owner, victim, start, end, colPoint, ahead));
+    DECL_THISCALL_SIMPLE(FireShotgun, _ZN7CWeapon11FireShotgunEP7CEntityP7CVector, bool, (CEntity* owner, CVector* source), (owner, source));
+    DECL_THISCALL_SIMPLE(FireProjectile, _ZN7CWeapon14FireProjectileEP7CEntityP7CVectorf, bool, (CEntity* owner, CVector* source, float force), (owner, source, force));
+    DECL_THISCALL_SIMPLE(FireAreaEffect, _ZN7CWeapon14FireAreaEffectEP7CEntityP7CVector, bool, (CEntity* owner, CVector* source), (owner, source));
+    DECL_THISCALL_SIMPLE(LaserScopeDot, _ZN7CWeapon13LaserScopeDotEP7CVectorPf, bool, (CVector* position, float* distance), (position, distance));
+    DECL_THISCALL_SIMPLE(FireSniper, _ZN7CWeapon10FireSniperEP7CEntity, bool, (CEntity* owner), (owner));
+    DECL_THISCALL_SIMPLE(TakePhotograph, _ZN7CWeapon14TakePhotographEP7CEntity, bool, (CEntity* owner), (owner));
+    DECL_THISCALL_SIMPLE(FireM16_1stPerson, _ZN7CWeapon17FireM16_1stPersonEP7CEntity, bool, (CEntity* owner), (owner));
+    DECL_THISCALL_SIMPLE(FireInstantHitFromCar, _ZN7CWeapon21FireInstantHitFromCarEP8CVehiclebb, bool, (CVehicle* vehicle, bool left, bool right), (vehicle, left, right));
     DECL_THISCALL_SIMPLE(Reload, _ZN7CWeapon6ReloadEv, void);
-    DECL_THISCALL_HEAD(Update, _ZN7CWeapon6UpdateEiP4CPed, void, i32 audioEntity, CPed* ped)
-    DECL_THISCALL_TAIL(Update, audioEntity, ped)
+    DECL_THISCALL_SIMPLE(Update, _ZN7CWeapon6UpdateEiP4CPed, void, (i32 audioEntity, CPed* ped), (audioEntity, ped));
     DECL_THISCALL_SIMPLE(IsTypeMelee, _ZN7CWeapon11IsTypeMeleeEv, bool);
     DECL_THISCALL_SIMPLE(IsType2Handed, _ZN7CWeapon13IsType2HandedEv, bool);
     DECL_THISCALL_SIMPLE(HasWeaponAmmoToBeUsed, _ZN7CWeapon21HasWeaponAmmoToBeUsedEv, bool);
-    DECL_THISCALL_HEAD(HitsGround, _ZN7CWeapon10HitsGroundEP7CEntityP7CVectorS1_, bool, CEntity* owner, CVector* source, CEntity* target)
-    DECL_THISCALL_TAIL(HitsGround, owner, source, target)
-    DECL_THISCALL_HEAD(FireMelee, _ZN7CWeapon9FireMeleeEP7CEntityR7CVector, bool, CEntity* owner, CVector& source)
-    DECL_THISCALL_TAIL(FireMelee, owner, source)
+    DECL_THISCALL_SIMPLE(HitsGround, _ZN7CWeapon10HitsGroundEP7CEntityP7CVectorS1_, bool, (CEntity* owner, CVector* source, CEntity* target), (owner, source, target));
+    DECL_THISCALL_SIMPLE(FireMelee, _ZN7CWeapon9FireMeleeEP7CEntityR7CVector, bool, (CEntity* owner, CVector& source), (owner, source));
     DECL_THISCALL_NAMED_HEAD(FireMelee1, FireMelee, _ZN7CWeapon9FireMeleeEP7CEntityRK8CColLine, bool, CEntity* owner, CColLine const& line)
     DECL_THISCALL_TAIL(FireMelee1, owner, line)
 

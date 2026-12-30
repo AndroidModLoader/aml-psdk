@@ -44,11 +44,9 @@ DECL_CLASS(CConversationForPed)
     };
 
     // Member functions
-    DECL_THISCALL_HEAD(Clear, _ZN19CConversationForPed5ClearEb, void, bool clearPed)
-    DECL_THISCALL_TAIL(Clear, clearPed)
+    DECL_THISCALL_SIMPLE(Clear, _ZN19CConversationForPed5ClearEb, void, (bool clearPed), (clearPed));
     DECL_THISCALL_SIMPLE(Update, _ZN19CConversationForPed6UpdateEv, void);
-    DECL_THISCALL_HEAD(IsPlayerInPositionForConversation, _ZN19CConversationForPed33IsPlayerInPositionForConversationEb, bool, bool checkDistance)
-    DECL_THISCALL_TAIL(IsPlayerInPositionForConversation, checkDistance)
+    DECL_THISCALL_SIMPLE(IsPlayerInPositionForConversation, _ZN19CConversationForPed33IsPlayerInPositionForConversationEb, bool, (bool checkDistance), (checkDistance));
 
     // Member values
     i32 m_FirstNode;

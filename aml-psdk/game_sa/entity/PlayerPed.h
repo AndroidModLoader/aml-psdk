@@ -29,30 +29,23 @@ DECL_CLASS_BASED(CPlayerPed, CPed)
     DECL_FASTCALL_SIMPLE(PedCanBeTargettedVehicleWise, _ZN10CPlayerPed28PedCanBeTargettedVehicleWiseEP4CPed, bool, CPed* pPed);
 
     // Member functions
-    DECL_THISCALL_HEAD(SetInitialState, _ZN10CPlayerPed15SetInitialStateEb, void, bool bReplay)
-    DECL_THISCALL_TAIL(SetInitialState, bReplay)
+    DECL_THISCALL_SIMPLE(SetInitialState, _ZN10CPlayerPed15SetInitialStateEb, void, (bool bReplay), (bReplay));
 
     DECL_THISCALL_SIMPLE(ReApplyMoveAnims, _ZN10CPlayerPed16ReApplyMoveAnimsEv, void);
     DECL_THISCALL_SIMPLE(SetRealMoveAnim, _ZN10CPlayerPed15SetRealMoveAnimEv, void);
     DECL_THISCALL_SIMPLE(ResetSprintEnergy, _ZN10CPlayerPed17ResetSprintEnergyEv, void);
-    DECL_THISCALL_HEAD(HandleSprintEnergy, _ZN10CPlayerPed18HandleSprintEnergyEbf, bool, bool bSprint, float fRate)
-    DECL_THISCALL_TAIL(HandleSprintEnergy, bSprint, fRate)
+    DECL_THISCALL_SIMPLE(HandleSprintEnergy, _ZN10CPlayerPed18HandleSprintEnergyEbf, bool, (bool bSprint, float fRate), (bSprint, fRate));
 
-    DECL_THISCALL_HEAD(ControlButtonSprint, _ZN10CPlayerPed19ControlButtonSprintE11eSprintType, float, eSprintType nSprintType)
-    DECL_THISCALL_TAIL(ControlButtonSprint, nSprintType)
+    DECL_THISCALL_SIMPLE(ControlButtonSprint, _ZN10CPlayerPed19ControlButtonSprintE11eSprintType, float, (eSprintType nSprintType), (nSprintType));
 
-    DECL_THISCALL_HEAD(GetButtonSprintResults, _ZN10CPlayerPed22GetButtonSprintResultsE11eSprintType, float, eSprintType nSprintType)
-    DECL_THISCALL_TAIL(GetButtonSprintResults, nSprintType)
+    DECL_THISCALL_SIMPLE(GetButtonSprintResults, _ZN10CPlayerPed22GetButtonSprintResultsE11eSprintType, float, (eSprintType nSprintType), (nSprintType));
 
     DECL_THISCALL_SIMPLE(ResetPlayerBreath, _ZN10CPlayerPed17ResetPlayerBreathEv, void);
-    DECL_THISCALL_HEAD(HandlePlayerBreath, _ZN10CPlayerPed18HandlePlayerBreathEbf, void, bool bUnderwater, float fRate)
-    DECL_THISCALL_TAIL(HandlePlayerBreath, bUnderwater, fRate)
+    DECL_THISCALL_SIMPLE(HandlePlayerBreath, _ZN10CPlayerPed18HandlePlayerBreathEbf, void, (bool bUnderwater, float fRate), (bUnderwater, fRate));
 
-    DECL_THISCALL_HEAD(ProcessPlayerWeapon, _ZN10CPlayerPed19ProcessPlayerWeaponEP4CPad, void, CPad* pPad)
-    DECL_THISCALL_TAIL(ProcessPlayerWeapon, pPad)
+    DECL_THISCALL_SIMPLE(ProcessPlayerWeapon, _ZN10CPlayerPed19ProcessPlayerWeaponEP4CPad, void, (CPad* pPad), (pPad));
 
-    DECL_THISCALL_HEAD(ProcessWeaponSwitch, _ZN10CPlayerPed19ProcessWeaponSwitchEP4CPad, void, CPad* pPad)
-    DECL_THISCALL_TAIL(ProcessWeaponSwitch, pPad)
+    DECL_THISCALL_SIMPLE(ProcessWeaponSwitch, _ZN10CPlayerPed19ProcessWeaponSwitchEP4CPad, void, (CPad* pPad), (pPad));
 
     DECL_THISCALL_SIMPLE(PickWeaponAllowedFor2Player, _ZN10CPlayerPed27PickWeaponAllowedFor2PlayerEv, void);
     DECL_THISCALL_NAMED_HEAD(MakeChangesForNewWeapon1, MakeChangesForNewWeapon, _ZN10CPlayerPed23MakeChangesForNewWeaponEi, void, i32 NewWeaponType)
@@ -61,89 +54,68 @@ DECL_CLASS_BASED(CPlayerPed, CPed)
     DECL_THISCALL_NAMED_HEAD(MakeChangesForNewWeapon2, MakeChangesForNewWeapon, _ZN10CPlayerPed23MakeChangesForNewWeaponE11eWeaponType, void, eWeaponType NewWeaponType)
     DECL_THISCALL_TAIL(MakeChangesForNewWeapon2, NewWeaponType)
 
-    DECL_THISCALL_HEAD(DoesPlayerWantNewWeapon, _ZN10CPlayerPed23DoesPlayerWantNewWeaponE11eWeaponTypeb, bool, eWeaponType newWeapon, bool bInCar)
-    DECL_THISCALL_TAIL(DoesPlayerWantNewWeapon, newWeapon, bInCar)
+    DECL_THISCALL_SIMPLE(DoesPlayerWantNewWeapon, _ZN10CPlayerPed23DoesPlayerWantNewWeaponE11eWeaponTypeb, bool, (eWeaponType newWeapon, bool bInCar), (newWeapon, bInCar));
 
     DECL_THISCALL_SIMPLE(ProcessAnimGroups, _ZN10CPlayerPed17ProcessAnimGroupsEv, void);
     DECL_THISCALL_SIMPLE(FindWeaponLockOnTarget, _ZN10CPlayerPed22FindWeaponLockOnTargetEv, bool);
     DECL_THISCALL_SIMPLE(FindSprayableBuilding, _ZN10CPlayerPed21FindSprayableBuildingEv, CEntity*);
     DECL_THISCALL_SIMPLE(RotatePlayerToTrackTarget, _ZN10CPlayerPed25RotatePlayerToTrackTargetEv, void);
     DECL_THISCALL_SIMPLE(MovementDisabledBecauseOfTargeting, _ZN10CPlayerPed34MovementDisabledBecauseOfTargetingEv, bool);
-    DECL_THISCALL_HEAD(FindNextWeaponLockOnTarget, _ZN10CPlayerPed26FindNextWeaponLockOnTargetEP7CEntityb, bool, CEntity* pOldTarget, bool bDirection)
-    DECL_THISCALL_TAIL(FindNextWeaponLockOnTarget, pOldTarget, bDirection)
+    DECL_THISCALL_SIMPLE(FindNextWeaponLockOnTarget, _ZN10CPlayerPed26FindNextWeaponLockOnTargetEP7CEntityb, bool, (CEntity* pOldTarget, bool bDirection), (pOldTarget, bDirection));
 
-    DECL_THISCALL_HEAD(FindTargetPriority, _ZN10CPlayerPed18FindTargetPriorityEP7CEntity, float, CEntity* pTarget)
-    DECL_THISCALL_TAIL(FindTargetPriority, pTarget)
+    DECL_THISCALL_SIMPLE(FindTargetPriority, _ZN10CPlayerPed18FindTargetPriorityEP7CEntity, float, (CEntity* pTarget), (pTarget));
 
-    DECL_THISCALL_HEAD(HandleTapToTarget, _ZN10CPlayerPed17HandleTapToTargetEffb, void, float fTapX, float fTapY, bool bShowDebug)
-    DECL_THISCALL_TAIL(HandleTapToTarget, fTapX, fTapY, bShowDebug)
+    DECL_THISCALL_SIMPLE(HandleTapToTarget, _ZN10CPlayerPed17HandleTapToTargetEffb, void, (float fTapX, float fTapY, bool bShowDebug), (fTapX, fTapY, bShowDebug));
 
     DECL_THISCALL_SIMPLE(HandleMeleeTargeting, _ZN10CPlayerPed20HandleMeleeTargetingEv, void);
-    DECL_THISCALL_HEAD(EvaluateTarget, _ZN10CPlayerPed14EvaluateTargetEP7CEntityPS1_Pfffb, void, CEntity* pTarget, CEntity** ppOldTarget, float* pOldTargetValue, float fWeaponRange, float fLookOrientation, bool bTargetMustBeOnScreen)
-    DECL_THISCALL_TAIL(EvaluateTarget, pTarget, ppOldTarget, pOldTargetValue, fWeaponRange, fLookOrientation, bTargetMustBeOnScreen)
+    DECL_THISCALL_SIMPLE(EvaluateTarget, _ZN10CPlayerPed14EvaluateTargetEP7CEntityPS1_Pfffb, void, (CEntity* pTarget, CEntity** ppOldTarget, float* pOldTargetValue, float fWeaponRange, float fLookOrientation, bool bTargetMustBeOnScreen), (pTarget, ppOldTarget, pOldTargetValue, fWeaponRange, fLookOrientation, bTargetMustBeOnScreen));
 
-    DECL_THISCALL_HEAD(EvaluateNeighbouringTarget, _ZN10CPlayerPed26EvaluateNeighbouringTargetEP7CEntityPS1_Pfffb, void, CEntity* pTarget, CEntity** ppOldTarget, float* pOldTargetValue, float fWeaponRange, float OrientationToTarget, bool bDirection)
-    DECL_THISCALL_TAIL(EvaluateNeighbouringTarget, pTarget, ppOldTarget, pOldTargetValue, fWeaponRange, OrientationToTarget, bDirection)
+    DECL_THISCALL_SIMPLE(EvaluateNeighbouringTarget, _ZN10CPlayerPed26EvaluateNeighbouringTargetEP7CEntityPS1_Pfffb, void, (CEntity* pTarget, CEntity** ppOldTarget, float* pOldTargetValue, float fWeaponRange, float OrientationToTarget, bool bDirection), (pTarget, ppOldTarget, pOldTargetValue, fWeaponRange, OrientationToTarget, bDirection));
 
-    DECL_THISCALL_HEAD(UpdateCameraWeaponModes, _ZN10CPlayerPed23UpdateCameraWeaponModesEP4CPad, void, CPad* pPad)
-    DECL_THISCALL_TAIL(UpdateCameraWeaponModes, pPad)
+    DECL_THISCALL_SIMPLE(UpdateCameraWeaponModes, _ZN10CPlayerPed23UpdateCameraWeaponModesEP4CPad, void, (CPad* pPad), (pPad));
 
     DECL_THISCALL_SIMPLE(ClearWeaponTarget, _ZN10CPlayerPed17ClearWeaponTargetEv, void);
-    DECL_THISCALL_HEAD(Compute3rdPersonMouseTarget, _ZN10CPlayerPed27Compute3rdPersonMouseTargetEb, void, bool bUseCrosshair)
-    DECL_THISCALL_TAIL(Compute3rdPersonMouseTarget, bUseCrosshair)
+    DECL_THISCALL_SIMPLE(Compute3rdPersonMouseTarget, _ZN10CPlayerPed27Compute3rdPersonMouseTargetEb, void, (bool bUseCrosshair), (bUseCrosshair));
 
     DECL_THISCALL_SIMPLE(Clear3rdPersonMouseTarget, _ZN10CPlayerPed25Clear3rdPersonMouseTargetEv, void);
     DECL_THISCALL_SIMPLE(DrawTriangleForMouseRecruitPed, _ZNK10CPlayerPed30DrawTriangleForMouseRecruitPedEv, void);
     DECL_THISCALL_SIMPLE(GetWeaponRadiusOnScreen, _ZN10CPlayerPed23GetWeaponRadiusOnScreenEv, float);
     DECL_THISCALL_SIMPLE(Busted, _ZN10CPlayerPed6BustedEv, void);
-    DECL_THISCALL_HEAD(SetWantedLevel, _ZN10CPlayerPed14SetWantedLevelEi, void, i32 NewLevel)
-    DECL_THISCALL_TAIL(SetWantedLevel, NewLevel)
+    DECL_THISCALL_SIMPLE(SetWantedLevel, _ZN10CPlayerPed14SetWantedLevelEi, void, (i32 NewLevel), (NewLevel));
 
-    DECL_THISCALL_HEAD(CheatWantedLevel, _ZN10CPlayerPed16CheatWantedLevelEi, void, i32 NewLevel)
-    DECL_THISCALL_TAIL(CheatWantedLevel, NewLevel)
+    DECL_THISCALL_SIMPLE(CheatWantedLevel, _ZN10CPlayerPed16CheatWantedLevelEi, void, (i32 NewLevel), (NewLevel));
 
-    DECL_THISCALL_HEAD(SetWantedLevelNoDrop, _ZN10CPlayerPed20SetWantedLevelNoDropEi, void, i32 NewLevel)
-    DECL_THISCALL_TAIL(SetWantedLevelNoDrop, NewLevel)
+    DECL_THISCALL_SIMPLE(SetWantedLevelNoDrop, _ZN10CPlayerPed20SetWantedLevelNoDropEi, void, (i32 NewLevel), (NewLevel));
 
-    DECL_THISCALL_HEAD(DoesTargetHaveToBeBroken, _ZN10CPlayerPed24DoesTargetHaveToBeBrokenEP7CEntityP7CWeapon, bool, CEntity* pTargetEnt, CWeapon* pWeapon)
-    DECL_THISCALL_TAIL(DoesTargetHaveToBeBroken, pTargetEnt, pWeapon)
+    DECL_THISCALL_SIMPLE(DoesTargetHaveToBeBroken, _ZN10CPlayerPed24DoesTargetHaveToBeBrokenEP7CEntityP7CWeapon, bool, (CEntity* pTargetEnt, CWeapon* pWeapon), (pTargetEnt, pWeapon));
 
-    DECL_THISCALL_HEAD(CanIKReachThisTarget, _ZN10CPlayerPed20CanIKReachThisTargetE7CVectorP7CWeaponb, bool, CVector Target, CWeapon* pWeapon, bool bTestYaw)
-    DECL_THISCALL_TAIL(CanIKReachThisTarget, Target, pWeapon, bTestYaw)
+    DECL_THISCALL_SIMPLE(CanIKReachThisTarget, _ZN10CPlayerPed20CanIKReachThisTargetE7CVectorP7CWeaponb, bool, (CVector Target, CWeapon* pWeapon, bool bTestYaw), (Target, pWeapon, bTestYaw));
 
     DECL_THISCALL_SIMPLE(KeepAreaAroundPlayerClear, _ZN10CPlayerPed25KeepAreaAroundPlayerClearEv, void);
     DECL_THISCALL_SIMPLE(GetPlayerInfoForThisPlayerPed, _ZN10CPlayerPed29GetPlayerInfoForThisPlayerPedEv, CPlayerInfo*);
     DECL_THISCALL_SIMPLE(DoStuffToGoOnFire, _ZN10CPlayerPed17DoStuffToGoOnFireEv, void);
-    DECL_THISCALL_HEAD(AnnoyPlayerPed, _ZN10CPlayerPed14AnnoyPlayerPedEb, void, bool bUsingVees)
-    DECL_THISCALL_TAIL(AnnoyPlayerPed, bUsingVees)
+    DECL_THISCALL_SIMPLE(AnnoyPlayerPed, _ZN10CPlayerPed14AnnoyPlayerPedEb, void, (bool bUsingVees), (bUsingVees));
 
     DECL_THISCALL_SIMPLE(ClearAdrenaline, _ZN10CPlayerPed15ClearAdrenalineEv, void);
-    DECL_THISCALL_HEAD(SetPlayerMoveBlendRatio, _ZN10CPlayerPed23SetPlayerMoveBlendRatioEP7CVector, void, CVector* pvecTarget)
-    DECL_THISCALL_TAIL(SetPlayerMoveBlendRatio, pvecTarget)
+    DECL_THISCALL_SIMPLE(SetPlayerMoveBlendRatio, _ZN10CPlayerPed23SetPlayerMoveBlendRatioEP7CVector, void, (CVector* pvecTarget), (pvecTarget));
 
     DECL_THISCALL_SIMPLE(GetPadFromPlayer, _ZN10CPlayerPed16GetPadFromPlayerEv, CPad*);
     DECL_THISCALL_SIMPLE(CanPlayerStartMission, _ZN10CPlayerPed21CanPlayerStartMissionEv, u8);
     DECL_THISCALL_SIMPLE(FindPedToAttack, _ZN10CPlayerPed15FindPedToAttackEv, CPed*);
-    DECL_THISCALL_HEAD(ProcessGroupBehaviour, _ZN10CPlayerPed21ProcessGroupBehaviourEP4CPad, void, CPad* pPad)
-    DECL_THISCALL_TAIL(ProcessGroupBehaviour, pPad)
+    DECL_THISCALL_SIMPLE(ProcessGroupBehaviour, _ZN10CPlayerPed21ProcessGroupBehaviourEP4CPad, void, (CPad* pPad), (pPad));
 
-    DECL_THISCALL_HEAD(ForceGroupToAlwaysFollow, _ZN10CPlayerPed24ForceGroupToAlwaysFollowEb, void, bool bOn)
-    DECL_THISCALL_TAIL(ForceGroupToAlwaysFollow, bOn)
+    DECL_THISCALL_SIMPLE(ForceGroupToAlwaysFollow, _ZN10CPlayerPed24ForceGroupToAlwaysFollowEb, void, (bool bOn), (bOn));
 
-    DECL_THISCALL_HEAD(ForceGroupToNeverFollow, _ZN10CPlayerPed23ForceGroupToNeverFollowEb, void, bool bOn)
-    DECL_THISCALL_TAIL(ForceGroupToNeverFollow, bOn)
+    DECL_THISCALL_SIMPLE(ForceGroupToNeverFollow, _ZN10CPlayerPed23ForceGroupToNeverFollowEb, void, (bool bOn), (bOn));
 
     DECL_THISCALL_SIMPLE(DisbandPlayerGroup, _ZN10CPlayerPed18DisbandPlayerGroupEv, void);
-    DECL_THISCALL_HEAD(MakeThisPedJoinOurGroup, _ZN10CPlayerPed23MakeThisPedJoinOurGroupEP4CPed, void, CPed* pCandidate)
-    DECL_THISCALL_TAIL(MakeThisPedJoinOurGroup, pCandidate)
+    DECL_THISCALL_SIMPLE(MakeThisPedJoinOurGroup, _ZN10CPlayerPed23MakeThisPedJoinOurGroupEP4CPed, void, (CPed* pCandidate), (pCandidate));
 
     DECL_THISCALL_SIMPLE(PlayerHasJustAttackedSomeone, _ZN10CPlayerPed28PlayerHasJustAttackedSomeoneEv, void);
     DECL_THISCALL_SIMPLE(PlayerWantsToAttack, _ZN10CPlayerPed19PlayerWantsToAttackEv, void);
-    DECL_THISCALL_HEAD(MakeGroupRespondToPlayerTakingDamage, _ZN10CPlayerPed36MakeGroupRespondToPlayerTakingDamageERK12CEventDamage, void, CEventDamage const& eventDamage)
-    DECL_THISCALL_TAIL(MakeGroupRespondToPlayerTakingDamage, eventDamage)
+    DECL_THISCALL_SIMPLE(MakeGroupRespondToPlayerTakingDamage, _ZN10CPlayerPed36MakeGroupRespondToPlayerTakingDamageERK12CEventDamage, void, (CEventDamage const& eventDamage), (eventDamage));
 
-    DECL_THISCALL_HEAD(TellGroupToStartFollowingPlayer, _ZN10CPlayerPed31TellGroupToStartFollowingPlayerEbbb, void, bool bFollow, bool bPlaySound, bool bChangeFollowEvenWhenEmpty)
-    DECL_THISCALL_TAIL(TellGroupToStartFollowingPlayer, bFollow, bPlaySound, bChangeFollowEvenWhenEmpty)
+    DECL_THISCALL_SIMPLE(TellGroupToStartFollowingPlayer, _ZN10CPlayerPed31TellGroupToStartFollowingPlayerEbbb, void, (bool bFollow, bool bPlaySound, bool bChangeFollowEvenWhenEmpty), (bFollow, bPlaySound, bChangeFollowEvenWhenEmpty));
 
     DECL_THISCALL_SIMPLE(MakePlayerGroupDisappear, _ZN10CPlayerPed24MakePlayerGroupDisappearEv, void);
     DECL_THISCALL_SIMPLE(MakePlayerGroupReappear, _ZN10CPlayerPed23MakePlayerGroupReappearEv, void);

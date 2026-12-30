@@ -23,15 +23,12 @@ DECL_CLASS(CPlayerRelationshipRecorder)
     DECL_DTORCALL(CPlayerRelationshipRecorder, _ZN27CPlayerRelationshipRecorderD2Ev);
 
     // Member functions
-    DECL_THISCALL_HEAD(RecordRelationshipWithPlayer, _ZN27CPlayerRelationshipRecorder28RecordRelationshipWithPlayerEPK4CPed, void, CPed const* ped)
-    DECL_THISCALL_TAIL(RecordRelationshipWithPlayer, ped)
+    DECL_THISCALL_SIMPLE(RecordRelationshipWithPlayer, _ZN27CPlayerRelationshipRecorder28RecordRelationshipWithPlayerEPK4CPed, void, (CPed const* ped), (ped));
     DECL_FASTCALL_SIMPLE(FuncProxy_GetRelationshipWithPlayer, _ZNK27CPlayerRelationshipRecorder25GetRelationshipWithPlayerEPK4CPed, u8, ThisClass const* self, CPed const* ped);
     inline u8 GetRelationshipWithPlayer(CPed const* ped) const { return FuncProxy_GetRelationshipWithPlayer(this, ped); }
-    DECL_THISCALL_HEAD(ClearRelationshipWithPlayer, _ZN27CPlayerRelationshipRecorder27ClearRelationshipWithPlayerEPK4CPed, void, CPed const* ped)
-    DECL_THISCALL_TAIL(ClearRelationshipWithPlayer, ped)
+    DECL_THISCALL_SIMPLE(ClearRelationshipWithPlayer, _ZN27CPlayerRelationshipRecorder27ClearRelationshipWithPlayerEPK4CPed, void, (CPed const* ped), (ped));
     DECL_THISCALL_SIMPLE(Flush, _ZN27CPlayerRelationshipRecorder5FlushEv, void);
-    DECL_THISCALL_HEAD(AddRelationship, _ZN27CPlayerRelationshipRecorder15AddRelationshipEPK4CPedi, void, CPed const* ped, i32 const type)
-    DECL_THISCALL_TAIL(AddRelationship, ped, type)
+    DECL_THISCALL_SIMPLE(AddRelationship, _ZN27CPlayerRelationshipRecorder15AddRelationshipEPK4CPedi, void, (CPed const* ped, i32 const type), (ped, type));
 
     // Member values
     CPlayerRelationshipRecord m_records[16];

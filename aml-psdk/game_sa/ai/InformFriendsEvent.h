@@ -13,8 +13,7 @@ DECL_CLASS(CInformFriendsEvent)
 
     // Member functions
     DECL_THISCALL_SIMPLE(Process, _ZN19CInformFriendsEvent7ProcessEv, void);
-    DECL_THISCALL_HEAD(Set, _ZN19CInformFriendsEvent3SetEP4CPedP6CEventi, void, CPed* ped, CEvent* event, i32 delay)
-    DECL_THISCALL_TAIL(Set, ped, event, delay)
+    DECL_THISCALL_SIMPLE(Set, _ZN19CInformFriendsEvent3SetEP4CPedP6CEventi, void, (CPed* ped, CEvent* event, i32 delay), (ped, event, delay));
     DECL_THISCALL_SIMPLE(Flush, _ZN19CInformFriendsEvent5FlushEv, void);
 
     // Member values

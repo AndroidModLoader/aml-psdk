@@ -64,14 +64,10 @@ DECL_CLASS(CHudColours)
     DECL_DTORCALL(CHudColours, _ZN11CHudColoursD2Ev);
 
     // Functions
-    DECL_THISCALL_HEAD(SetRGBAValue, _ZN11CHudColours12SetRGBAValueEhhhhh, void, u8 colour_id, u8 r, u8 g, u8 b, u8 a)
-    DECL_THISCALL_TAIL(SetRGBAValue, colour_id, r, g, b, a)
-    DECL_THISCALL_HEAD(GetRGBA, _ZN11CHudColours7GetRGBAEh, CRGBA, u8 colour_id)
-    DECL_THISCALL_TAIL(GetRGBA, colour_id)
-    DECL_THISCALL_HEAD(GetRGB, _ZN11CHudColours6GetRGBEhh, CRGBA, u8 colour_id, u8 alpha)
-    DECL_THISCALL_TAIL(GetRGB, colour_id, alpha)
-    DECL_THISCALL_HEAD(GetIntColour, _ZN11CHudColours12GetIntColourEh, u32, u8 colour_id)
-    DECL_THISCALL_TAIL(GetIntColour, colour_id)
+    DECL_THISCALL_SIMPLE(SetRGBAValue, _ZN11CHudColours12SetRGBAValueEhhhhh, void, (u8 colour_id, u8 r, u8 g, u8 b, u8 a), (colour_id, r, g, b, a));
+    DECL_THISCALL_SIMPLE(GetRGBA, _ZN11CHudColours7GetRGBAEh, CRGBA, (u8 colour_id), (colour_id));
+    DECL_THISCALL_SIMPLE(GetRGB, _ZN11CHudColours6GetRGBEhh, CRGBA, (u8 colour_id, u8 alpha), (colour_id, alpha));
+    DECL_THISCALL_SIMPLE(GetIntColour, _ZN11CHudColours12GetIntColourEh, u32, (u8 colour_id), (colour_id));
 
     // Helper functions
     inline CRGBA& operator[](int colour_id) { return value[colour_id]; }

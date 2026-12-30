@@ -57,22 +57,16 @@ DECL_CLASS_BASED(CBike, CVehicle)
     DECL_THISCALL_SIMPLE(PlayHornIfNecessary, _ZN5CBike19PlayHornIfNecessaryEv, void);
     DECL_THISCALL_SIMPLE(ProcessBuoyancy, _ZN5CBike15ProcessBuoyancyEv, void);
     DECL_THISCALL_SIMPLE(ResetSuspension, _ZN5CBike15ResetSuspensionEv, void);
-    DECL_THISCALL_HEAD(DoSoftGroundResistance, _ZN5CBike22DoSoftGroundResistanceERj, void, u32& arg0)
-    DECL_THISCALL_TAIL(DoSoftGroundResistance, arg0)
-    DECL_THISCALL_HEAD(FixHandsToBars, _ZN5CBike14FixHandsToBarsEP4CPed, void, CPed* rider)
-    DECL_THISCALL_TAIL(FixHandsToBars, rider)
+    DECL_THISCALL_SIMPLE(DoSoftGroundResistance, _ZN5CBike22DoSoftGroundResistanceERj, void, (u32& arg0), (arg0));
+    DECL_THISCALL_SIMPLE(FixHandsToBars, _ZN5CBike14FixHandsToBarsEP4CPed, void, (CPed* rider), (rider));
     DECL_THISCALL_SIMPLE(CalculateLeanMatrix, _ZN5CBike19CalculateLeanMatrixEv, void);
-    DECL_THISCALL_HEAD(KnockOffRider, _ZN5CBike13KnockOffRiderE11eWeaponTypehP4CPedb, CPed*, eWeaponType arg0, u8 arg1, CPed* arg2, bool arg3)
-    DECL_THISCALL_TAIL(KnockOffRider, arg0, arg1, arg2, arg3)
-    DECL_THISCALL_HEAD(SetRemoveAnimFlags, _ZN5CBike18SetRemoveAnimFlagsEP4CPed, void, CPed* ped)
-    DECL_THISCALL_TAIL(SetRemoveAnimFlags, ped)
+    DECL_THISCALL_SIMPLE(KnockOffRider, _ZN5CBike13KnockOffRiderE11eWeaponTypehP4CPedb, CPed*, (eWeaponType arg0, u8 arg1, CPed* arg2, bool arg3), (arg0, arg1, arg2, arg3));
+    DECL_THISCALL_SIMPLE(SetRemoveAnimFlags, _ZN5CBike18SetRemoveAnimFlagsEP4CPed, void, (CPed* ped), (ped));
     DECL_THISCALL_SIMPLE(PlaceOnRoadProperly, _ZN5CBike19PlaceOnRoadProperlyEv, void);
-    DECL_THISCALL_HEAD(GetCorrectedWorldDoorPosition, _ZN5CBike29GetCorrectedWorldDoorPositionER7CVectorS0_S0_, void, CVector& out, CVector arg1, CVector arg2)
-    DECL_THISCALL_TAIL(GetCorrectedWorldDoorPosition, out, arg1, arg2)
+    DECL_THISCALL_SIMPLE(GetCorrectedWorldDoorPosition, _ZN5CBike29GetCorrectedWorldDoorPositionER7CVectorS0_S0_, void, (CVector& out, CVector arg1, CVector arg2), (out, arg1, arg2));
     DECL_THISCALL_SIMPLE(SetupModelNodes, _ZN5CBike15SetupModelNodesEv, void);
     DECL_THISCALL_SIMPLE(DebugCode, _ZN5CBike9DebugCodeEv, void);
-    DECL_THISCALL_HEAD(dmgDrawCarCollidingParticles, _ZN5CBike28dmgDrawCarCollidingParticlesERK7CVectorf11eWeaponType, void, CVector const& position, float power, eWeaponType weaponType)
-    DECL_THISCALL_TAIL(dmgDrawCarCollidingParticles, position, power, weaponType)
+    DECL_THISCALL_SIMPLE(dmgDrawCarCollidingParticles, _ZN5CBike28dmgDrawCarCollidingParticlesERK7CVectorf11eWeaponType, void, (CVector const& position, float power, eWeaponType weaponType), (position, power, weaponType));
 
     // Member values
     RwFrame       *m_aBikeNodes[BIKE_NUM_NODES];
@@ -150,8 +144,7 @@ DECL_CLASS_BASED(CBmx, CBike)
 
     // Member functions
     DECL_THISCALL_SIMPLE(ProcessBunnyHop, _ZN4CBmx15ProcessBunnyHopEv, void);
-    DECL_THISCALL_HEAD(GetFrameOffset, _ZN4CBmx14GetFrameOffsetERfS0_, void, float& arg0, float& arg1)
-    DECL_THISCALL_TAIL(GetFrameOffset, arg0, arg1)
+    DECL_THISCALL_SIMPLE(GetFrameOffset, _ZN4CBmx14GetFrameOffsetERfS0_, void, (float& arg0, float& arg1), (arg0, arg1));
 
     // Member values
     float m_fBunnyHopCharge;

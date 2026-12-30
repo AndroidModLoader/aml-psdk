@@ -135,8 +135,7 @@ DECL_CLASS(FxPrtMult_c)
     float m_fLife;
 
     // Member functions
-    DECL_THISCALL_HEAD(SetUp, _ZN11FxPrtMult_c5SetUpEfffffff, void, float red, float green, float blue, float alpha, float size, float arg5, float lastFactor)
-    DECL_THISCALL_TAIL(SetUp, red, green, blue, alpha, size, arg5, lastFactor)
+    DECL_THISCALL_SIMPLE(SetUp, _ZN11FxPrtMult_c5SetUpEfffffff, void, (float red, float green, float blue, float alpha, float size, float arg5, float lastFactor), (red, green, blue, alpha, size, arg5, lastFactor));
 DECL_CLASS_END()
 
 
@@ -151,11 +150,9 @@ DECL_CLASS(FxSphere_c)
     DECL_DLCALL(FxSphere_c, _ZN10FxSphere_cdlEPv)
 
     // Member functions
-    DECL_THISCALL_HEAD(IsCollision, _ZN10FxSphere_c11IsCollisionEPS_, u8, FxSphere_c *sphere)
-    DECL_THISCALL_TAIL(IsCollision, sphere)
+    DECL_THISCALL_SIMPLE(IsCollision, _ZN10FxSphere_c11IsCollisionEPS_, u8, (FxSphere_c *sphere), (sphere));
     
-    DECL_THISCALL_HEAD(GetDistToPlane, _ZN10FxSphere_c14GetDistToPlaneEP9FxPlane_c, float, FxPlane_c *plane)
-    DECL_THISCALL_TAIL(GetDistToPlane, plane)
+    DECL_THISCALL_SIMPLE(GetDistToPlane, _ZN10FxSphere_c14GetDistToPlaneEP9FxPlane_c, float, (FxPlane_c *plane), (plane));
 
     // Member values
     RwV3d        m_vecCenter;
@@ -167,8 +164,7 @@ DECL_CLASS_END()
 
 DECL_CLASS(FxFrustumInfo_c)
     // Member functions
-    DECL_THISCALL_HEAD(IsCollision, _ZN15FxFrustumInfo_c11IsCollisionEP10FxSphere_c, int, FxSphere_c *sphere)
-    DECL_THISCALL_TAIL(IsCollision, sphere)
+    DECL_THISCALL_SIMPLE(IsCollision, _ZN15FxFrustumInfo_c11IsCollisionEP10FxSphere_c, int, (FxSphere_c *sphere), (sphere));
 
     // Member values
     FxSphere_c m_sphere;

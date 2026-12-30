@@ -25,15 +25,12 @@ enum eStreamingLoadState : u8
 
 DECL_CLASS(CStreamingInfo)
     // Member functions
-    DECL_THISCALL_HEAD(AddToList, _ZN14CStreamingInfo9AddToListEPS_, void, CStreamingInfo* link)
-    DECL_THISCALL_TAIL(AddToList, link)
+    DECL_THISCALL_SIMPLE(AddToList, _ZN14CStreamingInfo9AddToListEPS_, void, (CStreamingInfo* link), (link));
     DECL_THISCALL_SIMPLE(RemoveFromList, _ZN14CStreamingInfo14RemoveFromListEv, void);
     DECL_THISCALL_SIMPLE(GetCdPosn, _ZN14CStreamingInfo9GetCdPosnEv, u32);
     DECL_THISCALL_SIMPLE(GetCdSize, _ZN14CStreamingInfo9GetCdSizeEv, u32);
-    DECL_THISCALL_HEAD(GetCdPosnAndSize, _ZN14CStreamingInfo16GetCdPosnAndSizeERjS0_, bool, u32& position, u32& size)
-    DECL_THISCALL_TAIL(GetCdPosnAndSize, position, size)
-    DECL_THISCALL_HEAD(SetCdPosnAndSize, _ZN14CStreamingInfo16SetCdPosnAndSizeEjj, void, u32 position, u32 size)
-    DECL_THISCALL_TAIL(SetCdPosnAndSize, position, size)
+    DECL_THISCALL_SIMPLE(GetCdPosnAndSize, _ZN14CStreamingInfo16GetCdPosnAndSizeERjS0_, bool, (u32& position, u32& size), (position, size));
+    DECL_THISCALL_SIMPLE(SetCdPosnAndSize, _ZN14CStreamingInfo16SetCdPosnAndSizeEjj, void, (u32 position, u32 size), (position, size));
 
     // Helper functions
     inline bool IsLoaded() const { return m_nLoadState == STREAMSTATE_LOADED; }

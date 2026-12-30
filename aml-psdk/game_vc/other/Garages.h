@@ -69,8 +69,7 @@ DECL_CLASS(CStoredCar)
     };
 
     // Member functions
-    DECL_THISCALL_HEAD(StoreCar, _ZN10CStoredCar8StoreCarEP8CVehicle, void, CVehicle* vehicle)
-    DECL_THISCALL_TAIL(StoreCar, vehicle)
+    DECL_THISCALL_SIMPLE(StoreCar, _ZN10CStoredCar8StoreCarEP8CVehicle, void, (CVehicle* vehicle), (vehicle));
     DECL_THISCALL_SIMPLE(RestoreCar, _ZN10CStoredCar10RestoreCarEv, CVehicle*);
 
     // Helper functions
@@ -100,65 +99,41 @@ DECL_CLASS(CGarage)
     DECL_THISCALL_SIMPLE(Update, _ZN7CGarage6UpdateEv, void);
     DECL_THISCALL_SIMPLE(TidyUpGarage, _ZN7CGarage12TidyUpGarageEv, void);
     DECL_THISCALL_SIMPLE(TidyUpGarageClose, _ZN7CGarage17TidyUpGarageCloseEv, void);
-    DECL_THISCALL_HEAD(RefreshDoorPointers, _ZN7CGarage19RefreshDoorPointersEb, void, bool create)
-    DECL_THISCALL_TAIL(RefreshDoorPointers, create)
+    DECL_THISCALL_SIMPLE(RefreshDoorPointers, _ZN7CGarage19RefreshDoorPointersEb, void, (bool create), (create));
     DECL_THISCALL_SIMPLE(UpdateCrusherAngle, _ZN7CGarage18UpdateCrusherAngleEv, void);
     DECL_THISCALL_SIMPLE(UpdateDoorsHeight, _ZN7CGarage17UpdateDoorsHeightEv, void);
-    DECL_THISCALL_HEAD(IsEntityEntirelyInside3D, _ZN7CGarage24IsEntityEntirelyInside3DEP7CEntityf, bool, CEntity* entity, float margin)
-    DECL_THISCALL_TAIL(IsEntityEntirelyInside3D, entity, margin)
-    DECL_THISCALL_HEAD(IsEntityEntirelyOutside, _ZN7CGarage23IsEntityEntirelyOutsideEP7CEntityf, bool, CEntity* entity, float margin)
-    DECL_THISCALL_TAIL(IsEntityEntirelyOutside, entity, margin)
-    DECL_THISCALL_HEAD(CalcDistToGarageRectangleSquared, _ZN7CGarage32CalcDistToGarageRectangleSquaredEff, float, float x, float y)
-    DECL_THISCALL_TAIL(CalcDistToGarageRectangleSquared, x, y)
-    DECL_THISCALL_HEAD(CalcSmallestDistToGarageDoorSquared, _ZN7CGarage35CalcSmallestDistToGarageDoorSquaredEff, float, float x, float y)
-    DECL_THISCALL_TAIL(CalcSmallestDistToGarageDoorSquared, x, y)
-    DECL_THISCALL_HEAD(IsAnyOtherCarTouchingGarage, _ZN7CGarage27IsAnyOtherCarTouchingGarageEP8CVehicle, bool, CVehicle* exceptVehicle)
-    DECL_THISCALL_TAIL(IsAnyOtherCarTouchingGarage, exceptVehicle)
+    DECL_THISCALL_SIMPLE(IsEntityEntirelyInside3D, _ZN7CGarage24IsEntityEntirelyInside3DEP7CEntityf, bool, (CEntity* entity, float margin), (entity, margin));
+    DECL_THISCALL_SIMPLE(IsEntityEntirelyOutside, _ZN7CGarage23IsEntityEntirelyOutsideEP7CEntityf, bool, (CEntity* entity, float margin), (entity, margin));
+    DECL_THISCALL_SIMPLE(CalcDistToGarageRectangleSquared, _ZN7CGarage32CalcDistToGarageRectangleSquaredEff, float, (float x, float y), (x, y));
+    DECL_THISCALL_SIMPLE(CalcSmallestDistToGarageDoorSquared, _ZN7CGarage35CalcSmallestDistToGarageDoorSquaredEff, float, (float x, float y), (x, y));
+    DECL_THISCALL_SIMPLE(IsAnyOtherCarTouchingGarage, _ZN7CGarage27IsAnyOtherCarTouchingGarageEP8CVehicle, bool, (CVehicle* exceptVehicle), (exceptVehicle));
     DECL_THISCALL_SIMPLE(IsStaticPlayerCarEntirelyInside, _ZN7CGarage31IsStaticPlayerCarEntirelyInsideEv, bool);
     DECL_THISCALL_SIMPLE(IsPlayerOutsideGarage, _ZN7CGarage21IsPlayerOutsideGarageEv, bool);
     DECL_THISCALL_SIMPLE(IsAnyCarBlockingDoor, _ZN7CGarage20IsAnyCarBlockingDoorEv, bool);
-    DECL_THISCALL_HEAD(CenterCarInGarage, _ZN7CGarage17CenterCarInGarageEP8CVehicle, void, CVehicle* vehicle)
-    DECL_THISCALL_TAIL(CenterCarInGarage, vehicle)
-    DECL_THISCALL_HEAD(ThrowCarsNearDoorOutOfGarage, _ZN7CGarage28ThrowCarsNearDoorOutOfGarageEP8CVehicle, void, CVehicle* exceptVehicle)
-    DECL_THISCALL_TAIL(ThrowCarsNearDoorOutOfGarage, exceptVehicle)
-    DECL_THISCALL_HEAD(DoesCraigNeedThisCar, _ZN7CGarage20DoesCraigNeedThisCarEi, bool, i32 modelId)
-    DECL_THISCALL_TAIL(DoesCraigNeedThisCar, modelId)
-    DECL_THISCALL_HEAD(MarkThisCarAsCollectedForCraig, _ZN7CGarage30MarkThisCarAsCollectedForCraigEi, bool, i32 modelId)
-    DECL_THISCALL_TAIL(MarkThisCarAsCollectedForCraig, modelId)
-    DECL_THISCALL_HEAD(HasCraigCollectedThisCar, _ZN7CGarage24HasCraigCollectedThisCarEi, bool, i32 modelId)
-    DECL_THISCALL_TAIL(HasCraigCollectedThisCar, modelId)
+    DECL_THISCALL_SIMPLE(CenterCarInGarage, _ZN7CGarage17CenterCarInGarageEP8CVehicle, void, (CVehicle* vehicle), (vehicle));
+    DECL_THISCALL_SIMPLE(ThrowCarsNearDoorOutOfGarage, _ZN7CGarage28ThrowCarsNearDoorOutOfGarageEP8CVehicle, void, (CVehicle* exceptVehicle), (exceptVehicle));
+    DECL_THISCALL_SIMPLE(DoesCraigNeedThisCar, _ZN7CGarage20DoesCraigNeedThisCarEi, bool, (i32 modelId), (modelId));
+    DECL_THISCALL_SIMPLE(MarkThisCarAsCollectedForCraig, _ZN7CGarage30MarkThisCarAsCollectedForCraigEi, bool, (i32 modelId), (modelId));
+    DECL_THISCALL_SIMPLE(HasCraigCollectedThisCar, _ZN7CGarage24HasCraigCollectedThisCarEi, bool, (i32 modelId), (modelId));
     DECL_THISCALL_SIMPLE(IsGarageEmpty, _ZN7CGarage13IsGarageEmptyEv, bool);
-    DECL_THISCALL_HEAD(UpdateCrusherShake, _ZN7CGarage18UpdateCrusherShakeEff, void, float x, float y)
-    DECL_THISCALL_TAIL(UpdateCrusherShake, x, y)
-    DECL_THISCALL_HEAD(CountCarsWithCenterPointWithinGarage, _ZN7CGarage36CountCarsWithCenterPointWithinGarageEP7CEntity, i32, CEntity* exceptEntity)
-    DECL_THISCALL_TAIL(CountCarsWithCenterPointWithinGarage, exceptEntity)
+    DECL_THISCALL_SIMPLE(UpdateCrusherShake, _ZN7CGarage18UpdateCrusherShakeEff, void, (float x, float y), (x, y));
+    DECL_THISCALL_SIMPLE(CountCarsWithCenterPointWithinGarage, _ZN7CGarage36CountCarsWithCenterPointWithinGarageEP7CEntity, i32, (CEntity* exceptEntity), (exceptEntity));
     DECL_THISCALL_SIMPLE(RemoveCarsBlockingDoorNotInside, _ZN7CGarage31RemoveCarsBlockingDoorNotInsideEv, void);
-    DECL_THISCALL_HEAD(StoreAndRemoveCarsForThisHideOut, _ZN7CGarage32StoreAndRemoveCarsForThisHideOutEP10CStoredCari, void, CStoredCar* storedCars, i32 maxStored)
-    DECL_THISCALL_TAIL(StoreAndRemoveCarsForThisHideOut, storedCars, maxStored)
-    DECL_THISCALL_HEAD(RestoreCarsForThisHideOut, _ZN7CGarage25RestoreCarsForThisHideOutEP10CStoredCar, bool, CStoredCar* storedCars)
-    DECL_THISCALL_TAIL(RestoreCarsForThisHideOut, storedCars)
-    DECL_THISCALL_HEAD(IsEntityTouching3D, _ZN7CGarage18IsEntityTouching3DEP7CEntity, bool, CEntity* entity)
-    DECL_THISCALL_TAIL(IsEntityTouching3D, entity)
-    DECL_THISCALL_HEAD(EntityHasASphereWayOutsideGarage, _ZN7CGarage32EntityHasASphereWayOutsideGarageEP7CEntityf, bool, CEntity* entity, float margin)
-    DECL_THISCALL_TAIL(EntityHasASphereWayOutsideGarage, entity, margin)
-    DECL_THISCALL_HEAD(IsAnyOtherPedTouchingGarage, _ZN7CGarage27IsAnyOtherPedTouchingGarageEP4CPed, bool, CPed* exceptPed)
-    DECL_THISCALL_TAIL(IsAnyOtherPedTouchingGarage, exceptPed)
-    DECL_THISCALL_HEAD(BuildRotatedDoorMatrix, _ZN7CGarage22BuildRotatedDoorMatrixEP7CEntityf, void, CEntity* door, float rotation)
-    DECL_THISCALL_TAIL(BuildRotatedDoorMatrix, door, rotation)
+    DECL_THISCALL_SIMPLE(StoreAndRemoveCarsForThisHideOut, _ZN7CGarage32StoreAndRemoveCarsForThisHideOutEP10CStoredCari, void, (CStoredCar* storedCars, i32 maxStored), (storedCars, maxStored));
+    DECL_THISCALL_SIMPLE(RestoreCarsForThisHideOut, _ZN7CGarage25RestoreCarsForThisHideOutEP10CStoredCar, bool, (CStoredCar* storedCars), (storedCars));
+    DECL_THISCALL_SIMPLE(IsEntityTouching3D, _ZN7CGarage18IsEntityTouching3DEP7CEntity, bool, (CEntity* entity), (entity));
+    DECL_THISCALL_SIMPLE(EntityHasASphereWayOutsideGarage, _ZN7CGarage32EntityHasASphereWayOutsideGarageEP7CEntityf, bool, (CEntity* entity, float margin), (entity, margin));
+    DECL_THISCALL_SIMPLE(IsAnyOtherPedTouchingGarage, _ZN7CGarage27IsAnyOtherPedTouchingGarageEP4CPed, bool, (CPed* exceptPed), (exceptPed));
+    DECL_THISCALL_SIMPLE(BuildRotatedDoorMatrix, _ZN7CGarage22BuildRotatedDoorMatrixEP7CEntityf, void, (CEntity* door, float rotation), (door, rotation));
     DECL_THISCALL_SIMPLE(FindDoorsEntities, _ZN7CGarage17FindDoorsEntitiesEv, void);
-    DECL_THISCALL_HEAD(FindDoorsEntitiesSectorList, _ZN7CGarage27FindDoorsEntitiesSectorListER8CPtrListb, void, CPtrList& list, bool dummy)
-    DECL_THISCALL_TAIL(FindDoorsEntitiesSectorList, list, dummy)
+    DECL_THISCALL_SIMPLE(FindDoorsEntitiesSectorList, _ZN7CGarage27FindDoorsEntitiesSectorListER8CPtrListb, void, (CPtrList& list, bool dummy), (list, dummy));
     DECL_THISCALL_SIMPLE(PlayerArrestedOrDied, _ZN7CGarage20PlayerArrestedOrDiedEv, void);
-    DECL_THISCALL_HEAD(Does60SecondsNeedThisCarAtAll, _ZN7CGarage29Does60SecondsNeedThisCarAtAllEi, bool, i32 modelId)
-    DECL_THISCALL_TAIL(Does60SecondsNeedThisCarAtAll, modelId)
-    DECL_THISCALL_HEAD(Does60SecondsNeedThisCar, _ZN7CGarage24Does60SecondsNeedThisCarEi, bool, i32 modelId)
-    DECL_THISCALL_TAIL(Does60SecondsNeedThisCar, modelId)
-    DECL_THISCALL_HEAD(MarkThisCarAsCollectedFor60Seconds, _ZN7CGarage34MarkThisCarAsCollectedFor60SecondsEi, void, i32 modelId)
-    DECL_THISCALL_TAIL(MarkThisCarAsCollectedFor60Seconds, modelId)
+    DECL_THISCALL_SIMPLE(Does60SecondsNeedThisCarAtAll, _ZN7CGarage29Does60SecondsNeedThisCarAtAllEi, bool, (i32 modelId), (modelId));
+    DECL_THISCALL_SIMPLE(Does60SecondsNeedThisCar, _ZN7CGarage24Does60SecondsNeedThisCarEi, bool, (i32 modelId), (modelId));
+    DECL_THISCALL_SIMPLE(MarkThisCarAsCollectedFor60Seconds, _ZN7CGarage34MarkThisCarAsCollectedFor60SecondsEi, void, (i32 modelId), (modelId));
     DECL_THISCALL_SIMPLE(IsPlayerEntirelyInsideGarage, _ZN7CGarage28IsPlayerEntirelyInsideGarageEv, bool);
     DECL_THISCALL_SIMPLE(FindMaxNumStoredCarsForGarage, _ZN7CGarage29FindMaxNumStoredCarsForGarageEv, i32);
-    DECL_THISCALL_HEAD(IsPointInsideGarage, _ZN7CGarage19IsPointInsideGarageE7CVectorf, bool, CVector point, float margin)
-    DECL_THISCALL_TAIL(IsPointInsideGarage, point, margin)
+    DECL_THISCALL_SIMPLE(IsPointInsideGarage, _ZN7CGarage19IsPointInsideGarageE7CVectorf, bool, (CVector point, float margin), (point, margin));
     DECL_THISCALL_NAMED_HEAD(IsPointInsideGarage1, IsPointInsideGarage, _ZN7CGarage19IsPointInsideGarageE7CVector, bool, CVector point)
     DECL_THISCALL_TAIL(IsPointInsideGarage1, point)
 

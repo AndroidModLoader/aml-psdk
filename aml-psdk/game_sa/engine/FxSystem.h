@@ -43,16 +43,11 @@ DECL_CLASS(FxInfoManager_c)
     DECL_DTORCALL(FxInfoManager_c, _ZN15FxInfoManager_cD2Ev);
 
     // Member functions
-    DECL_THISCALL_HEAD(Load, BYBIT(_ZN15FxInfoManager_c4LoadEji, _ZN15FxInfoManager_c4LoadEyi), void, uptr fileId, i32 version)
-    DECL_THISCALL_TAIL(Load, fileId, version)
-    DECL_THISCALL_HEAD(AddFxInfo, _ZN15FxInfoManager_c9AddFxInfoEi, FxInfo_c*, i32 type)
-    DECL_THISCALL_TAIL(AddFxInfo, type)
-    DECL_THISCALL_HEAD(ProcessEmissionInfo, _ZN15FxInfoManager_c19ProcessEmissionInfoEfffhP14EmissionInfo_t, void, float st, float dt, float len, u8 useConst, EmissionInfo_t* emissionInfo)
-    DECL_THISCALL_TAIL(ProcessEmissionInfo, st, dt, len, useConst, emissionInfo)
-    DECL_THISCALL_HEAD(ProcessMovementInfo, _ZN15FxInfoManager_c19ProcessMovementInfoEffffhP14MovementInfo_t, void, float st, float pt, float dt, float len, u8 useConst, MovementInfo_t* movementInfo)
-    DECL_THISCALL_TAIL(ProcessMovementInfo, st, pt, dt, len, useConst, movementInfo)
-    DECL_THISCALL_HEAD(ProcessRenderInfo, _ZN15FxInfoManager_c17ProcessRenderInfoEffffhP12RenderInfo_t, void, float st, float pt, float dt, float len, u8 useConst, RenderInfo_t* renderInfo)
-    DECL_THISCALL_TAIL(ProcessRenderInfo, st, pt, dt, len, useConst, renderInfo)
+    DECL_THISCALL_SIMPLE(Load, BYBIT(_ZN15FxInfoManager_c4LoadEji, _ZN15FxInfoManager_c4LoadEyi), void, (uptr fileId, i32 version), (fileId, version));
+    DECL_THISCALL_SIMPLE(AddFxInfo, _ZN15FxInfoManager_c9AddFxInfoEi, FxInfo_c*, (i32 type), (type));
+    DECL_THISCALL_SIMPLE(ProcessEmissionInfo, _ZN15FxInfoManager_c19ProcessEmissionInfoEfffhP14EmissionInfo_t, void, (float st, float dt, float len, u8 useConst, EmissionInfo_t* emissionInfo), (st, dt, len, useConst, emissionInfo));
+    DECL_THISCALL_SIMPLE(ProcessMovementInfo, _ZN15FxInfoManager_c19ProcessMovementInfoEffffhP14MovementInfo_t, void, (float st, float pt, float dt, float len, u8 useConst, MovementInfo_t* movementInfo), (st, pt, dt, len, useConst, movementInfo));
+    DECL_THISCALL_SIMPLE(ProcessRenderInfo, _ZN15FxInfoManager_c17ProcessRenderInfoEffffhP12RenderInfo_t, void, (float st, float pt, float dt, float len, u8 useConst, RenderInfo_t* renderInfo), (st, pt, dt, len, useConst, renderInfo));
 
     // Member values
     i32 m_numFxInfos;
@@ -76,8 +71,7 @@ DECL_CLASS_VTABLE(FxPrimBP_c)
     virtual u8 FreePrtFromPrim(FxSystem_c* arg1) = 0;
 
     // Member functions
-    DECL_THISCALL_HEAD(GetRWMatrix, _ZN10FxPrimBP_c11GetRWMatrixEP11RwMatrixTag, void, RwMatrix* mat)
-    DECL_THISCALL_TAIL(GetRWMatrix, mat)
+    DECL_THISCALL_SIMPLE(GetRWMatrix, _ZN10FxPrimBP_c11GetRWMatrixEP11RwMatrixTag, void, (RwMatrix* mat), (mat));
 
     // Member values
     i8 m_type;
@@ -108,8 +102,7 @@ DECL_CLASS_VTABLE(FxPrim_c)
     virtual void AddParticle(RwMatrix* arg1, RwV3d* arg2, float arg3, FxPrtMult_c* arg4, float arg5, float arg6, u8 arg7) = 0;
 
     // Member functions
-    DECL_THISCALL_HEAD(Enable, _ZN8FxPrim_c6EnableEh, void, u8 on)
-    DECL_THISCALL_TAIL(Enable, on)
+    DECL_THISCALL_SIMPLE(Enable, _ZN8FxPrim_c6EnableEh, void, (u8 on), (on));
 
     // Member values
     FxPrimBP_c* m_bpPtr;
@@ -124,18 +117,13 @@ DECL_CLASS_BASED(FxSystemBP_c, ListItem_c)
     DECL_CTORCALL(FxSystemBP_c, _ZN12FxSystemBP_cC2Ev);
 
     // Member functions
-    DECL_THISCALL_HEAD(Load, BYBIT(_ZN12FxSystemBP_c4LoadEPcji, _ZN12FxSystemBP_c4LoadEPcyi), u8, char* filename, uptr fileId, i32 version)
-    DECL_THISCALL_TAIL(Load, filename, fileId, version)
+    DECL_THISCALL_SIMPLE(Load, BYBIT(_ZN12FxSystemBP_c4LoadEPcji, _ZN12FxSystemBP_c4LoadEPcyi), u8, (char* filename, uptr fileId, i32 version), (filename, fileId, version));
     DECL_THISCALL_SIMPLE(Unload, _ZN12FxSystemBP_c6UnloadEv, void);
-    DECL_THISCALL_HEAD(Update, _ZN12FxSystemBP_c6UpdateEf, i32, float deltaTime)
-    DECL_THISCALL_TAIL(Update, deltaTime)
-    DECL_THISCALL_HEAD(Render, _ZN12FxSystemBP_c6RenderEP8RwCamerafh, void, RwCamera* camPtr, float brightness, u8 doHeatHaze)
-    DECL_THISCALL_TAIL(Render, camPtr, brightness, doHeatHaze)
-    DECL_THISCALL_HEAD(FreePrtFromSystem, _ZN12FxSystemBP_c17FreePrtFromSystemEP10FxSystem_c, u8, FxSystem_c* pFxSys)
-    DECL_THISCALL_TAIL(FreePrtFromSystem, pFxSys)
+    DECL_THISCALL_SIMPLE(Update, _ZN12FxSystemBP_c6UpdateEf, i32, (float deltaTime), (deltaTime));
+    DECL_THISCALL_SIMPLE(Render, _ZN12FxSystemBP_c6RenderEP8RwCamerafh, void, (RwCamera* camPtr, float brightness, u8 doHeatHaze), (camPtr, brightness, doHeatHaze));
+    DECL_THISCALL_SIMPLE(FreePrtFromSystem, _ZN12FxSystemBP_c17FreePrtFromSystemEP10FxSystem_c, u8, (FxSystem_c* pFxSys), (pFxSys));
     DECL_THISCALL_SIMPLE(GetBoundingSphere, _ZN12FxSystemBP_c17GetBoundingSphereEv, FxSphere_c*);
-    DECL_THISCALL_HEAD(SetBoundingSphere, _ZN12FxSystemBP_c17SetBoundingSphereEP5RwV3df, void, RwV3d* center, float radius)
-    DECL_THISCALL_TAIL(SetBoundingSphere, center, radius)
+    DECL_THISCALL_SIMPLE(SetBoundingSphere, _ZN12FxSystemBP_c17SetBoundingSphereEP5RwV3df, void, (RwV3d* center, float radius), (center, radius));
 
     // Member values
     u32 m_hashName;
@@ -170,8 +158,7 @@ DECL_CLASS_BASED(FxSystem_c, ListItem_c)
     DECL_THISCALL_SIMPLE(GetPlayStatus, _ZN10FxSystem_c13GetPlayStatusEv, int);
     DECL_THISCALL_SIMPLE(ResetBoundingSphere, _ZN10FxSystem_c19ResetBoundingSphereEv, void);
     
-    DECL_THISCALL_HEAD(AttachToBone, _ZN10FxSystem_c12AttachToBoneEP7CEntityi, void, CEntity *pEntity, i32 boneTag)
-    DECL_THISCALL_TAIL(AttachToBone, pEntity, boneTag)
+    DECL_THISCALL_SIMPLE(AttachToBone, _ZN10FxSystem_c12AttachToBoneEP7CEntityi, void, (CEntity *pEntity, i32 boneTag), (pEntity, boneTag));
     
     DECL_THISCALL_NAMED_HEAD(AddParticle1, AddParticle, _ZN10FxSystem_c11AddParticleEP5RwV3dS1_fP11FxPrtMult_cfffh, void, RwV3d *pos, RwV3d *vel, float timeSince, FxPrtMult_c *fxMults, float zRot, float lightMult, float lightMultLimit, u8 createLocal)
     DECL_THISCALL_TAIL(AddParticle1, pos, vel, timeSince, fxMults, zRot, lightMult, lightMultLimit, createLocal)
@@ -179,65 +166,45 @@ DECL_CLASS_BASED(FxSystem_c, ListItem_c)
     DECL_THISCALL_NAMED_HEAD(AddParticle2, AddParticle, _ZN10FxSystem_c11AddParticleEP11RwMatrixTagP5RwV3dfP11FxPrtMult_cfffh, void, RwMatrix *mat, RwV3d *vel, float timeSince, FxPrtMult_c *fxMults, float zRot, float lightMult, float lightMultLimit, u8 createLocal)
     DECL_THISCALL_TAIL(AddParticle2, mat, vel, timeSince, fxMults, zRot, lightMult, lightMultLimit, createLocal)
     
-    DECL_THISCALL_HEAD(EnablePrim, _ZN10FxSystem_c10EnablePrimEih, void, i32 primId, u8 on)
-    DECL_THISCALL_TAIL(EnablePrim, primId, on)
+    DECL_THISCALL_SIMPLE(EnablePrim, _ZN10FxSystem_c10EnablePrimEih, void, (i32 primId, u8 on), (primId, on));
     
-    DECL_THISCALL_HEAD(SetMatrix, _ZN10FxSystem_c9SetMatrixEP11RwMatrixTag, void, RwMatrix *mat)
-    DECL_THISCALL_TAIL(SetMatrix, mat)
+    DECL_THISCALL_SIMPLE(SetMatrix, _ZN10FxSystem_c9SetMatrixEP11RwMatrixTag, void, (RwMatrix *mat), (mat));
     
-    DECL_THISCALL_HEAD(SetOffsetPos, _ZN10FxSystem_c12SetOffsetPosEP5RwV3d, void, RwV3d *pos)
-    DECL_THISCALL_TAIL(SetOffsetPos, pos)
+    DECL_THISCALL_SIMPLE(SetOffsetPos, _ZN10FxSystem_c12SetOffsetPosEP5RwV3d, void, (RwV3d *pos), (pos));
     
-    DECL_THISCALL_HEAD(AddOffsetPos, _ZN10FxSystem_c12AddOffsetPosEP5RwV3d, void, RwV3d *pos)
-    DECL_THISCALL_TAIL(AddOffsetPos, pos)
+    DECL_THISCALL_SIMPLE(AddOffsetPos, _ZN10FxSystem_c12AddOffsetPosEP5RwV3d, void, (RwV3d *pos), (pos));
     
-    DECL_THISCALL_HEAD(SetConstTime, _ZN10FxSystem_c12SetConstTimeEhf, void, u8 on, float time)
-    DECL_THISCALL_TAIL(SetConstTime, on, time)
+    DECL_THISCALL_SIMPLE(SetConstTime, _ZN10FxSystem_c12SetConstTimeEhf, void, (u8 on, float time), (on, time));
     
-    DECL_THISCALL_HEAD(SetRateMult, _ZN10FxSystem_c11SetRateMultEf, void, float rateMult)
-    DECL_THISCALL_TAIL(SetRateMult, rateMult)
+    DECL_THISCALL_SIMPLE(SetRateMult, _ZN10FxSystem_c11SetRateMultEf, void, (float rateMult), (rateMult));
     
-    DECL_THISCALL_HEAD(SetTimeMult, _ZN10FxSystem_c11SetTimeMultEf, void, float timeMult)
-    DECL_THISCALL_TAIL(SetTimeMult, timeMult)
+    DECL_THISCALL_SIMPLE(SetTimeMult, _ZN10FxSystem_c11SetTimeMultEf, void, (float timeMult), (timeMult));
     
-    DECL_THISCALL_HEAD(SetVelAdd, _ZN10FxSystem_c9SetVelAddEP5RwV3d, void, RwV3d *vel)
-    DECL_THISCALL_TAIL(SetVelAdd, vel)
+    DECL_THISCALL_SIMPLE(SetVelAdd, _ZN10FxSystem_c9SetVelAddEP5RwV3d, void, (RwV3d *vel), (vel));
     
-    DECL_THISCALL_HEAD(Init, _ZN10FxSystem_c4InitEP12FxSystemBP_cP11RwMatrixTagS3_, u8, FxSystemBP_c *fxSysBPPtr, RwMatrix *offsetMat, RwMatrix *parentMat)
-    DECL_THISCALL_TAIL(Init, fxSysBPPtr, offsetMat, parentMat)
+    DECL_THISCALL_SIMPLE(Init, _ZN10FxSystem_c4InitEP12FxSystemBP_cP11RwMatrixTagS3_, u8, (FxSystemBP_c *fxSysBPPtr, RwMatrix *offsetMat, RwMatrix *parentMat), (fxSysBPPtr, offsetMat, parentMat));
     
-    DECL_THISCALL_HEAD(GetBoundingSphereWld, _ZN10FxSystem_c20GetBoundingSphereWldEP10FxSphere_c, u8, FxSphere_c *bSphere)
-    DECL_THISCALL_TAIL(GetBoundingSphereWld, bSphere)
+    DECL_THISCALL_SIMPLE(GetBoundingSphereWld, _ZN10FxSystem_c20GetBoundingSphereWldEP10FxSphere_c, u8, (FxSphere_c *bSphere), (bSphere));
     
-    DECL_THISCALL_HEAD(Update, _ZN10FxSystem_c6UpdateEP8RwCameraf, u8, RwCamera *camPtr, float deltaTime)
-    DECL_THISCALL_TAIL(Update, camPtr, deltaTime)
+    DECL_THISCALL_SIMPLE(Update, _ZN10FxSystem_c6UpdateEP8RwCameraf, u8, (RwCamera *camPtr, float deltaTime), (camPtr, deltaTime));
     
-    DECL_THISCALL_HEAD(GetCompositeMatrix, _ZN10FxSystem_c18GetCompositeMatrixEP11RwMatrixTag, void, RwMatrix *compMat)
-    DECL_THISCALL_TAIL(GetCompositeMatrix, compMat)
+    DECL_THISCALL_SIMPLE(GetCompositeMatrix, _ZN10FxSystem_c18GetCompositeMatrixEP11RwMatrixTag, void, (RwMatrix *compMat), (compMat));
     
-    DECL_THISCALL_HEAD(DoFxAudio, _ZN10FxSystem_c9DoFxAudioE7CVector, void, CVector fxPos)
-    DECL_THISCALL_TAIL(DoFxAudio, fxPos)
+    DECL_THISCALL_SIMPLE(DoFxAudio, _ZN10FxSystem_c9DoFxAudioE7CVector, void, (CVector fxPos), (fxPos));
     
-    DECL_THISCALL_HEAD(SetLocalParticles, _ZN10FxSystem_c17SetLocalParticlesEh, void, u8 on)
-    DECL_THISCALL_TAIL(SetLocalParticles, on)
+    DECL_THISCALL_SIMPLE(SetLocalParticles, _ZN10FxSystem_c17SetLocalParticlesEh, void, (u8 on), (on));
     
-    DECL_THISCALL_HEAD(ForAllParticles, _ZN10FxSystem_c15ForAllParticlesEPFvP10Particle_ciPPvES2_, i32, particleCB cback, void *userPtr)
-    DECL_THISCALL_TAIL(ForAllParticles, cback, userPtr)
+    DECL_THISCALL_SIMPLE(ForAllParticles, _ZN10FxSystem_c15ForAllParticlesEPFvP10Particle_ciPPvES2_, i32, (particleCB cback, void *userPtr), (cback, userPtr));
     
-    DECL_THISCALL_HEAD(GetBoundingBox, _ZN10FxSystem_c14GetBoundingBoxEP7FxBox_c, void, FxBox_c *bBox)
-    DECL_THISCALL_TAIL(GetBoundingBox, bBox)
+    DECL_THISCALL_SIMPLE(GetBoundingBox, _ZN10FxSystem_c14GetBoundingBoxEP7FxBox_c, void, (FxBox_c *bBox), (bBox));
     
-    DECL_THISCALL_HEAD(GetBoundingSphereLcl, _ZN10FxSystem_c20GetBoundingSphereLclEP10FxSphere_c, u8, FxSphere_c *bSphere)
-    DECL_THISCALL_TAIL(GetBoundingSphereLcl, bSphere)
+    DECL_THISCALL_SIMPLE(GetBoundingSphereLcl, _ZN10FxSystem_c20GetBoundingSphereLclEP10FxSphere_c, u8, (FxSphere_c *bSphere), (bSphere));
     
-    DECL_THISCALL_HEAD(SetBoundingSphere, _ZN10FxSystem_c17SetBoundingSphereEP10FxSphere_c, void, FxSphere_c *bSphere)
-    DECL_THISCALL_TAIL(SetBoundingSphere, bSphere)
+    DECL_THISCALL_SIMPLE(SetBoundingSphere, _ZN10FxSystem_c17SetBoundingSphereEP10FxSphere_c, void, (FxSphere_c *bSphere), (bSphere));
     
-    DECL_THISCALL_HEAD(SetZTestEnable, _ZN10FxSystem_c14SetZTestEnableEh, void, u8 on)
-    DECL_THISCALL_TAIL(SetZTestEnable, on)
+    DECL_THISCALL_SIMPLE(SetZTestEnable, _ZN10FxSystem_c14SetZTestEnableEh, void, (u8 on), (on));
     
-    DECL_THISCALL_HEAD(SetMustCreatePrts, _ZN10FxSystem_c17SetMustCreatePrtsEh, void, u8 on)
-    DECL_THISCALL_TAIL(SetMustCreatePrts, on)
+    DECL_THISCALL_SIMPLE(SetMustCreatePrts, _ZN10FxSystem_c17SetMustCreatePrtsEh, void, (u8 on), (on));
 
     // Helper functions
     inline CAEFireAudioEntity* GetFireAudio() { return &m_fireAudio; }

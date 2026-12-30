@@ -23,6 +23,15 @@ Android Clang builds resolve the function pointers kept by the linker at startup
 
 For custom linker scripts or mods that export SDK function pointers to other libraries, add `-DPSDK_LEGACY_BINDINGS` to all translation units to use the previous lookup behavior. Both modes read PLT-backed globals through the game's live slots.
 
+# Member functions
+
+Use `DECL_THISCALL_SIMPLE` with the parameter declarations in one pair of parentheses and the arguments in another. The wrapper supplies `this` automatically. Omit both lists for methods without arguments.
+
+```cpp
+DECL_THISCALL_SIMPLE(Clear, _ZN11CPlayerInfo5ClearEv, void);
+DECL_THISCALL_SIMPLE(BlowUpRCBuggy, _ZN11CPlayerInfo13BlowUpRCBuggyEb, void, (bool blowUp), (blowUp));
+```
+
 # Screen dimensions and render queue
 
 Include your game's `engine/RsGlobal.h` before `<aml-psdk/renderware/RenderQueue.h>`. Use `RsGlobal.maximumWidth` and `RsGlobal.maximumHeight` for the HUD in both games. SA also calls these fields `screenWidth` and `screenHeight`. VC's separate `width` and `height` can stay unchanged after a resize.

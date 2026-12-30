@@ -43,12 +43,10 @@ DECL_CLASS_BASED(CBoat, CVehicle)
     // Member functions
     DECL_THISCALL_SIMPLE(SetupModelNodes, _ZN5CBoat15SetupModelNodesEv, void);
     DECL_THISCALL_SIMPLE(DisplayHandlingData, _ZN5CBoat19DisplayHandlingDataEv, void);
-    DECL_THISCALL_HEAD(ModifyHandlingValue, _ZN5CBoat19ModifyHandlingValueERKb, void, bool const& arg0)
-    DECL_THISCALL_TAIL(ModifyHandlingValue, arg0)
+    DECL_THISCALL_SIMPLE(ModifyHandlingValue, _ZN5CBoat19ModifyHandlingValueERKb, void, (bool const& arg0), (arg0));
     DECL_THISCALL_SIMPLE(DebugCode, _ZN5CBoat9DebugCodeEv, void);
     DECL_THISCALL_SIMPLE(PruneWakeTrail, _ZN5CBoat14PruneWakeTrailEv, void);
-    DECL_THISCALL_HEAD(AddWakePoint, _ZN5CBoat12AddWakePointE7CVector, void, CVector posn)
-    DECL_THISCALL_TAIL(AddWakePoint, posn)
+    DECL_THISCALL_SIMPLE(AddWakePoint, _ZN5CBoat12AddWakePointE7CVector, void, (CVector posn), (posn));
 
     // Member values
     float              m_fMovingHiRotation; // works as counter also

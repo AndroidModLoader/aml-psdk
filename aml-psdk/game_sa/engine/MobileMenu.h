@@ -46,17 +46,13 @@ DECL_CLASS(MobileMenu)
     DECL_THISCALL_SIMPLE(InitForNag, _ZN10MobileMenu10InitForNagEv, void);
     DECL_THISCALL_SIMPLE(InitGameVars, _ZN10MobileMenu12InitGameVarsEv, void);
 
-    DECL_THISCALL_HEAD(UpdateDownload, _ZN10MobileMenu14UpdateDownloadEib, void, int percent, bool done)
-    DECL_THISCALL_TAIL(UpdateDownload, percent, done)
+    DECL_THISCALL_SIMPLE(UpdateDownload, _ZN10MobileMenu14UpdateDownloadEib, void, (int percent, bool done), (percent, done));
 
-    DECL_THISCALL_HEAD(AddScreen, _ZN10MobileMenu9AddScreenEP10MenuScreenb, void, MenuScreen *toAdd, bool immediate)
-    DECL_THISCALL_TAIL(AddScreen, toAdd, immediate)
+    DECL_THISCALL_SIMPLE(AddScreen, _ZN10MobileMenu9AddScreenEP10MenuScreenb, void, (MenuScreen *toAdd, bool immediate), (toAdd, immediate));
 
-    DECL_THISCALL_HEAD(RemoveTopScreen, _ZN10MobileMenu15RemoveTopScreenEbb, void, bool immediate, bool dontExit)
-    DECL_THISCALL_TAIL(RemoveTopScreen, immediate, dontExit)
+    DECL_THISCALL_SIMPLE(RemoveTopScreen, _ZN10MobileMenu15RemoveTopScreenEbb, void, (bool immediate, bool dontExit), (immediate, dontExit));
 
-    DECL_THISCALL_HEAD(ClampBGCoords, _ZN10MobileMenu13ClampBGCoordsER9CVector2D, void, CVector2D &toClamp)
-    DECL_THISCALL_TAIL(ClampBGCoords, toClamp)
+    DECL_THISCALL_SIMPLE(ClampBGCoords, _ZN10MobileMenu13ClampBGCoordsER9CVector2D, void, (CVector2D &toClamp), (toClamp));
 
     // Helper functions
     static inline void DrawQuad(CVector2D ul, CVector2D lr, CRGBA *col)

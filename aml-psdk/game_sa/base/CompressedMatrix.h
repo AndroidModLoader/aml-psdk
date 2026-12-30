@@ -7,10 +7,8 @@ struct CMatrix;
 
 DECL_CLASS(CCompressedMatrixNotAligned)
     // Member functions
-    DECL_THISCALL_HEAD(DecompressIntoFullMatrix, _ZN27CCompressedMatrixNotAligned24DecompressIntoFullMatrixER7CMatrix, void, CMatrix& matrix)
-    DECL_THISCALL_TAIL(DecompressIntoFullMatrix, matrix)
-    DECL_THISCALL_HEAD(CompressFromFullMatrix, _ZN27CCompressedMatrixNotAligned22CompressFromFullMatrixER7CMatrix, void, CMatrix& matrix)
-    DECL_THISCALL_TAIL(CompressFromFullMatrix, matrix)
+    DECL_THISCALL_SIMPLE(DecompressIntoFullMatrix, _ZN27CCompressedMatrixNotAligned24DecompressIntoFullMatrixER7CMatrix, void, (CMatrix& matrix), (matrix));
+    DECL_THISCALL_SIMPLE(CompressFromFullMatrix, _ZN27CCompressedMatrixNotAligned22CompressFromFullMatrixER7CMatrix, void, (CMatrix& matrix), (matrix));
 
     // Member values
     float CoorX;

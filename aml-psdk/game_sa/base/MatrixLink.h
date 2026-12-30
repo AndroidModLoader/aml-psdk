@@ -7,8 +7,7 @@ struct CPlaceable;
 
 DECL_CLASS(CMatrixLink)
     // Member functions
-    DECL_THISCALL_HEAD(Insert, _ZN11CMatrixLink6InsertEPS_, void, CMatrixLink* link)
-    DECL_THISCALL_TAIL(Insert, link)
+    DECL_THISCALL_SIMPLE(Insert, _ZN11CMatrixLink6InsertEPS_, void, (CMatrixLink* link), (link));
     DECL_THISCALL_SIMPLE(Remove, _ZN11CMatrixLink6RemoveEv, void);
 
     inline CMatrixLink* GetPrevious() const { return m_pPrev; }
@@ -29,17 +28,13 @@ DECL_CLASS(CMatrixLinkList)
 
     // Member functions
     // Call Shutdown before destroying an initialised list.
-    DECL_THISCALL_HEAD(Init, _ZN15CMatrixLinkList4InitEi, void, i32 numMatrices)
-    DECL_THISCALL_TAIL(Init, numMatrices)
+    DECL_THISCALL_SIMPLE(Init, _ZN15CMatrixLinkList4InitEi, void, (i32 numMatrices), (numMatrices));
     DECL_THISCALL_SIMPLE(Shutdown, _ZN15CMatrixLinkList8ShutdownEv, void);
     DECL_THISCALL_SIMPLE(AddToList1, _ZN15CMatrixLinkList10AddToList1Ev, CMatrixLink*);
     DECL_THISCALL_SIMPLE(AddToList2, _ZN15CMatrixLinkList10AddToList2Ev, CMatrixLink*);
-    DECL_THISCALL_HEAD(MoveToFreeList, _ZN15CMatrixLinkList14MoveToFreeListEP11CMatrixLink, void, CMatrixLink* link)
-    DECL_THISCALL_TAIL(MoveToFreeList, link)
-    DECL_THISCALL_HEAD(MoveToList1, _ZN15CMatrixLinkList11MoveToList1EP11CMatrixLink, void, CMatrixLink* link)
-    DECL_THISCALL_TAIL(MoveToList1, link)
-    DECL_THISCALL_HEAD(MoveToList2, _ZN15CMatrixLinkList11MoveToList2EP11CMatrixLink, void, CMatrixLink* link)
-    DECL_THISCALL_TAIL(MoveToList2, link)
+    DECL_THISCALL_SIMPLE(MoveToFreeList, _ZN15CMatrixLinkList14MoveToFreeListEP11CMatrixLink, void, (CMatrixLink* link), (link));
+    DECL_THISCALL_SIMPLE(MoveToList1, _ZN15CMatrixLinkList11MoveToList1EP11CMatrixLink, void, (CMatrixLink* link), (link));
+    DECL_THISCALL_SIMPLE(MoveToList2, _ZN15CMatrixLinkList11MoveToList2EP11CMatrixLink, void, (CMatrixLink* link), (link));
     DECL_THISCALL_SIMPLE(GetNumFree, _ZN15CMatrixLinkList10GetNumFreeEv, i32);
     DECL_THISCALL_SIMPLE(GetNumUsed1, _ZN15CMatrixLinkList11GetNumUsed1Ev, i32);
     DECL_THISCALL_SIMPLE(GetNumUsed2, _ZN15CMatrixLinkList11GetNumUsed2Ev, i32);

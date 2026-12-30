@@ -17,8 +17,7 @@ enum e3dMarkerType : u16
 
 DECL_CLASS(C3dMarker)
     // Member functions
-    DECL_THISCALL_HEAD(AddMarker, _ZN9C3dMarker9AddMarkerEjtfhhhhtfs, bool, u32 id, u16 type, float size, u8 red, u8 green, u8 blue, u8 alpha, u16 pulsePeriod, float pulseFraction, i16 rotateRate)
-    DECL_THISCALL_TAIL(AddMarker, id, type, size, red, green, blue, alpha, pulsePeriod, pulseFraction, rotateRate)
+    DECL_THISCALL_SIMPLE(AddMarker, _ZN9C3dMarker9AddMarkerEjtfhhhhtfs, bool, (u32 id, u16 type, float size, u8 red, u8 green, u8 blue, u8 alpha, u16 pulsePeriod, float pulseFraction, i16 rotateRate), (id, type, size, red, green, blue, alpha, pulsePeriod, pulseFraction, rotateRate));
     DECL_THISCALL_SIMPLE(DeleteMarkerObject, _ZN9C3dMarker18DeleteMarkerObjectEv, void);
     DECL_THISCALL_SIMPLE(Render, _ZN9C3dMarker6RenderEv, void);
 

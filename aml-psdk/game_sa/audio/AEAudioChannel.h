@@ -27,20 +27,14 @@ DECL_CLASS_VTABLE(CAEAudioChannel)
 
     // Member functions
     DECL_THISCALL_SIMPLE(IsBufferPlaying, _ZN15CAEAudioChannel15IsBufferPlayingEv, u8);
-    DECL_THISCALL_HEAD(SetVolume, _ZN15CAEAudioChannel9SetVolumeEf, void, float fVolume)
-    DECL_THISCALL_TAIL(SetVolume, fVolume)
+    DECL_THISCALL_SIMPLE(SetVolume, _ZN15CAEAudioChannel9SetVolumeEf, void, (float fVolume), (fVolume));
     DECL_THISCALL_SIMPLE(GetVolume, _ZN15CAEAudioChannel9GetVolumeEv, float);
-    DECL_THISCALL_HEAD(SetPosition, _ZN15CAEAudioChannel11SetPositionEP7CVector, void, CVector* pPosition)
-    DECL_THISCALL_TAIL(SetPosition, pPosition)
-    DECL_THISCALL_HEAD(SetFrequency, _ZN15CAEAudioChannel12SetFrequencyEj, void, u32 frequency)
-    DECL_THISCALL_TAIL(SetFrequency, frequency)
-    DECL_THISCALL_HEAD(SetOriginalFrequency, _ZN15CAEAudioChannel20SetOriginalFrequencyEj, void, u32 frequency)
-    DECL_THISCALL_TAIL(SetOriginalFrequency, frequency)
+    DECL_THISCALL_SIMPLE(SetPosition, _ZN15CAEAudioChannel11SetPositionEP7CVector, void, (CVector* pPosition), (pPosition));
+    DECL_THISCALL_SIMPLE(SetFrequency, _ZN15CAEAudioChannel12SetFrequencyEj, void, (u32 frequency), (frequency));
+    DECL_THISCALL_SIMPLE(SetOriginalFrequency, _ZN15CAEAudioChannel20SetOriginalFrequencyEj, void, (u32 frequency), (frequency));
     DECL_THISCALL_SIMPLE(UpdateStatus, _ZN15CAEAudioChannel12UpdateStatusEv, void);
-    DECL_THISCALL_HEAD(ConvertFromBytesToMS, _ZN15CAEAudioChannel20ConvertFromBytesToMSEj, i16, u32 dwBytes)
-    DECL_THISCALL_TAIL(ConvertFromBytesToMS, dwBytes)
-    DECL_THISCALL_HEAD(ConvertFromMsToBytes, _ZN15CAEAudioChannel20ConvertFromMsToBytesEj, i32, u32 dwMs)
-    DECL_THISCALL_TAIL(ConvertFromMsToBytes, dwMs)
+    DECL_THISCALL_SIMPLE(ConvertFromBytesToMS, _ZN15CAEAudioChannel20ConvertFromBytesToMSEj, i16, (u32 dwBytes), (dwBytes));
+    DECL_THISCALL_SIMPLE(ConvertFromMsToBytes, _ZN15CAEAudioChannel20ConvertFromMsToBytesEj, i32, (u32 dwMs), (dwMs));
     DECL_THISCALL_SIMPLE(GetCurrentPlaybackPosition, _ZN15CAEAudioChannel26GetCurrentPlaybackPositionEv, u32);
 
     // Member values
@@ -82,10 +76,8 @@ DECL_CLASS_BASED(CAEStaticChannel, CAEAudioChannel)
     DECL_DTORCALL_VIRTUAL(CAEStaticChannel, _ZN16CAEStaticChannelD2Ev, _ZN16CAEStaticChannel, _ZTV16CAEStaticChannel);
 
     // Member functions
-    DECL_THISCALL_HEAD(SetAudioData, _ZN16CAEStaticChannel12SetAudioDataEPvjtsst, u8, void* buffer, u32 numBytes, u16 SoundID, i16 BankSlotID, i16 loopStartOffset, u16 SampleRate)
-    DECL_THISCALL_TAIL(SetAudioData, buffer, numBytes, SoundID, BankSlotID, loopStartOffset, SampleRate)
-    DECL_THISCALL_HEAD(SetAudioBuffer, _ZN16CAEStaticChannel14SetAudioBufferEP9OALBuffertsst, u8, OALBuffer* buffer, u16 SoundID, i16 BankSlotID, i16 loopStartOffset, u16 SampleRate)
-    DECL_THISCALL_TAIL(SetAudioBuffer, buffer, SoundID, BankSlotID, loopStartOffset, SampleRate)
+    DECL_THISCALL_SIMPLE(SetAudioData, _ZN16CAEStaticChannel12SetAudioDataEPvjtsst, u8, (void* buffer, u32 numBytes, u16 SoundID, i16 BankSlotID, i16 loopStartOffset, u16 SampleRate), (buffer, numBytes, SoundID, BankSlotID, loopStartOffset, SampleRate));
+    DECL_THISCALL_SIMPLE(SetAudioBuffer, _ZN16CAEStaticChannel14SetAudioBufferEP9OALBuffertsst, u8, (OALBuffer* buffer, u16 SoundID, i16 BankSlotID, i16 loopStartOffset, u16 SampleRate), (buffer, SoundID, BankSlotID, loopStartOffset, SampleRate));
 
     // Member values
     u8 m_bNeedData;
@@ -131,15 +123,11 @@ DECL_CLASS_BASED(CAEStreamingChannel, CAEAudioChannel)
     DECL_THISCALL_SIMPLE(GetPlayingTrackID, _ZN19CAEStreamingChannel17GetPlayingTrackIDEv, int);
     DECL_THISCALL_SIMPLE(Pause, _ZN19CAEStreamingChannel5PauseEv, void);
     DECL_THISCALL_SIMPLE(Initialise, _ZN19CAEStreamingChannel10InitialiseEv, bool);
-    DECL_THISCALL_HEAD(PrepareStream, _ZN19CAEStreamingChannel13PrepareStreamEP19CAEStreamingDecoderab, int, CAEStreamingDecoder* stream, i8 SoundFlags, bool bNeedStop)
-    DECL_THISCALL_TAIL(PrepareStream, stream, SoundFlags, bNeedStop)
-    DECL_THISCALL_HEAD(SetNextStream, _ZN19CAEStreamingChannel13SetNextStreamEP19CAEStreamingDecoder, int, CAEStreamingDecoder* stream)
-    DECL_THISCALL_TAIL(SetNextStream, stream)
+    DECL_THISCALL_SIMPLE(PrepareStream, _ZN19CAEStreamingChannel13PrepareStreamEP19CAEStreamingDecoderab, int, (CAEStreamingDecoder* stream, i8 SoundFlags, bool bNeedStop), (stream, SoundFlags, bNeedStop));
+    DECL_THISCALL_SIMPLE(SetNextStream, _ZN19CAEStreamingChannel13SetNextStreamEP19CAEStreamingDecoder, int, (CAEStreamingDecoder* stream), (stream));
     DECL_THISCALL_SIMPLE(SetReady, _ZN19CAEStreamingChannel8SetReadyEv, void);
-    DECL_THISCALL_HEAD(SetBassEQ, _ZN19CAEStreamingChannel9SetBassEQEaf, void, i8 mode, float fScalingFactor)
-    DECL_THISCALL_TAIL(SetBassEQ, mode, fScalingFactor)
-    DECL_THISCALL_HEAD(FillBuffer, _ZN19CAEStreamingChannel10FillBufferEPvm, long unsigned int, void* pBuf, long unsigned int dwSize)
-    DECL_THISCALL_TAIL(FillBuffer, pBuf, dwSize)
+    DECL_THISCALL_SIMPLE(SetBassEQ, _ZN19CAEStreamingChannel9SetBassEQEaf, void, (i8 mode, float fScalingFactor), (mode, fScalingFactor));
+    DECL_THISCALL_SIMPLE(FillBuffer, _ZN19CAEStreamingChannel10FillBufferEPvm, long unsigned int, (void* pBuf, long unsigned int dwSize), (pBuf, dwSize));
     DECL_THISCALL_SIMPLE(InitialiseSilence, _ZN19CAEStreamingChannel17InitialiseSilenceEv, void);
 
     DECL_VIRTUALCALL_HEAD(CAEStreamingChannel, Stop, _ZTV19CAEStreamingChannel, 8, void)

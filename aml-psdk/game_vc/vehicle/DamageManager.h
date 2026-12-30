@@ -76,39 +76,24 @@ DECL_CLASS(CDamageManager)
     CDamageManager() : m_fWheelDamageEffect(0.5f), m_nEngineStatus(0), m_anWheelStatus{}, m_anDoorStatus{}, m_nLightStatus(0), m_nPanelStatus(0) {}
 
     // Member functions
-    DECL_THISCALL_HEAD(ApplyDamage, _ZN14CDamageManager11ApplyDamageE10tComponentff, bool, tComponent component, float intensity, float unused)
-    DECL_THISCALL_TAIL(ApplyDamage, component, intensity, unused)
+    DECL_THISCALL_SIMPLE(ApplyDamage, _ZN14CDamageManager11ApplyDamageE10tComponentff, bool, (tComponent component, float intensity, float unused), (component, intensity, unused));
     DECL_THISCALL_SIMPLE(FuckCarCompletely, _ZN14CDamageManager17FuckCarCompletelyEv, void);
-    DECL_THISCALL_HEAD(GetComponentGroup, _ZN14CDamageManager17GetComponentGroupE10tComponentP15tComponentGroupPh, bool, tComponent component, tComponentGroup* group, u8* damageComponent)
-    DECL_THISCALL_TAIL(GetComponentGroup, component, group, damageComponent)
+    DECL_THISCALL_SIMPLE(GetComponentGroup, _ZN14CDamageManager17GetComponentGroupE10tComponentP15tComponentGroupPh, bool, (tComponent component, tComponentGroup* group, u8* damageComponent), (component, group, damageComponent));
     DECL_THISCALL_SIMPLE(ResetDamageStatus, _ZN14CDamageManager17ResetDamageStatusEv, void);
     DECL_THISCALL_SIMPLE(GetEngineStatus, _ZN14CDamageManager15GetEngineStatusEv, u32);
-    DECL_THISCALL_HEAD(SetEngineStatus, _ZN14CDamageManager15SetEngineStatusEj, void, u32 status)
-    DECL_THISCALL_TAIL(SetEngineStatus, status)
-    DECL_THISCALL_HEAD(GetDoorStatus, _ZN14CDamageManager13GetDoorStatusEi, u32, i32 door)
-    DECL_THISCALL_TAIL(GetDoorStatus, door)
-    DECL_THISCALL_HEAD(SetDoorStatus, _ZN14CDamageManager13SetDoorStatusEij, void, i32 door, u32 status)
-    DECL_THISCALL_TAIL(SetDoorStatus, door, status)
-    DECL_THISCALL_HEAD(GetPanelStatus, _ZN14CDamageManager14GetPanelStatusEi, u32, i32 panel)
-    DECL_THISCALL_TAIL(GetPanelStatus, panel)
-    DECL_THISCALL_HEAD(SetPanelStatus, _ZN14CDamageManager14SetPanelStatusEij, void, i32 panel, u32 status)
-    DECL_THISCALL_TAIL(SetPanelStatus, panel, status)
-    DECL_THISCALL_HEAD(GetWheelStatus, _ZN14CDamageManager14GetWheelStatusEi, u32, i32 wheel)
-    DECL_THISCALL_TAIL(GetWheelStatus, wheel)
-    DECL_THISCALL_HEAD(SetWheelStatus, _ZN14CDamageManager14SetWheelStatusEij, void, i32 wheel, u32 status)
-    DECL_THISCALL_TAIL(SetWheelStatus, wheel, status)
-    DECL_THISCALL_HEAD(GetLightStatus, _ZN14CDamageManager14GetLightStatusE7eLights, u32, eLights light)
-    DECL_THISCALL_TAIL(GetLightStatus, light)
-    DECL_THISCALL_HEAD(SetLightStatus, _ZN14CDamageManager14SetLightStatusE7eLightsj, void, eLights light, u32 status)
-    DECL_THISCALL_TAIL(SetLightStatus, light, status)
-    DECL_THISCALL_HEAD(ProgressDoorDamage, _ZN14CDamageManager18ProgressDoorDamageEh, bool, u8 door)
-    DECL_THISCALL_TAIL(ProgressDoorDamage, door)
-    DECL_THISCALL_HEAD(ProgressPanelDamage, _ZN14CDamageManager19ProgressPanelDamageEh, bool, u8 panel)
-    DECL_THISCALL_TAIL(ProgressPanelDamage, panel)
-    DECL_THISCALL_HEAD(ProgressWheelDamage, _ZN14CDamageManager19ProgressWheelDamageEh, bool, u8 wheel)
-    DECL_THISCALL_TAIL(ProgressWheelDamage, wheel)
-    DECL_THISCALL_HEAD(ProgressEngineDamage, _ZN14CDamageManager20ProgressEngineDamageEf, bool, float intensity)
-    DECL_THISCALL_TAIL(ProgressEngineDamage, intensity)
+    DECL_THISCALL_SIMPLE(SetEngineStatus, _ZN14CDamageManager15SetEngineStatusEj, void, (u32 status), (status));
+    DECL_THISCALL_SIMPLE(GetDoorStatus, _ZN14CDamageManager13GetDoorStatusEi, u32, (i32 door), (door));
+    DECL_THISCALL_SIMPLE(SetDoorStatus, _ZN14CDamageManager13SetDoorStatusEij, void, (i32 door, u32 status), (door, status));
+    DECL_THISCALL_SIMPLE(GetPanelStatus, _ZN14CDamageManager14GetPanelStatusEi, u32, (i32 panel), (panel));
+    DECL_THISCALL_SIMPLE(SetPanelStatus, _ZN14CDamageManager14SetPanelStatusEij, void, (i32 panel, u32 status), (panel, status));
+    DECL_THISCALL_SIMPLE(GetWheelStatus, _ZN14CDamageManager14GetWheelStatusEi, u32, (i32 wheel), (wheel));
+    DECL_THISCALL_SIMPLE(SetWheelStatus, _ZN14CDamageManager14SetWheelStatusEij, void, (i32 wheel, u32 status), (wheel, status));
+    DECL_THISCALL_SIMPLE(GetLightStatus, _ZN14CDamageManager14GetLightStatusE7eLights, u32, (eLights light), (light));
+    DECL_THISCALL_SIMPLE(SetLightStatus, _ZN14CDamageManager14SetLightStatusE7eLightsj, void, (eLights light, u32 status), (light, status));
+    DECL_THISCALL_SIMPLE(ProgressDoorDamage, _ZN14CDamageManager18ProgressDoorDamageEh, bool, (u8 door), (door));
+    DECL_THISCALL_SIMPLE(ProgressPanelDamage, _ZN14CDamageManager19ProgressPanelDamageEh, bool, (u8 panel), (panel));
+    DECL_THISCALL_SIMPLE(ProgressWheelDamage, _ZN14CDamageManager19ProgressWheelDamageEh, bool, (u8 wheel), (wheel));
+    DECL_THISCALL_SIMPLE(ProgressEngineDamage, _ZN14CDamageManager20ProgressEngineDamageEf, bool, (float intensity), (intensity));
 
     // Member values
     float m_fWheelDamageEffect;

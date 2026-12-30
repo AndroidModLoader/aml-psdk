@@ -14,10 +14,8 @@ DECL_CLASS(CPointList)
 
     // Member functions
     DECL_THISCALL_SIMPLE(Empty, _ZN10CPointList5EmptyEv, void);
-    DECL_THISCALL_HEAD(AddPoint, _ZN10CPointList8AddPointE7CVector, void, CVector point)
-    DECL_THISCALL_TAIL(AddPoint, point)
-    DECL_THISCALL_HEAD(MergeListsRemovingDoubles, _ZN10CPointList25MergeListsRemovingDoublesEPS_S0_, void, CPointList* list1, CPointList* list2)
-    DECL_THISCALL_TAIL(MergeListsRemovingDoubles, list1, list2)
+    DECL_THISCALL_SIMPLE(AddPoint, _ZN10CPointList8AddPointE7CVector, void, (CVector point), (point));
+    DECL_THISCALL_SIMPLE(MergeListsRemovingDoubles, _ZN10CPointList25MergeListsRemovingDoublesEPS_S0_, void, (CPointList* list1, CPointList* list2), (list1, list2));
 
     // Member values
     i32 m_nCount;
@@ -31,19 +29,13 @@ DECL_CLASS(CPedList)
 
     // Member functions
     DECL_THISCALL_SIMPLE(Empty, _ZN8CPedList5EmptyEv, void);
-    DECL_THISCALL_HEAD(BuildListFromGroup_NoLeader, _ZN8CPedList27BuildListFromGroup_NoLeaderEP19CPedGroupMembership, void, CPedGroupMembership* pedGroupMembership)
-    DECL_THISCALL_TAIL(BuildListFromGroup_NoLeader, pedGroupMembership)
-    DECL_THISCALL_HEAD(BuildListFromGroup_NotInCar_NoLeader, _ZN8CPedList36BuildListFromGroup_NotInCar_NoLeaderEP19CPedGroupMembership, void, CPedGroupMembership* pedGroupMembership)
-    DECL_THISCALL_TAIL(BuildListFromGroup_NotInCar_NoLeader, pedGroupMembership)
-    DECL_THISCALL_HEAD(BuildListOfPedsOfPedType, _ZN8CPedList24BuildListOfPedsOfPedTypeEi, void, i32 pedType)
-    DECL_THISCALL_TAIL(BuildListOfPedsOfPedType, pedType)
+    DECL_THISCALL_SIMPLE(BuildListFromGroup_NoLeader, _ZN8CPedList27BuildListFromGroup_NoLeaderEP19CPedGroupMembership, void, (CPedGroupMembership* pedGroupMembership), (pedGroupMembership));
+    DECL_THISCALL_SIMPLE(BuildListFromGroup_NotInCar_NoLeader, _ZN8CPedList36BuildListFromGroup_NotInCar_NoLeaderEP19CPedGroupMembership, void, (CPedGroupMembership* pedGroupMembership), (pedGroupMembership));
+    DECL_THISCALL_SIMPLE(BuildListOfPedsOfPedType, _ZN8CPedList24BuildListOfPedsOfPedTypeEi, void, (i32 pedType), (pedType));
     DECL_THISCALL_SIMPLE(RemovePedsThatDontListenToPlayer, _ZN8CPedList32RemovePedsThatDontListenToPlayerEv, void);
-    DECL_THISCALL_HEAD(RemovePedsAttackingPedType, _ZN8CPedList26RemovePedsAttackingPedTypeEi, void, i32 pedType)
-    DECL_THISCALL_TAIL(RemovePedsAttackingPedType, pedType)
-    DECL_THISCALL_HEAD(ExtractPedsWithGuns, _ZN8CPedList19ExtractPedsWithGunsERS_, void, CPedList& pedList)
-    DECL_THISCALL_TAIL(ExtractPedsWithGuns, pedList)
-    DECL_THISCALL_HEAD(AddMember, _ZN8CPedList9AddMemberEP4CPed, void, CPed* ped)
-    DECL_THISCALL_TAIL(AddMember, ped)
+    DECL_THISCALL_SIMPLE(RemovePedsAttackingPedType, _ZN8CPedList26RemovePedsAttackingPedTypeEi, void, (i32 pedType), (pedType));
+    DECL_THISCALL_SIMPLE(ExtractPedsWithGuns, _ZN8CPedList19ExtractPedsWithGunsERS_, void, (CPedList& pedList), (pedList));
+    DECL_THISCALL_SIMPLE(AddMember, _ZN8CPedList9AddMemberEP4CPed, void, (CPed* ped), (ped));
     DECL_THISCALL_SIMPLE(FillUpHoles, _ZN8CPedList11FillUpHolesEv, void);
 
     // Member values

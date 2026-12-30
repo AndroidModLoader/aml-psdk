@@ -67,10 +67,8 @@ DECL_CLASS_BASED(CBoat, CVehicle)
     DECL_THISCALL_SIMPLE(PruneWakeTrail, _ZN5CBoat14PruneWakeTrailEv, void);
     DECL_THISCALL_SIMPLE(DebugCode, _ZN5CBoat9DebugCodeEv, void);
     DECL_THISCALL_SIMPLE(DisplayHandlingData, _ZN5CBoat19DisplayHandlingDataEv, void);
-    DECL_THISCALL_HEAD(AddWakePoint, _ZN5CBoat12AddWakePointE7CVector, void, CVector position)
-    DECL_THISCALL_TAIL(AddWakePoint, position)
-    DECL_THISCALL_HEAD(ModifyHandlingValue, _ZN5CBoat19ModifyHandlingValueERKb, void, bool const& increase)
-    DECL_THISCALL_TAIL(ModifyHandlingValue, increase)
+    DECL_THISCALL_SIMPLE(AddWakePoint, _ZN5CBoat12AddWakePointE7CVector, void, (CVector position), (position));
+    DECL_THISCALL_SIMPLE(ModifyHandlingValue, _ZN5CBoat19ModifyHandlingValueERKb, void, (bool const& increase), (increase));
 
     // Member values
     float m_fPropRotation;

@@ -14,12 +14,10 @@ DECL_CLASS(CRope)
     DECL_THISCALL_SIMPLE(Update, _ZN5CRope6UpdateEv, void);
     DECL_THISCALL_SIMPLE(Render, _ZN5CRope6RenderEv, void);
     DECL_THISCALL_SIMPLE(Remove, _ZN5CRope6RemoveEv, void);
-    DECL_THISCALL_HEAD(UpdateWeightInRope, _ZN5CRope18UpdateWeightInRopeE7CVectorfPS0_, bool, CVector WeightCoors, float RelativeWeight, CVector* pNewWeightCoors)
-    DECL_THISCALL_TAIL(UpdateWeightInRope, WeightCoors, RelativeWeight, pNewWeightCoors)
+    DECL_THISCALL_SIMPLE(UpdateWeightInRope, _ZN5CRope18UpdateWeightInRopeE7CVectorfPS0_, bool, (CVector WeightCoors, float RelativeWeight, CVector* pNewWeightCoors), (WeightCoors, RelativeWeight, pNewWeightCoors));
     DECL_THISCALL_SIMPLE(CreateHookObjectForRope, _ZN5CRope23CreateHookObjectForRopeEv, void);
     DECL_THISCALL_SIMPLE(ReleasePickedUpObject, _ZN5CRope21ReleasePickedUpObjectEv, void);
-    DECL_THISCALL_HEAD(PickUpObject, _ZN5CRope12PickUpObjectEP7CEntity, void, CEntity* pToBePickedUp)
-    DECL_THISCALL_TAIL(PickUpObject, pToBePickedUp)
+    DECL_THISCALL_SIMPLE(PickUpObject, _ZN5CRope12PickUpObjectEP7CEntity, void, (CEntity* pToBePickedUp), (pToBePickedUp));
 
     // Member values
     CVector aCoors[32];

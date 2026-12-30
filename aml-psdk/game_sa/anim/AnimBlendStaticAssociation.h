@@ -21,10 +21,8 @@ DECL_CLASS(CAnimBlendStaticAssociation)
 
     // Member functions
     DECL_THISCALL_SIMPLE(Delete, _ZN27CAnimBlendStaticAssociationD0Ev, void);
-    DECL_THISCALL_HEAD(Init, _ZN27CAnimBlendStaticAssociation4InitEP7RpClumpP19CAnimBlendHierarchy, void, RpClump* clump, CAnimBlendHierarchy* hierarchy)
-    DECL_THISCALL_TAIL(Init, clump, hierarchy)
-    DECL_THISCALL_HEAD(AllocateSequenceArray, _ZN27CAnimBlendStaticAssociation21AllocateSequenceArrayEi, void, i32 numNodes)
-    DECL_THISCALL_TAIL(AllocateSequenceArray, numNodes)
+    DECL_THISCALL_SIMPLE(Init, _ZN27CAnimBlendStaticAssociation4InitEP7RpClumpP19CAnimBlendHierarchy, void, (RpClump* clump, CAnimBlendHierarchy* hierarchy), (clump, hierarchy));
+    DECL_THISCALL_SIMPLE(AllocateSequenceArray, _ZN27CAnimBlendStaticAssociation21AllocateSequenceArrayEi, void, (i32 numNodes), (numNodes));
     DECL_THISCALL_SIMPLE(FreeSequenceArray, _ZN27CAnimBlendStaticAssociation17FreeSequenceArrayEv, void);
 
     // Member values

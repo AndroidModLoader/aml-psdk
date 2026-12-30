@@ -18,12 +18,9 @@ DECL_CLASS(CRealTimeShadowManager)
     DECL_THISCALL_SIMPLE(Exit, _ZN22CRealTimeShadowManager4ExitEv, void);
     DECL_THISCALL_SIMPLE(Update, _ZN22CRealTimeShadowManager6UpdateEv, void);
     DECL_THISCALL_SIMPLE(ReInit, _ZN22CRealTimeShadowManager6ReInitEv, void);
-    DECL_THISCALL_HEAD(DoShadowThisFrame, _ZN22CRealTimeShadowManager17DoShadowThisFrameEP9CPhysical, void, CPhysical* pPhysical)
-    DECL_THISCALL_TAIL(DoShadowThisFrame, pPhysical)
-    DECL_THISCALL_HEAD(GetRealTimeShadow, _ZN22CRealTimeShadowManager17GetRealTimeShadowEP9CPhysical, CRealTimeShadow*, CPhysical* pPhysical)
-    DECL_THISCALL_TAIL(GetRealTimeShadow, pPhysical)
-    DECL_THISCALL_HEAD(ReturnRealTimeShadow, _ZN22CRealTimeShadowManager20ReturnRealTimeShadowEP15CRealTimeShadow, void, CRealTimeShadow* pRealTimeShadow)
-    DECL_THISCALL_TAIL(ReturnRealTimeShadow, pRealTimeShadow)
+    DECL_THISCALL_SIMPLE(DoShadowThisFrame, _ZN22CRealTimeShadowManager17DoShadowThisFrameEP9CPhysical, void, (CPhysical* pPhysical), (pPhysical));
+    DECL_THISCALL_SIMPLE(GetRealTimeShadow, _ZN22CRealTimeShadowManager17GetRealTimeShadowEP9CPhysical, CRealTimeShadow*, (CPhysical* pPhysical), (pPhysical));
+    DECL_THISCALL_SIMPLE(ReturnRealTimeShadow, _ZN22CRealTimeShadowManager20ReturnRealTimeShadowEP15CRealTimeShadow, void, (CRealTimeShadow* pRealTimeShadow), (pRealTimeShadow));
     // Member values
     u8 m_initialised;
     CRealTimeShadow* m_pRealTimeShadows[40];

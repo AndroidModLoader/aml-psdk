@@ -56,11 +56,9 @@ DECL_CLASS(CInterestingEvents)
     // Member functions
     DECL_THISCALL_SIMPLE(ScanForNearbyEntities, _ZN18CInterestingEvents21ScanForNearbyEntitiesEv, void);
     DECL_THISCALL_SIMPLE(GetInterestingEvent, _ZN18CInterestingEvents19GetInterestingEventEv, TInterestingEvent const*);
-    DECL_THISCALL_HEAD(InvalidateEvent, _ZN18CInterestingEvents15InvalidateEventEPK17TInterestingEvent, void, TInterestingEvent const* event)
-    DECL_THISCALL_TAIL(InvalidateEvent, event)
+    DECL_THISCALL_SIMPLE(InvalidateEvent, _ZN18CInterestingEvents15InvalidateEventEPK17TInterestingEvent, void, (TInterestingEvent const* event), (event));
     DECL_THISCALL_SIMPLE(InvalidateNonVisibleEvents, _ZN18CInterestingEvents26InvalidateNonVisibleEventsEv, void);
-    DECL_THISCALL_HEAD(Add, _ZN18CInterestingEvents3AddENS_5ETypeEP7CEntity, void, EType type, CEntity* entity)
-    DECL_THISCALL_TAIL(Add, type, entity)
+    DECL_THISCALL_SIMPLE(Add, _ZN18CInterestingEvents3AddENS_5ETypeEP7CEntity, void, (EType type, CEntity* entity), (type, entity));
 
     // STATIC values
     DECL_OBJECT_SYM(u32 const, ms_iScanFrequency, _ZN18CInterestingEvents17ms_iScanFrequencyE);

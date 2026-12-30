@@ -14,8 +14,7 @@ DECL_CLASS(CInformGroupEvent)
 
     // Member functions
     DECL_THISCALL_SIMPLE(Process, _ZN17CInformGroupEvent7ProcessEv, void);
-    DECL_THISCALL_HEAD(Set, _ZN17CInformGroupEvent3SetEP4CPedP9CPedGroupP6CEventi, void, CPed* ped, CPedGroup* group, CEvent* event, i32 delay)
-    DECL_THISCALL_TAIL(Set, ped, group, event, delay)
+    DECL_THISCALL_SIMPLE(Set, _ZN17CInformGroupEvent3SetEP4CPedP9CPedGroupP6CEventi, void, (CPed* ped, CPedGroup* group, CEvent* event, i32 delay), (ped, group, event, delay));
     DECL_THISCALL_SIMPLE(Flush, _ZN17CInformGroupEvent5FlushEv, void);
 
     // Member values

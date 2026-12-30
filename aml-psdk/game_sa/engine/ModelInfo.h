@@ -66,16 +66,12 @@ DECL_CLASS(CModelInfoAccelerator)
     DECL_THISCALL_SIMPLE(FreeModelInfoIds, _ZN21CModelInfoAccelerator16FreeModelInfoIdsEv, void);
     DECL_THISCALL_SIMPLE(GetModelInfoIdFile, _ZN21CModelInfoAccelerator18GetModelInfoIdFileEv, bool);
     DECL_THISCALL_SIMPLE(EndOfLoadPhase, _ZN21CModelInfoAccelerator14EndOfLoadPhaseEv, void);
-    DECL_THISCALL_HEAD(AddModelInfoId, _ZN21CModelInfoAccelerator14AddModelInfoIdEt, void, u16 id)
-    DECL_THISCALL_TAIL(AddModelInfoId, id)
+    DECL_THISCALL_SIMPLE(AddModelInfoId, _ZN21CModelInfoAccelerator14AddModelInfoIdEt, void, (u16 id), (id));
     DECL_THISCALL_SIMPLE(Init, _ZN21CModelInfoAccelerator4InitEv, void);
-    DECL_THISCALL_HEAD(Begin, _ZN21CModelInfoAccelerator5BeginEPc, void, char* pFileName)
-    DECL_THISCALL_TAIL(Begin, pFileName)
-    DECL_THISCALL_HEAD(End, _ZN21CModelInfoAccelerator3EndEPc, void, char* pFileName)
-    DECL_THISCALL_TAIL(End, pFileName)
+    DECL_THISCALL_SIMPLE(Begin, _ZN21CModelInfoAccelerator5BeginEPc, void, (char* pFileName), (pFileName));
+    DECL_THISCALL_SIMPLE(End, _ZN21CModelInfoAccelerator3EndEPc, void, (char* pFileName), (pFileName));
     DECL_THISCALL_SIMPLE(GetNextModelInfoId, _ZN21CModelInfoAccelerator18GetNextModelInfoIdEv, u16);
-    DECL_THISCALL_HEAD(GetEntry, _ZN21CModelInfoAccelerator8GetEntryEPP14CBaseModelInfoPiPc, void, CBaseModelInfo** ppModelInfo, i32* pIndex, char* pName)
-    DECL_THISCALL_TAIL(GetEntry, ppModelInfo, pIndex, pName)
+    DECL_THISCALL_SIMPLE(GetEntry, _ZN21CModelInfoAccelerator8GetEntryEPP14CBaseModelInfoPiPc, void, (CBaseModelInfo** ppModelInfo, i32* pIndex, char* pName), (ppModelInfo, pIndex, pName));
 
     // Member values
     u16* m_pArrayModelInfoIds;
@@ -137,17 +133,13 @@ DECL_CLASS_VTABLE(CBaseModelInfo)
     DECL_THISCALL_SIMPLE(RemoveRef, _ZN14CBaseModelInfo9RemoveRefEv, void);
     DECL_THISCALL_SIMPLE(Init2dEffects, _ZN14CBaseModelInfo13Init2dEffectsEv, void);
 
-    DECL_THISCALL_HEAD(SetTexDictionary, _ZN14CBaseModelInfo16SetTexDictionaryEPKcS1_, void, const char *pName, const char *dbName)
-    DECL_THISCALL_TAIL(SetTexDictionary, pName, dbName)
+    DECL_THISCALL_SIMPLE(SetTexDictionary, _ZN14CBaseModelInfo16SetTexDictionaryEPKcS1_, void, (const char *pName, const char *dbName), (pName, dbName));
 
-    DECL_THISCALL_HEAD(SetColModel, _ZN14CBaseModelInfo11SetColModelEP9CColModelb, void, CColModel *pColModel, bool bOwnColModel)
-    DECL_THISCALL_TAIL(SetColModel, pColModel, bOwnColModel)
+    DECL_THISCALL_SIMPLE(SetColModel, _ZN14CBaseModelInfo11SetColModelEP9CColModelb, void, (CColModel *pColModel, bool bOwnColModel), (pColModel, bOwnColModel));
 
-    DECL_THISCALL_HEAD(Get2dEffect, _ZN14CBaseModelInfo11Get2dEffectEi, C2dEffect*, i32 index)
-    DECL_THISCALL_TAIL(Get2dEffect, index)
+    DECL_THISCALL_SIMPLE(Get2dEffect, _ZN14CBaseModelInfo11Get2dEffectEi, C2dEffect*, (i32 index), (index));
 
-    DECL_THISCALL_HEAD(Add2dEffect, _ZN14CBaseModelInfo11Add2dEffectEP9C2dEffect, void, C2dEffect *pEffect)
-    DECL_THISCALL_TAIL(Add2dEffect, pEffect)
+    DECL_THISCALL_SIMPLE(Add2dEffect, _ZN14CBaseModelInfo11Add2dEffectEP9C2dEffect, void, (C2dEffect *pEffect), (pEffect));
 
     // Member values
     unsigned int   m_nKey;
@@ -231,11 +223,9 @@ DECL_CLASS_BASED(CAtomicModelInfo, CBaseModelInfo)
     DECL_VIRTUALCALL_TAIL(pAtomic)
 
     // Member functions
-    DECL_THISCALL_HEAD(SetupVehicleUpgradeFlags, _ZN16CAtomicModelInfo24SetupVehicleUpgradeFlagsEPKc, void, const char *pName)
-    DECL_THISCALL_TAIL(SetupVehicleUpgradeFlags, pName)
+    DECL_THISCALL_SIMPLE(SetupVehicleUpgradeFlags, _ZN16CAtomicModelInfo24SetupVehicleUpgradeFlagsEPKc, void, (const char *pName), (pName));
     
-    DECL_THISCALL_HEAD(GetAtomicFromDistance, _ZN16CAtomicModelInfo21GetAtomicFromDistanceEf, RpAtomic*, float dist)
-    DECL_THISCALL_TAIL(GetAtomicFromDistance, dist)
+    DECL_THISCALL_SIMPLE(GetAtomicFromDistance, _ZN16CAtomicModelInfo21GetAtomicFromDistanceEf, RpAtomic*, (float dist), (dist));
 DECL_CLASS_END()
 
 
@@ -291,8 +281,7 @@ DECL_CLASS_BASED(CClumpModelInfo, CBaseModelInfo)
     DECL_FASTCALL_SIMPLE(FillFrameArray, _ZN15CClumpModelInfo14FillFrameArrayEP7RpClumpPP7RwFrame, void, RpClump *pClump, RwFrame **ppFrame);
 
     // Member functions
-    DECL_THISCALL_HEAD(SetFrameIds, _ZN15CClumpModelInfo11SetFrameIdsEP24RwObjectNameIdAssocation, void, RwObjectNameIdAssocation *pAssocArray)
-    DECL_THISCALL_TAIL(SetFrameIds, pAssocArray)
+    DECL_THISCALL_SIMPLE(SetFrameIds, _ZN15CClumpModelInfo11SetFrameIdsEP24RwObjectNameIdAssocation, void, (RwObjectNameIdAssocation *pAssocArray), (pAssocArray));
 
     // Member values
     union
@@ -321,16 +310,11 @@ DECL_CLASS_BASED(CPedModelInfo, CClumpModelInfo)
     DECL_OBJECT_ARRAY_PLT(RwObjectNameIdAssocation, m_pPedIds, BYBIT(0x67796C, 0x84D300));
 
     // Member functions
-    DECL_THISCALL_HEAD(AddXtraAtomics, _ZN13CPedModelInfo14AddXtraAtomicsEP7RpClump, void, RpClump* pClump)
-    DECL_THISCALL_TAIL(AddXtraAtomics, pClump)
-    DECL_THISCALL_HEAD(SetFaceTexture, _ZN13CPedModelInfo14SetFaceTextureEP9RwTexture, void, RwTexture* pTexture)
-    DECL_THISCALL_TAIL(SetFaceTexture, pTexture)
-    DECL_THISCALL_HEAD(CreateHitColModelSkinned, _ZN13CPedModelInfo24CreateHitColModelSkinnedEP7RpClump, void, RpClump* pClump)
-    DECL_THISCALL_TAIL(CreateHitColModelSkinned, pClump)
-    DECL_THISCALL_HEAD(AnimatePedColModelSkinned, _ZN13CPedModelInfo25AnimatePedColModelSkinnedEP7RpClump, CColModel*, RpClump* pClump)
-    DECL_THISCALL_TAIL(AnimatePedColModelSkinned, pClump)
-    DECL_THISCALL_HEAD(AnimatePedColModelSkinnedWorld, _ZN13CPedModelInfo30AnimatePedColModelSkinnedWorldEP7RpClump, CColModel*, RpClump* pClump)
-    DECL_THISCALL_TAIL(AnimatePedColModelSkinnedWorld, pClump)
+    DECL_THISCALL_SIMPLE(AddXtraAtomics, _ZN13CPedModelInfo14AddXtraAtomicsEP7RpClump, void, (RpClump* pClump), (pClump));
+    DECL_THISCALL_SIMPLE(SetFaceTexture, _ZN13CPedModelInfo14SetFaceTextureEP9RwTexture, void, (RwTexture* pTexture), (pTexture));
+    DECL_THISCALL_SIMPLE(CreateHitColModelSkinned, _ZN13CPedModelInfo24CreateHitColModelSkinnedEP7RpClump, void, (RpClump* pClump), (pClump));
+    DECL_THISCALL_SIMPLE(AnimatePedColModelSkinned, _ZN13CPedModelInfo25AnimatePedColModelSkinnedEP7RpClump, CColModel*, (RpClump* pClump), (pClump));
+    DECL_THISCALL_SIMPLE(AnimatePedColModelSkinnedWorld, _ZN13CPedModelInfo30AnimatePedColModelSkinnedWorldEP7RpClump, CColModel*, (RpClump* pClump), (pClump));
     DECL_THISCALL_SIMPLE(IncrementVoice, _ZN13CPedModelInfo14IncrementVoiceEv, void);
 
     // Member values
@@ -357,8 +341,7 @@ DECL_CLASS_BASED(CDamageAtomicModelInfo, CAtomicModelInfo)
     DECL_VALUE_PLT_BOOL(m_bCreateDamagedVersion, BYBIT(0x677244, 0x84C4C0));
 
     // Member functions
-    DECL_THISCALL_HEAD(SetDamagedAtomic, _ZN22CDamageAtomicModelInfo16SetDamagedAtomicEP8RpAtomic, void, RpAtomic* pAtomic)
-    DECL_THISCALL_TAIL(SetDamagedAtomic, pAtomic)
+    DECL_THISCALL_SIMPLE(SetDamagedAtomic, _ZN22CDamageAtomicModelInfo16SetDamagedAtomicEP8RpAtomic, void, (RpAtomic* pAtomic), (pAtomic));
 
     // Member values
     RpAtomic* m_pDamagedAtomic;

@@ -25,12 +25,9 @@ DECL_CLASS(CAnimBlendSequence)
     DECL_DTORCALL_VIRTUAL(CAnimBlendSequence, _ZN18CAnimBlendSequenceD2Ev, _ZN18CAnimBlendSequence, _ZTV18CAnimBlendSequence);
 
     // Member functions
-    DECL_THISCALL_HEAD(SetName, _ZN18CAnimBlendSequence7SetNameEPKc, void, char const* name)
-    DECL_THISCALL_TAIL(SetName, name)
-    DECL_THISCALL_HEAD(SetBoneTag, _ZN18CAnimBlendSequence10SetBoneTagEi, void, i32 boneTag)
-    DECL_THISCALL_TAIL(SetBoneTag, boneTag)
-    DECL_THISCALL_HEAD(SetNumFrames, _ZN18CAnimBlendSequence12SetNumFramesEibb, void, i32 frameCount, bool translation, bool compressed)
-    DECL_THISCALL_TAIL(SetNumFrames, frameCount, translation, compressed)
+    DECL_THISCALL_SIMPLE(SetName, _ZN18CAnimBlendSequence7SetNameEPKc, void, (char const* name), (name));
+    DECL_THISCALL_SIMPLE(SetBoneTag, _ZN18CAnimBlendSequence10SetBoneTagEi, void, (i32 boneTag), (boneTag));
+    DECL_THISCALL_SIMPLE(SetNumFrames, _ZN18CAnimBlendSequence12SetNumFramesEibb, void, (i32 frameCount, bool translation, bool compressed), (frameCount, translation, compressed));
     DECL_THISCALL_SIMPLE(RemoveQuaternionFlips, _ZN18CAnimBlendSequence21RemoveQuaternionFlipsEv, void);
     DECL_THISCALL_SIMPLE(Uncompress, _ZN18CAnimBlendSequence10UncompressEv, void);
     DECL_THISCALL_SIMPLE(CompressKeyframes, _ZN18CAnimBlendSequence17CompressKeyframesEv, void);

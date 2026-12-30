@@ -7,8 +7,7 @@
 
 DECL_CLASS(CBoundBox)
     // Member functions
-    DECL_THISCALL_HEAD(IsPointWithin, _ZN9CBoundBox13IsPointWithinERK7CVector, bool, CVector const& vecTest)
-    DECL_THISCALL_TAIL(IsPointWithin, vecTest)
+    DECL_THISCALL_SIMPLE(IsPointWithin, _ZN9CBoundBox13IsPointWithinERK7CVector, bool, (CVector const& vecTest), (vecTest));
 
     // Member values
     CVector m_vecMin;

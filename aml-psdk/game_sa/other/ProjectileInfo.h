@@ -35,8 +35,7 @@ DECL_CLASS(CProjectileInfo)
     DECL_FASTCALL_SIMPLE(RemoveIfThisIsAProjectile, _ZN15CProjectileInfo25RemoveIfThisIsAProjectileEP7CObject, bool, CObject* object);
 
     // Member functions
-    DECL_THISCALL_HEAD(RemoveFXSystem, _ZN15CProjectileInfo14RemoveFXSystemEh, void, u8 bInstantly)
-    DECL_THISCALL_TAIL(RemoveFXSystem, bInstantly)
+    DECL_THISCALL_SIMPLE(RemoveFXSystem, _ZN15CProjectileInfo14RemoveFXSystemEh, void, (u8 bInstantly), (bInstantly));
 
     // STATIC values
     DECL_OBJECT_ARRAY_PLT(CProjectile*, ms_apProjectile, BYBIT(0x679544, 0x850A98));

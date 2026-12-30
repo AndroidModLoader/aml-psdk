@@ -5,8 +5,7 @@
 
 DECL_CLASS(CAEStreamTransformer)
     // Member functions
-    DECL_THISCALL_HEAD(TransformBuffer, _ZN20CAEStreamTransformer15TransformBufferEPvmm, void, void* buffer, unsigned long size, unsigned long position)
-    DECL_THISCALL_TAIL(TransformBuffer, buffer, size, position)
+    DECL_THISCALL_SIMPLE(TransformBuffer, _ZN20CAEStreamTransformer15TransformBufferEPvmm, void, (void* buffer, unsigned long size, unsigned long position), (buffer, size, position));
     DECL_THISCALL_SIMPLE(Initialise, _ZN20CAEStreamTransformer10InitialiseEv, void);
 
     // Member values

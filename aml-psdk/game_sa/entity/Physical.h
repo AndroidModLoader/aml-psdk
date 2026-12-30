@@ -36,101 +36,74 @@ DECL_CLASS_BASED(CPhysical, CEntity)
     DECL_THISCALL_SIMPLE(DettachAutoAttachedEntity, _ZN9CPhysical25DettachAutoAttachedEntityEv, void);
     DECL_THISCALL_SIMPLE(GetLightingTotal, _ZNK9CPhysical16GetLightingTotalEv, float);
 
-    DECL_THISCALL_HEAD(SetDamagedPieceRecord, _ZN9CPhysical21SetDamagedPieceRecordEfP7CEntityR9CColPointf, void, float fImpulseMagnitude, CEntity *pEntity, CColPoint &colPoint, float fReverseNormal)
-    DECL_THISCALL_TAIL(SetDamagedPieceRecord, fImpulseMagnitude, pEntity, colPoint, fReverseNormal)
+    DECL_THISCALL_SIMPLE(SetDamagedPieceRecord, _ZN9CPhysical21SetDamagedPieceRecordEfP7CEntityR9CColPointf, void, (float fImpulseMagnitude, CEntity *pEntity, CColPoint &colPoint, float fReverseNormal), (fImpulseMagnitude, pEntity, colPoint, fReverseNormal));
 
-    DECL_THISCALL_HEAD(ApplyMoveForce, _ZN9CPhysical14ApplyMoveForceE7CVector, void, CVector vecForce)
-    DECL_THISCALL_TAIL(ApplyMoveForce, vecForce)
+    DECL_THISCALL_SIMPLE(ApplyMoveForce, _ZN9CPhysical14ApplyMoveForceE7CVector, void, (CVector vecForce), (vecForce));
 
-    DECL_THISCALL_HEAD(ApplyTurnForce, _ZN9CPhysical14ApplyTurnForceE7CVectorS0_, void, CVector vecForce, CVector vecOffset)
-    DECL_THISCALL_TAIL(ApplyTurnForce, vecForce, vecOffset)
+    DECL_THISCALL_SIMPLE(ApplyTurnForce, _ZN9CPhysical14ApplyTurnForceE7CVectorS0_, void, (CVector vecForce, CVector vecOffset), (vecForce, vecOffset));
 
-    DECL_THISCALL_HEAD(ApplyForce, _ZN9CPhysical10ApplyForceE7CVectorS0_b, void, CVector vecForce, CVector vecOffset, bool bValidTorque)
-    DECL_THISCALL_TAIL(ApplyForce, vecForce, vecOffset, bValidTorque)
+    DECL_THISCALL_SIMPLE(ApplyForce, _ZN9CPhysical10ApplyForceE7CVectorS0_b, void, (CVector vecForce, CVector vecOffset, bool bValidTorque), (vecForce, vecOffset, bValidTorque));
 
-    DECL_THISCALL_HEAD(GetSpeed, _ZN9CPhysical8GetSpeedE7CVector, CVector, CVector vecOffset)
-    DECL_THISCALL_TAIL(GetSpeed, vecOffset)
+    DECL_THISCALL_SIMPLE(GetSpeed, _ZN9CPhysical8GetSpeedE7CVector, CVector, (CVector vecOffset), (vecOffset));
 
     DECL_THISCALL_NAMED_HEAD(ApplyFriction1, ApplyFriction, _ZN9CPhysical13ApplyFrictionEfR9CColPoint, bool, float fAdhesiveLimit, CColPoint &colPoint)
     DECL_THISCALL_TAIL(ApplyFriction1, fAdhesiveLimit, colPoint)
 
-    DECL_THISCALL_HEAD(ApplyFrictionMoveForce, _ZN9CPhysical22ApplyFrictionMoveForceE7CVector, void, CVector vecForce)
-    DECL_THISCALL_TAIL(ApplyFrictionMoveForce, vecForce)
+    DECL_THISCALL_SIMPLE(ApplyFrictionMoveForce, _ZN9CPhysical22ApplyFrictionMoveForceE7CVector, void, (CVector vecForce), (vecForce));
 
-    DECL_THISCALL_HEAD(ApplyFrictionTurnForce, _ZN9CPhysical22ApplyFrictionTurnForceE7CVectorS0_, void, CVector vecForce, CVector vecOffset)
-    DECL_THISCALL_TAIL(ApplyFrictionTurnForce, vecForce, vecOffset)
+    DECL_THISCALL_SIMPLE(ApplyFrictionTurnForce, _ZN9CPhysical22ApplyFrictionTurnForceE7CVectorS0_, void, (CVector vecForce, CVector vecOffset), (vecForce, vecOffset));
 
-    DECL_THISCALL_HEAD(ApplyFrictionForce, _ZN9CPhysical18ApplyFrictionForceE7CVectorS0_, void, CVector vecForce, CVector vecOffset)
-    DECL_THISCALL_TAIL(ApplyFrictionForce, vecForce, vecOffset)
+    DECL_THISCALL_SIMPLE(ApplyFrictionForce, _ZN9CPhysical18ApplyFrictionForceE7CVectorS0_, void, (CVector vecForce, CVector vecOffset), (vecForce, vecOffset));
 
-    DECL_THISCALL_HEAD(ProcessCollisionSectorList, _ZN9CPhysical26ProcessCollisionSectorListEii, bool, i32 x, i32 y)
-    DECL_THISCALL_TAIL(ProcessCollisionSectorList, x, y)
+    DECL_THISCALL_SIMPLE(ProcessCollisionSectorList, _ZN9CPhysical26ProcessCollisionSectorListEii, bool, (i32 x, i32 y), (x, y));
 
-    DECL_THISCALL_HEAD(ProcessCollisionSectorList_SimpleCar, _ZN9CPhysical36ProcessCollisionSectorList_SimpleCarEP13CRepeatSector, bool, CRepeatSector *pSectorList)
-    DECL_THISCALL_TAIL(ProcessCollisionSectorList_SimpleCar, pSectorList)
+    DECL_THISCALL_SIMPLE(ProcessCollisionSectorList_SimpleCar, _ZN9CPhysical36ProcessCollisionSectorList_SimpleCarEP13CRepeatSector, bool, (CRepeatSector *pSectorList), (pSectorList));
 
-    DECL_THISCALL_HEAD(ProcessShiftSectorList, _ZN9CPhysical22ProcessShiftSectorListEii, bool, i32 x, i32 y)
-    DECL_THISCALL_TAIL(ProcessShiftSectorList, x, y)
+    DECL_THISCALL_SIMPLE(ProcessShiftSectorList, _ZN9CPhysical22ProcessShiftSectorListEii, bool, (i32 x, i32 y), (x, y));
 
-    DECL_THISCALL_HEAD(TestCollision, _ZN9CPhysical13TestCollisionEb, bool, bool bApplySpeed)
-    DECL_THISCALL_TAIL(TestCollision, bApplySpeed)
+    DECL_THISCALL_SIMPLE(TestCollision, _ZN9CPhysical13TestCollisionEb, bool, (bool bApplySpeed), (bApplySpeed));
 
-    DECL_THISCALL_HEAD(AddCollisionRecord, _ZN9CPhysical18AddCollisionRecordEP7CEntity, void, CEntity *pEntity)
-    DECL_THISCALL_TAIL(AddCollisionRecord, pEntity)
+    DECL_THISCALL_SIMPLE(AddCollisionRecord, _ZN9CPhysical18AddCollisionRecordEP7CEntity, void, (CEntity *pEntity), (pEntity));
 
-    DECL_THISCALL_HEAD(GetHasCollidedWith, _ZN9CPhysical18GetHasCollidedWithEP7CEntity, bool, CEntity *pEntity)
-    DECL_THISCALL_TAIL(GetHasCollidedWith, pEntity)
+    DECL_THISCALL_SIMPLE(GetHasCollidedWith, _ZN9CPhysical18GetHasCollidedWithEP7CEntity, bool, (CEntity *pEntity), (pEntity));
 
-    DECL_THISCALL_HEAD(ApplyCollision, _ZN9CPhysical14ApplyCollisionEP7CEntityR9CColPointRf, bool, CEntity *pEntity, CColPoint &colPoint, float &fImpulseMagnitude)
-    DECL_THISCALL_TAIL(ApplyCollision, pEntity, colPoint, fImpulseMagnitude)
+    DECL_THISCALL_SIMPLE(ApplyCollision, _ZN9CPhysical14ApplyCollisionEP7CEntityR9CColPointRf, bool, (CEntity *pEntity, CColPoint &colPoint, float &fImpulseMagnitude), (pEntity, colPoint, fImpulseMagnitude));
 
     DECL_THISCALL_NAMED_HEAD(ApplyCollision1, ApplyCollision, _ZN9CPhysical14ApplyCollisionEPS_R9CColPointRfS3_, bool, CPhysical *pPhysical, CColPoint &colPoint, float &fImpulseMagnitudeA, float &fImpulseMagnitudeB)
     DECL_THISCALL_TAIL(ApplyCollision1, pPhysical, colPoint, fImpulseMagnitudeA, fImpulseMagnitudeB)
 
-    DECL_THISCALL_HEAD(ApplyCollisionAlt, _ZN9CPhysical17ApplyCollisionAltEP7CEntityR9CColPointRfR7CVectorS6_, bool, CEntity *pEntity, CColPoint &colPoint, float &fImpulseMagnitude, CVector &vecMoveInc, CVector &vecTurnInc)
-    DECL_THISCALL_TAIL(ApplyCollisionAlt, pEntity, colPoint, fImpulseMagnitude, vecMoveInc, vecTurnInc)
+    DECL_THISCALL_SIMPLE(ApplyCollisionAlt, _ZN9CPhysical17ApplyCollisionAltEP7CEntityR9CColPointRfR7CVectorS6_, bool, (CEntity *pEntity, CColPoint &colPoint, float &fImpulseMagnitude, CVector &vecMoveInc, CVector &vecTurnInc), (pEntity, colPoint, fImpulseMagnitude, vecMoveInc, vecTurnInc));
 
-    DECL_THISCALL_HEAD(ApplySoftCollision, _ZN9CPhysical18ApplySoftCollisionEP7CEntityR9CColPointRf, bool, CEntity *pEntity, CColPoint &colPoint, float &fImpulseMagnitude)
-    DECL_THISCALL_TAIL(ApplySoftCollision, pEntity, colPoint, fImpulseMagnitude)
+    DECL_THISCALL_SIMPLE(ApplySoftCollision, _ZN9CPhysical18ApplySoftCollisionEP7CEntityR9CColPointRf, bool, (CEntity *pEntity, CColPoint &colPoint, float &fImpulseMagnitude), (pEntity, colPoint, fImpulseMagnitude));
 
     DECL_THISCALL_NAMED_HEAD(ApplySoftCollision1, ApplySoftCollision, _ZN9CPhysical18ApplySoftCollisionEPS_R9CColPointRfS3_, bool, CPhysical *pPhysical, CColPoint &colPoint, float &fImpulseMagnitudeA, float &fImpulseMagnitudeB)
     DECL_THISCALL_TAIL(ApplySoftCollision1, pPhysical, colPoint, fImpulseMagnitudeA, fImpulseMagnitudeB)
 
-    DECL_THISCALL_HEAD(ApplySpringCollision, _ZN9CPhysical20ApplySpringCollisionEfR7CVectorS1_ffRf, bool, float fSpringStrength, CVector &vecDirection, CVector &vecOffset, float fCompressionRatio, float fSuspensionBias, float &fImpulseMagnitude)
-    DECL_THISCALL_TAIL(ApplySpringCollision, fSpringStrength, vecDirection, vecOffset, fCompressionRatio, fSuspensionBias, fImpulseMagnitude)
+    DECL_THISCALL_SIMPLE(ApplySpringCollision, _ZN9CPhysical20ApplySpringCollisionEfR7CVectorS1_ffRf, bool, (float fSpringStrength, CVector &vecDirection, CVector &vecOffset, float fCompressionRatio, float fSuspensionBias, float &fImpulseMagnitude), (fSpringStrength, vecDirection, vecOffset, fCompressionRatio, fSuspensionBias, fImpulseMagnitude));
 
-    DECL_THISCALL_HEAD(ApplySpringCollisionAlt, _ZN9CPhysical23ApplySpringCollisionAltEfR7CVectorS1_ffS1_Rf, bool, float fSpringStrength, CVector &vecDirection, CVector &vecOffset, float fCompressionRatio, float fSuspensionBias, CVector &vecColNormal, float &fImpulseMagnitude)
-    DECL_THISCALL_TAIL(ApplySpringCollisionAlt, fSpringStrength, vecDirection, vecOffset, fCompressionRatio, fSuspensionBias, vecColNormal, fImpulseMagnitude)
+    DECL_THISCALL_SIMPLE(ApplySpringCollisionAlt, _ZN9CPhysical23ApplySpringCollisionAltEfR7CVectorS1_ffS1_Rf, bool, (float fSpringStrength, CVector &vecDirection, CVector &vecOffset, float fCompressionRatio, float fSuspensionBias, CVector &vecColNormal, float &fImpulseMagnitude), (fSpringStrength, vecDirection, vecOffset, fCompressionRatio, fSuspensionBias, vecColNormal, fImpulseMagnitude));
 
-    DECL_THISCALL_HEAD(ApplySpringDampening, _ZN9CPhysical20ApplySpringDampeningEffR7CVectorS1_S1_, bool, float fDampeningScalar, float fSpringForce, CVector &vecDirection, CVector &vecOffset, CVector &vecSpeed)
-    DECL_THISCALL_TAIL(ApplySpringDampening, fDampeningScalar, fSpringForce, vecDirection, vecOffset, vecSpeed)
+    DECL_THISCALL_SIMPLE(ApplySpringDampening, _ZN9CPhysical20ApplySpringDampeningEffR7CVectorS1_S1_, bool, (float fDampeningScalar, float fSpringForce, CVector &vecDirection, CVector &vecOffset, CVector &vecSpeed), (fDampeningScalar, fSpringForce, vecDirection, vecOffset, vecSpeed));
 
-    DECL_THISCALL_HEAD(ApplySpringDampeningOld, _ZN9CPhysical23ApplySpringDampeningOldEffR7CVectorS1_S1_, bool, float fDampeningScalar, float fSpringForce, CVector &vecDirection, CVector &vecOffset, CVector &vecSpeed)
-    DECL_THISCALL_TAIL(ApplySpringDampeningOld, fDampeningScalar, fSpringForce, vecDirection, vecOffset, vecSpeed)
+    DECL_THISCALL_SIMPLE(ApplySpringDampeningOld, _ZN9CPhysical23ApplySpringDampeningOldEffR7CVectorS1_S1_, bool, (float fDampeningScalar, float fSpringForce, CVector &vecDirection, CVector &vecOffset, CVector &vecSpeed), (fDampeningScalar, fSpringForce, vecDirection, vecOffset, vecSpeed));
 
     DECL_THISCALL_NAMED_HEAD(ApplyFriction2, ApplyFriction, _ZN9CPhysical13ApplyFrictionEPS_fR9CColPoint, bool, CPhysical *pPhysical, float fAdhesiveLimit, CColPoint &colPoint)
     DECL_THISCALL_TAIL(ApplyFriction2, pPhysical, fAdhesiveLimit, colPoint)
 
-    DECL_THISCALL_HEAD(RemoveRefsToEntity, _ZN9CPhysical18RemoveRefsToEntityEP7CEntity, void, CEntity *pEntity)
-    DECL_THISCALL_TAIL(RemoveRefsToEntity, pEntity)
+    DECL_THISCALL_SIMPLE(RemoveRefsToEntity, _ZN9CPhysical18RemoveRefsToEntityEP7CEntity, void, (CEntity *pEntity), (pEntity));
 
-    DECL_THISCALL_HEAD(ApplyScriptCollision, _ZN9CPhysical20ApplyScriptCollisionE7CVectorffPS0_, float, CVector vecColNormal, float fElasticity, float fAdhesiveLimit, CVector *pVecColPos)
-    DECL_THISCALL_TAIL(ApplyScriptCollision, vecColNormal, fElasticity, fAdhesiveLimit, pVecColPos)
+    DECL_THISCALL_SIMPLE(ApplyScriptCollision, _ZN9CPhysical20ApplyScriptCollisionE7CVectorffPS0_, float, (CVector vecColNormal, float fElasticity, float fAdhesiveLimit, CVector *pVecColPos), (vecColNormal, fElasticity, fAdhesiveLimit, pVecColPos));
 
-    DECL_THISCALL_HEAD(AttachEntityToEntity, _ZN9CPhysical20AttachEntityToEntityEP7CEntity7CVectorS2_, CEntity*, CEntity *pEnt, CVector vecPos, CVector vecTilt)
-    DECL_THISCALL_TAIL(AttachEntityToEntity, pEnt, vecPos, vecTilt)
+    DECL_THISCALL_SIMPLE(AttachEntityToEntity, _ZN9CPhysical20AttachEntityToEntityEP7CEntity7CVectorS2_, CEntity*, (CEntity *pEnt, CVector vecPos, CVector vecTilt), (pEnt, vecPos, vecTilt));
 
     DECL_THISCALL_NAMED_HEAD(AttachEntityToEntity1, AttachEntityToEntity, _ZN9CPhysical20AttachEntityToEntityEP7CEntityP7CVectorP6RtQuat, CEntity*, CEntity *pEnt, CVector *pVecPos, RtQuat *pQuat)
     DECL_THISCALL_TAIL(AttachEntityToEntity1, pEnt, pVecPos, pQuat)
 
-    DECL_THISCALL_HEAD(DettachEntityFromEntity, _ZN9CPhysical23DettachEntityFromEntityEfffb, void, float height, float direction, float strength, bool bMakeSpin)
-    DECL_THISCALL_TAIL(DettachEntityFromEntity, height, direction, strength, bMakeSpin)
+    DECL_THISCALL_SIMPLE(DettachEntityFromEntity, _ZN9CPhysical23DettachEntityFromEntityEfffb, void, (float height, float direction, float strength, bool bMakeSpin), (height, direction, strength, bMakeSpin));
 
-    DECL_THISCALL_HEAD(GetLightingFromCol, _ZNK9CPhysical18GetLightingFromColEb, float, bool bLightForRender)
-    DECL_THISCALL_TAIL(GetLightingFromCol, bLightForRender)
+    DECL_THISCALL_SIMPLE(GetLightingFromCol, _ZNK9CPhysical18GetLightingFromColEb, float, (bool bLightForRender), (bLightForRender));
 
-    DECL_THISCALL_HEAD(CanPhysicalBeDamaged, _ZN9CPhysical20CanPhysicalBeDamagedE11eWeaponTypePh, b8, eWeaponType WeaponUsed, unsigned char *pBeingShotAt)
-    DECL_THISCALL_TAIL(CanPhysicalBeDamaged, WeaponUsed, pBeingShotAt)
+    DECL_THISCALL_SIMPLE(CanPhysicalBeDamaged, _ZN9CPhysical20CanPhysicalBeDamagedE11eWeaponTypePh, b8, (eWeaponType WeaponUsed, unsigned char *pBeingShotAt), (WeaponUsed, pBeingShotAt));
 
     // Virtual functions
     DECL_VIRTUALCALL_HEAD(CPhysical, ProcessEntityCollision, _ZTV9CPhysical, 23, int, CEntity* entity, CColPoint* colPoint)

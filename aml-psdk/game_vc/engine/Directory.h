@@ -20,14 +20,10 @@ DECL_CLASS(CDirectory)
     CDirectory& operator=(const CDirectory&) = delete;
 
     // Member functions
-    DECL_THISCALL_HEAD(AddItem, _ZN10CDirectory7AddItemERKNS_13DirectoryInfoE, void, const DirectoryInfo& entry)
-    DECL_THISCALL_TAIL(AddItem, entry)
-    DECL_THISCALL_HEAD(FindItem, _ZN10CDirectory8FindItemEPKcRjS2_, bool, const char* name, u32& offset, u32& size)
-    DECL_THISCALL_TAIL(FindItem, name, offset, size)
-    DECL_THISCALL_HEAD(ReadDirFile, _ZN10CDirectory11ReadDirFileEPKc, void, const char* fileName)
-    DECL_THISCALL_TAIL(ReadDirFile, fileName)
-    DECL_THISCALL_HEAD(WriteDirFile, _ZN10CDirectory12WriteDirFileEPKc, bool, const char* fileName)
-    DECL_THISCALL_TAIL(WriteDirFile, fileName)
+    DECL_THISCALL_SIMPLE(AddItem, _ZN10CDirectory7AddItemERKNS_13DirectoryInfoE, void, (const DirectoryInfo& entry), (entry));
+    DECL_THISCALL_SIMPLE(FindItem, _ZN10CDirectory8FindItemEPKcRjS2_, bool, (const char* name, u32& offset, u32& size), (name, offset, size));
+    DECL_THISCALL_SIMPLE(ReadDirFile, _ZN10CDirectory11ReadDirFileEPKc, void, (const char* fileName), (fileName));
+    DECL_THISCALL_SIMPLE(WriteDirFile, _ZN10CDirectory12WriteDirFileEPKc, bool, (const char* fileName), (fileName));
 
     // Member values
     DirectoryInfo* m_pEntries;

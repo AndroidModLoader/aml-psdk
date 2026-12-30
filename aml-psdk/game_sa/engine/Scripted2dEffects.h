@@ -54,8 +54,7 @@ DECL_CLASS(CScriptedEffectPairs)
     DECL_DTORCALL(CScriptedEffectPairs, _ZN20CScriptedEffectPairsD2Ev);
 
     // Member functions
-    DECL_THISCALL_HEAD(AddPair, _ZN20CScriptedEffectPairs7AddPairERK19CScriptedEffectPair, void, CScriptedEffectPair const& pair)
-    DECL_THISCALL_TAIL(AddPair, pair)
+    DECL_THISCALL_SIMPLE(AddPair, _ZN20CScriptedEffectPairs7AddPairERK19CScriptedEffectPair, void, (CScriptedEffectPair const& pair), (pair));
     DECL_THISCALL_SIMPLE(Flush, _ZN20CScriptedEffectPairs5FlushEv, void);
 
     // Member values

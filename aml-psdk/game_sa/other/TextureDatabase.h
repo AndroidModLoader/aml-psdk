@@ -36,11 +36,9 @@ DECL_CLASS(TextureDatabaseEntry)
     inline bool operator==(const TextureDatabaseEntry& other) const { return FuncProxy_Equals(this, other); }
     inline bool operator!=(const TextureDatabaseEntry& other) const { return !FuncProxy_Equals(this, other); }
 
-    DECL_THISCALL_HEAD(LoadInstance, _ZN20TextureDatabaseEntry12LoadInstanceERK23TextureListingContainer, RwTexture*, TextureListingContainer const& container)
-    DECL_THISCALL_TAIL(LoadInstance, container)
+    DECL_THISCALL_SIMPLE(LoadInstance, _ZN20TextureDatabaseEntry12LoadInstanceERK23TextureListingContainer, RwTexture*, (TextureListingContainer const& container), (container));
     
-    DECL_THISCALL_HEAD(LoadPNG, _ZN20TextureDatabaseEntry7LoadPNGEPKc, RwTexture*, const char *filename)
-    DECL_THISCALL_TAIL(LoadPNG, filename)
+    DECL_THISCALL_SIMPLE(LoadPNG, _ZN20TextureDatabaseEntry7LoadPNGEPKc, RwTexture*, (const char *filename), (filename));
     
     DECL_THISCALL_SIMPLE(Delete, _ZN20TextureDatabaseEntry6DeleteEv, u32);
 
@@ -72,8 +70,7 @@ DECL_CLASS(TextureListing)
     DECL_THISCALL_SIMPLE(GetRLESegSize, _ZNK14TextureListing13GetRLESegSizeEv, u32);
     DECL_THISCALL_SIMPLE(GetRQFormat, _ZNK14TextureListing11GetRQFormatEv, int);
     
-    DECL_THISCALL_HEAD(GetMipSize, _ZNK14TextureListing10GetMipSizeEj, u32, unsigned int mip)
-    DECL_THISCALL_TAIL(GetMipSize, mip)
+    DECL_THISCALL_SIMPLE(GetMipSize, _ZNK14TextureListing10GetMipSizeEj, u32, (unsigned int mip), (mip));
 
     // Member values
     u16           nameHash;
@@ -94,8 +91,7 @@ DECL_CLASS(TextureListingContainer)
     bool            ownsData;
 
     // Member functions
-    DECL_THISCALL_HEAD(CreateRaster, _ZNK23TextureListingContainer12CreateRasterERK20TextureDatabaseEntry, RwRaster*, TextureDatabaseEntry const& arg1)
-    DECL_THISCALL_TAIL(CreateRaster, arg1)
+    DECL_THISCALL_SIMPLE(CreateRaster, _ZNK23TextureListingContainer12CreateRasterERK20TextureDatabaseEntry, RwRaster*, (TextureDatabaseEntry const& arg1), (arg1));
 DECL_CLASS_END()
 CHECKSIZE(TextureListingContainer, 0x11, 0x15);
 #pragma pack(pop)
@@ -106,25 +102,21 @@ DECL_CLASS_VTABLE(TextureDatabase)
     DECL_DTORCALL_VIRTUAL(TextureDatabase, _ZN15TextureDatabaseD2Ev, _ZN15TextureDatabase, _ZTV15TextureDatabase);
 
     // Member functions
-    DECL_THISCALL_HEAD(LoadEntry, _ZN15TextureDatabase9LoadEntryEPcb, void, char *line, bool hashName)
-    DECL_THISCALL_TAIL(LoadEntry, line, hashName)
+    DECL_THISCALL_SIMPLE(LoadEntry, _ZN15TextureDatabase9LoadEntryEPcb, void, (char *line, bool hashName), (line, hashName));
 
-    DECL_THISCALL_HEAD(LoadEntries, _ZN15TextureDatabase11LoadEntriesEbb, bool, bool hashNames, bool fromBackup)
-    DECL_THISCALL_TAIL(LoadEntries, hashNames, fromBackup)
+    DECL_THISCALL_SIMPLE(LoadEntries, _ZN15TextureDatabase11LoadEntriesEbb, bool, (bool hashNames, bool fromBackup), (hashNames, fromBackup));
 
-    DECL_THISCALL_HEAD(LoadDataFile, _ZN15TextureDatabase12LoadDataFileEPKcR8TDBArrayI23TextureListingContainerE, bool,
-        const char *filename, TDBArray<TextureListingContainer> &intoArray)
-    DECL_THISCALL_TAIL(LoadDataFile, filename, intoArray)
+    DECL_THISCALL_SIMPLE(LoadDataFile, _ZN15TextureDatabase12LoadDataFileEPKcR8TDBArrayI23TextureListingContainerE, bool,
+        (const char *filename, TDBArray<TextureListingContainer> &intoArray),
+        (filename, intoArray));
 
-    DECL_THISCALL_HEAD(LoadThumbs, _ZN15TextureDatabase10LoadThumbsE21TextureDatabaseFormatb, bool, TextureDatabaseFormat forFormat, bool setEntries)
-    DECL_THISCALL_TAIL(LoadThumbs, forFormat, setEntries)
+    DECL_THISCALL_SIMPLE(LoadThumbs, _ZN15TextureDatabase10LoadThumbsE21TextureDatabaseFormatb, bool, (TextureDatabaseFormat forFormat, bool setEntries), (forFormat, setEntries));
 
-    DECL_THISCALL_HEAD(GetPNGFilename, _ZN15TextureDatabase14GetPNGFilenameEPcPKc, void, char *pngBuffer, const char *entryName)
-    DECL_THISCALL_TAIL(GetPNGFilename, pngBuffer, entryName)
+    DECL_THISCALL_SIMPLE(GetPNGFilename, _ZN15TextureDatabase14GetPNGFilenameEPcPKc, void, (char *pngBuffer, const char *entryName), (pngBuffer, entryName));
 
-    DECL_THISCALL_HEAD(LoadDataOffsets, _ZN15TextureDatabase15LoadDataOffsetsE21TextureDatabaseFormatR8TDBArrayIjERPvb, bool,
-        TextureDatabaseFormat forFormat, TDBArray<unsigned int> &offsets, void* &filePointer, bool createTOC)
-    DECL_THISCALL_TAIL(LoadDataOffsets, forFormat, offsets, filePointer, createTOC)
+    DECL_THISCALL_SIMPLE(LoadDataOffsets, _ZN15TextureDatabase15LoadDataOffsetsE21TextureDatabaseFormatR8TDBArrayIjERPvb, bool,
+        (TextureDatabaseFormat forFormat, TDBArray<unsigned int> &offsets, void* &filePointer, bool createTOC),
+        (forFormat, offsets, filePointer, createTOC));
 
     // Member values
     const char                       *name;
@@ -164,42 +156,31 @@ DECL_CLASS_BASED(TextureDatabaseRuntime, TextureDatabase)
     DECL_VALUE_PLT_U32(storedTexels, BYBIT(0x67672C, 0x84AEB0));
 
     // Member functions
-    DECL_THISCALL_HEAD(GetEntry, _ZN22TextureDatabaseRuntime8GetEntryEPKcRb, int, const char *name, bool &hasSibling)
-    DECL_THISCALL_TAIL(GetEntry, name, hasSibling)
+    DECL_THISCALL_SIMPLE(GetEntry, _ZN22TextureDatabaseRuntime8GetEntryEPKcRb, int, (const char *name, bool &hasSibling), (name, hasSibling));
 
-    DECL_THISCALL_HEAD(GetRWTexture, _ZN22TextureDatabaseRuntime12GetRWTextureEi, RwTexture*, int entryNum)
-    DECL_THISCALL_TAIL(GetRWTexture, entryNum)
+    DECL_THISCALL_SIMPLE(GetRWTexture, _ZN22TextureDatabaseRuntime12GetRWTextureEi, RwTexture*, (int entryNum), (entryNum));
     
-    DECL_THISCALL_HEAD(LoadFullTexture, _ZN22TextureDatabaseRuntime15LoadFullTextureEj, u32, unsigned int entryIndex)
-    DECL_THISCALL_TAIL(LoadFullTexture, entryIndex)
+    DECL_THISCALL_SIMPLE(LoadFullTexture, _ZN22TextureDatabaseRuntime15LoadFullTextureEj, u32, (unsigned int entryIndex), (entryIndex));
     
-    DECL_THISCALL_HEAD(StreamFullTexture, _ZN22TextureDatabaseRuntime17StreamFullTextureEj, void, unsigned int entryIndex)
-    DECL_THISCALL_TAIL(StreamFullTexture, entryIndex)
+    DECL_THISCALL_SIMPLE(StreamFullTexture, _ZN22TextureDatabaseRuntime17StreamFullTextureEj, void, (unsigned int entryIndex), (entryIndex));
     
-    DECL_THISCALL_HEAD(CancelDeletion, _ZN22TextureDatabaseRuntime14CancelDeletionEj, void, unsigned int index)
-    DECL_THISCALL_TAIL(CancelDeletion, index)
+    DECL_THISCALL_SIMPLE(CancelDeletion, _ZN22TextureDatabaseRuntime14CancelDeletionEj, void, (unsigned int index), (index));
     
     DECL_THISCALL_SIMPLE(FullyLoad, _ZN22TextureDatabaseRuntime9FullyLoadEv, void);
     
-    DECL_THISCALL_HEAD(DeleteTextures, _ZN22TextureDatabaseRuntime14DeleteTexturesEj, u32, unsigned int toDelete)
-    DECL_THISCALL_TAIL(DeleteTextures, toDelete)
+    DECL_THISCALL_SIMPLE(DeleteTextures, _ZN22TextureDatabaseRuntime14DeleteTexturesEj, u32, (unsigned int toDelete), (toDelete));
     
-    DECL_THISCALL_HEAD(UpdateTextureStreaming, _ZN22TextureDatabaseRuntime22UpdateTextureStreamingEjj, u32, unsigned int toStream, unsigned int priorityClass)
-    DECL_THISCALL_TAIL(UpdateTextureStreaming, toStream, priorityClass)
+    DECL_THISCALL_SIMPLE(UpdateTextureStreaming, _ZN22TextureDatabaseRuntime22UpdateTextureStreamingEjj, u32, (unsigned int toStream, unsigned int priorityClass), (toStream, priorityClass));
     
     DECL_THISCALL_SIMPLE(MarkTexturesAsUnrendered, _ZN22TextureDatabaseRuntime24MarkTexturesAsUnrenderedEv, void);
     
-    DECL_THISCALL_HEAD(SetAsRendered, _ZN22TextureDatabaseRuntime13SetAsRenderedEj, void, unsigned int index)
-    DECL_THISCALL_TAIL(SetAsRendered, index)
+    DECL_THISCALL_SIMPLE(SetAsRendered, _ZN22TextureDatabaseRuntime13SetAsRenderedEj, void, (unsigned int index), (index));
 
-    DECL_THISCALL_HEAD(StopStreaming, _ZN22TextureDatabaseRuntime13StopStreamingEj, void, unsigned int index)
-    DECL_THISCALL_TAIL(StopStreaming, index)
+    DECL_THISCALL_SIMPLE(StopStreaming, _ZN22TextureDatabaseRuntime13StopStreamingEj, void, (unsigned int index), (index));
 
-    DECL_THISCALL_HEAD(QueueForDeletion, _ZN22TextureDatabaseRuntime16QueueForDeletionEj, void, unsigned int index)
-    DECL_THISCALL_TAIL(QueueForDeletion, index)
+    DECL_THISCALL_SIMPLE(QueueForDeletion, _ZN22TextureDatabaseRuntime16QueueForDeletionEj, void, (unsigned int index), (index));
     
-    DECL_THISCALL_HEAD(SortEntries, _ZN22TextureDatabaseRuntime11SortEntriesEb, void, bool justEntries)
-    DECL_THISCALL_TAIL(SortEntries, justEntries)
+    DECL_THISCALL_SIMPLE(SortEntries, _ZN22TextureDatabaseRuntime11SortEntriesEb, void, (bool justEntries), (justEntries));
     
     DECL_THISCALL_SIMPLE(ReloadEntries, _ZN22TextureDatabaseRuntime13ReloadEntriesEv, void);
     DECL_THISCALL_SIMPLE(Unload, _ZN22TextureDatabaseRuntime6UnloadEv, void);

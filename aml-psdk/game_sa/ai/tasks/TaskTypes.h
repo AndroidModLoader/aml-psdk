@@ -103,8 +103,7 @@ DECL_CLASS_BASED(CTaskSimpleRunAnim, CTaskSimpleAnim)
     DECL_NEWCALL(CTaskSimpleRunAnim, BYBIT(_ZN5CTasknwEj, _ZN5CTasknwEm));
 
     // Member functions
-    DECL_THISCALL_HEAD(StartAnim, _ZN18CTaskSimpleRunAnim9StartAnimEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(StartAnim, pPed)
+    DECL_THISCALL_SIMPLE(StartAnim, _ZN18CTaskSimpleRunAnim9StartAnimEP4CPed, void, (CPed* pPed), (pPed));
 
     // Member values
     AssocGroupId m_animGroup;
@@ -189,29 +188,18 @@ DECL_CLASS_BASED(CTaskSimpleUseGun, CTaskSimple)
     DECL_VALUE_PLT_FLT(WEAPON_RE_AIM_RATE, BYBIT(0x676AF8, 0x84B638));
 
     // Member functions
-    DECL_THISCALL_HEAD(Reset, _ZN17CTaskSimpleUseGun5ResetEP4CPedP7CEntity7CVectoras, void, CPed* pPed, CEntity* pTargetEntity, CVector vecTarget, i8 nCommand, i16 nBurstLength)
-    DECL_THISCALL_TAIL(Reset, pPed, pTargetEntity, vecTarget, nCommand, nBurstLength)
-    DECL_THISCALL_HEAD(ControlGun, _ZN17CTaskSimpleUseGun10ControlGunEP4CPedP7CEntitya, bool, CPed* pPed, CEntity* pTargetEntity, i8 nCommand)
-    DECL_THISCALL_TAIL(ControlGun, pPed, pTargetEntity, nCommand)
+    DECL_THISCALL_SIMPLE(Reset, _ZN17CTaskSimpleUseGun5ResetEP4CPedP7CEntity7CVectoras, void, (CPed* pPed, CEntity* pTargetEntity, CVector vecTarget, i8 nCommand, i16 nBurstLength), (pPed, pTargetEntity, vecTarget, nCommand, nBurstLength));
+    DECL_THISCALL_SIMPLE(ControlGun, _ZN17CTaskSimpleUseGun10ControlGunEP4CPedP7CEntitya, bool, (CPed* pPed, CEntity* pTargetEntity, i8 nCommand), (pPed, pTargetEntity, nCommand));
     DECL_THISCALL_SIMPLE(PlayerPassiveControlGun, _ZN17CTaskSimpleUseGun23PlayerPassiveControlGunEv, bool);
-    DECL_THISCALL_HEAD(ControlGunMove, _ZN17CTaskSimpleUseGun14ControlGunMoveEP9CVector2D, bool, CVector2D* pMoveVec)
-    DECL_THISCALL_TAIL(ControlGunMove, pMoveVec)
-    DECL_THISCALL_HEAD(StartCountDown, _ZN17CTaskSimpleUseGun14StartCountDownEhb, void, u8 nNumIdleFrames, bool bMax)
-    DECL_THISCALL_TAIL(StartCountDown, nNumIdleFrames, bMax)
-    DECL_THISCALL_HEAD(ClearAnim, _ZN17CTaskSimpleUseGun9ClearAnimEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(ClearAnim, pPed)
-    DECL_THISCALL_HEAD(AbortIK, _ZN17CTaskSimpleUseGun7AbortIKEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(AbortIK, pPed)
-    DECL_THISCALL_HEAD(StartAnim, _ZN17CTaskSimpleUseGun9StartAnimEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(StartAnim, pPed)
-    DECL_THISCALL_HEAD(SetMoveAnim, _ZN17CTaskSimpleUseGun11SetMoveAnimEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(SetMoveAnim, pPed)
-    DECL_THISCALL_HEAD(RemoveStanceAnims, _ZN17CTaskSimpleUseGun17RemoveStanceAnimsEP4CPedf, void, CPed* pPed, float fBlendDelta)
-    DECL_THISCALL_TAIL(RemoveStanceAnims, pPed, fBlendDelta)
-    DECL_THISCALL_HEAD(FireGun, _ZN17CTaskSimpleUseGun7FireGunEP4CPedb, void, CPed* pPed, bool bLHand)
-    DECL_THISCALL_TAIL(FireGun, pPed, bLHand)
-    DECL_THISCALL_HEAD(AimGun, _ZN17CTaskSimpleUseGun6AimGunEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(AimGun, pPed)
+    DECL_THISCALL_SIMPLE(ControlGunMove, _ZN17CTaskSimpleUseGun14ControlGunMoveEP9CVector2D, bool, (CVector2D* pMoveVec), (pMoveVec));
+    DECL_THISCALL_SIMPLE(StartCountDown, _ZN17CTaskSimpleUseGun14StartCountDownEhb, void, (u8 nNumIdleFrames, bool bMax), (nNumIdleFrames, bMax));
+    DECL_THISCALL_SIMPLE(ClearAnim, _ZN17CTaskSimpleUseGun9ClearAnimEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(AbortIK, _ZN17CTaskSimpleUseGun7AbortIKEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(StartAnim, _ZN17CTaskSimpleUseGun9StartAnimEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(SetMoveAnim, _ZN17CTaskSimpleUseGun11SetMoveAnimEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(RemoveStanceAnims, _ZN17CTaskSimpleUseGun17RemoveStanceAnimsEP4CPedf, void, (CPed* pPed, float fBlendDelta), (pPed, fBlendDelta));
+    DECL_THISCALL_SIMPLE(FireGun, _ZN17CTaskSimpleUseGun7FireGunEP4CPedb, void, (CPed* pPed, bool bLHand), (pPed, bLHand));
+    DECL_THISCALL_SIMPLE(AimGun, _ZN17CTaskSimpleUseGun6AimGunEP4CPed, void, (CPed* pPed), (pPed));
 
     // Member values
     bool m_bIsFinished;
@@ -262,21 +250,14 @@ DECL_CLASS_BASED(CTaskSimpleDuck, CTaskSimple)
     DECL_OBJECT_PLT(u16 const, ms_nLengthOfDuck, BYBIT(0x678E74, 0x84FD10));
 
     // Member functions
-    DECL_THISCALL_HEAD(RestartTask, _ZN15CTaskSimpleDuck11RestartTaskEP4CPed, CTask*, CPed* pPed)
-    DECL_THISCALL_TAIL(RestartTask, pPed)
-    DECL_THISCALL_HEAD(AbortBecauseOfOtherDuck, _ZN15CTaskSimpleDuck23AbortBecauseOfOtherDuckEP4CPed, bool, CPed* pPed)
-    DECL_THISCALL_TAIL(AbortBecauseOfOtherDuck, pPed)
-    DECL_THISCALL_HEAD(ControlDuckMove, _ZN15CTaskSimpleDuck15ControlDuckMoveE9CVector2D, bool, CVector2D vecMove)
-    DECL_THISCALL_TAIL(ControlDuckMove, vecMove)
+    DECL_THISCALL_SIMPLE(RestartTask, _ZN15CTaskSimpleDuck11RestartTaskEP4CPed, CTask*, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(AbortBecauseOfOtherDuck, _ZN15CTaskSimpleDuck23AbortBecauseOfOtherDuckEP4CPed, bool, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(ControlDuckMove, _ZN15CTaskSimpleDuck15ControlDuckMoveE9CVector2D, bool, (CVector2D vecMove), (vecMove));
     DECL_THISCALL_SIMPLE(ForceStopMove, _ZN15CTaskSimpleDuck13ForceStopMoveEv, void);
-    DECL_THISCALL_HEAD(StartCountDown, _ZN15CTaskSimpleDuck14StartCountDownEhb, void, u8 nNumIdleFrames, bool bMax)
-    DECL_THISCALL_TAIL(StartCountDown, nNumIdleFrames, bMax)
-    DECL_THISCALL_HEAD(SetControlType, _ZN15CTaskSimpleDuck14SetControlTypeEh, bool, u8 nType)
-    DECL_THISCALL_TAIL(SetControlType, nType)
-    DECL_THISCALL_HEAD(SetDuckTimer, _ZN15CTaskSimpleDuck12SetDuckTimerEt, void, u16 nLengthOfDuck)
-    DECL_THISCALL_TAIL(SetDuckTimer, nLengthOfDuck)
-    DECL_THISCALL_HEAD(SetMoveAnim, _ZN15CTaskSimpleDuck11SetMoveAnimEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(SetMoveAnim, pPed)
+    DECL_THISCALL_SIMPLE(StartCountDown, _ZN15CTaskSimpleDuck14StartCountDownEhb, void, (u8 nNumIdleFrames, bool bMax), (nNumIdleFrames, bMax));
+    DECL_THISCALL_SIMPLE(SetControlType, _ZN15CTaskSimpleDuck14SetControlTypeEh, bool, (u8 nType), (nType));
+    DECL_THISCALL_SIMPLE(SetDuckTimer, _ZN15CTaskSimpleDuck12SetDuckTimerEt, void, (u16 nLengthOfDuck), (nLengthOfDuck));
+    DECL_THISCALL_SIMPLE(SetMoveAnim, _ZN15CTaskSimpleDuck11SetMoveAnimEP4CPed, void, (CPed* pPed), (pPed));
 
     // Member values
     u32 m_nStartTime;
@@ -325,35 +306,21 @@ DECL_CLASS_BASED(CTaskSimpleFight, CTaskSimple)
     DECL_OBJECT_ARRAY_PLT(CColSphere, m_sStrikeSpheres, BYBIT(0x678B68, 0x84F6F8));
 
     // Member functions
-    DECL_THISCALL_HEAD(ControlFight, _ZN16CTaskSimpleFight12ControlFightEP7CEntitya, bool, CEntity* pTargetEntity, i8 nCommand)
-    DECL_THISCALL_TAIL(ControlFight, pTargetEntity, nCommand)
-    DECL_THISCALL_HEAD(GetStrikeDamage, _ZN16CTaskSimpleFight15GetStrikeDamageEP4CPed, float, CPed* pPed)
-    DECL_THISCALL_TAIL(GetStrikeDamage, pPed)
+    DECL_THISCALL_SIMPLE(ControlFight, _ZN16CTaskSimpleFight12ControlFightEP7CEntitya, bool, (CEntity* pTargetEntity, i8 nCommand), (pTargetEntity, nCommand));
+    DECL_THISCALL_SIMPLE(GetStrikeDamage, _ZN16CTaskSimpleFight15GetStrikeDamageEP4CPed, float, (CPed* pPed), (pPed));
     DECL_THISCALL_SIMPLE(GetRange, _ZNK16CTaskSimpleFight8GetRangeEv, float);
-    DECL_THISCALL_HEAD(BeHitWhileBlocking, _ZN16CTaskSimpleFight18BeHitWhileBlockingEP4CPedS1_aa, bool, CPed* pPed, CPed* pAttacker, i8 nAttackCombo, i8 nAttackMove)
-    DECL_THISCALL_TAIL(BeHitWhileBlocking, pPed, pAttacker, nAttackCombo, nAttackMove)
-    DECL_THISCALL_HEAD(StartAnim, _ZN16CTaskSimpleFight9StartAnimEP4CPedi, void, CPed* pPed, int nNewMove)
-    DECL_THISCALL_TAIL(StartAnim, pPed, nNewMove)
-    DECL_THISCALL_HEAD(GetAvailableComboSet, _ZN16CTaskSimpleFight20GetAvailableComboSetEP4CPeda, i8, CPed* pPed, i8 nNextCommand)
-    DECL_THISCALL_TAIL(GetAvailableComboSet, pPed, nNextCommand)
-    DECL_THISCALL_HEAD(SetPlayerMoveAnim, _ZN16CTaskSimpleFight17SetPlayerMoveAnimEP10CPlayerPed, void, CPlayerPed* pPlayerPed)
-    DECL_THISCALL_TAIL(SetPlayerMoveAnim, pPlayerPed)
-    DECL_THISCALL_HEAD(FightHitPed, _ZN16CTaskSimpleFight11FightHitPedEP4CPedS1_R7CVectorS3_s, CPed*, CPed* pPed, CPed* pHitPed, CVector& vecHitPoint, CVector& vecDelta, i16 nColPieceType)
-    DECL_THISCALL_TAIL(FightHitPed, pPed, pHitPed, vecHitPoint, vecDelta, nColPieceType)
-    DECL_THISCALL_HEAD(FightHitObj, _ZN16CTaskSimpleFight11FightHitObjEP4CPedP7CObjectR7CVectorS5_sh, void, CPed* pPed, CObject* pHitObj, CVector& vecHitPoint, CVector& vecDelta, i16 nColPieceType, u8 nColSurfaceType)
-    DECL_THISCALL_TAIL(FightHitObj, pPed, pHitObj, vecHitPoint, vecDelta, nColPieceType, nColSurfaceType)
-    DECL_THISCALL_HEAD(FightStrike, _ZN16CTaskSimpleFight11FightStrikeEP4CPedR7CVector, u8, CPed* pPed, CVector& vec)
-    DECL_THISCALL_TAIL(FightStrike, pPed, vec)
-    DECL_THISCALL_HEAD(ChooseAttackPlayer, _ZN16CTaskSimpleFight18ChooseAttackPlayerEP4CPed, i16, CPed* pPed)
-    DECL_THISCALL_TAIL(ChooseAttackPlayer, pPed)
-    DECL_THISCALL_HEAD(ChooseAttackAI, _ZN16CTaskSimpleFight14ChooseAttackAIEP4CPed, i16, CPed* pPed)
-    DECL_THISCALL_TAIL(ChooseAttackAI, pPed)
-    DECL_THISCALL_HEAD(FindTargetOnGround, _ZN16CTaskSimpleFight18FindTargetOnGroundEP4CPed, bool, CPed* pPed)
-    DECL_THISCALL_TAIL(FindTargetOnGround, pPed)
-    DECL_THISCALL_HEAD(FightSetUpCol, _ZN16CTaskSimpleFight13FightSetUpColEf, void, float fRadius)
-    DECL_THISCALL_TAIL(FightSetUpCol, fRadius)
-    DECL_THISCALL_HEAD(FightHitCar, _ZN16CTaskSimpleFight11FightHitCarEP4CPedP8CVehicleR7CVectorS5_sh, void, CPed* pPed, CVehicle* pHitCar, CVector& vecHitPoint, CVector& vecDelta, i16 nColPieceType, u8 nColSurfaceType)
-    DECL_THISCALL_TAIL(FightHitCar, pPed, pHitCar, vecHitPoint, vecDelta, nColPieceType, nColSurfaceType)
+    DECL_THISCALL_SIMPLE(BeHitWhileBlocking, _ZN16CTaskSimpleFight18BeHitWhileBlockingEP4CPedS1_aa, bool, (CPed* pPed, CPed* pAttacker, i8 nAttackCombo, i8 nAttackMove), (pPed, pAttacker, nAttackCombo, nAttackMove));
+    DECL_THISCALL_SIMPLE(StartAnim, _ZN16CTaskSimpleFight9StartAnimEP4CPedi, void, (CPed* pPed, int nNewMove), (pPed, nNewMove));
+    DECL_THISCALL_SIMPLE(GetAvailableComboSet, _ZN16CTaskSimpleFight20GetAvailableComboSetEP4CPeda, i8, (CPed* pPed, i8 nNextCommand), (pPed, nNextCommand));
+    DECL_THISCALL_SIMPLE(SetPlayerMoveAnim, _ZN16CTaskSimpleFight17SetPlayerMoveAnimEP10CPlayerPed, void, (CPlayerPed* pPlayerPed), (pPlayerPed));
+    DECL_THISCALL_SIMPLE(FightHitPed, _ZN16CTaskSimpleFight11FightHitPedEP4CPedS1_R7CVectorS3_s, CPed*, (CPed* pPed, CPed* pHitPed, CVector& vecHitPoint, CVector& vecDelta, i16 nColPieceType), (pPed, pHitPed, vecHitPoint, vecDelta, nColPieceType));
+    DECL_THISCALL_SIMPLE(FightHitObj, _ZN16CTaskSimpleFight11FightHitObjEP4CPedP7CObjectR7CVectorS5_sh, void, (CPed* pPed, CObject* pHitObj, CVector& vecHitPoint, CVector& vecDelta, i16 nColPieceType, u8 nColSurfaceType), (pPed, pHitObj, vecHitPoint, vecDelta, nColPieceType, nColSurfaceType));
+    DECL_THISCALL_SIMPLE(FightStrike, _ZN16CTaskSimpleFight11FightStrikeEP4CPedR7CVector, u8, (CPed* pPed, CVector& vec), (pPed, vec));
+    DECL_THISCALL_SIMPLE(ChooseAttackPlayer, _ZN16CTaskSimpleFight18ChooseAttackPlayerEP4CPed, i16, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(ChooseAttackAI, _ZN16CTaskSimpleFight14ChooseAttackAIEP4CPed, i16, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(FindTargetOnGround, _ZN16CTaskSimpleFight18FindTargetOnGroundEP4CPed, bool, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(FightSetUpCol, _ZN16CTaskSimpleFight13FightSetUpColEf, void, (float fRadius), (fRadius));
+    DECL_THISCALL_SIMPLE(FightHitCar, _ZN16CTaskSimpleFight11FightHitCarEP4CPedP8CVehicleR7CVectorS5_sh, void, (CPed* pPed, CVehicle* pHitCar, CVector& vecHitPoint, CVector& vecDelta, i16 nColPieceType, u8 nColSurfaceType), (pPed, pHitCar, vecHitPoint, vecDelta, nColPieceType, nColSurfaceType));
 
     // Member values
     bool m_bIsFinished;
@@ -402,15 +369,11 @@ DECL_CLASS_BASED(CTaskSimpleHoldEntity, CTaskSimple)
 
     // Member functions
     DECL_THISCALL_SIMPLE(ReleaseEntity, _ZN21CTaskSimpleHoldEntity13ReleaseEntityEv, void);
-    DECL_THISCALL_HEAD(DropEntity, _ZN21CTaskSimpleHoldEntity10DropEntityEP4CPedb, void, CPed* pPed, bool bAtSpeed)
-    DECL_THISCALL_TAIL(DropEntity, pPed, bAtSpeed)
-    DECL_THISCALL_HEAD(PlayAnim, _ZN21CTaskSimpleHoldEntity8PlayAnimE11AnimationId12AssocGroupId, void, AnimationId nAnimId, AssocGroupId nAnimGroup)
-    DECL_THISCALL_TAIL(PlayAnim, nAnimId, nAnimGroup)
+    DECL_THISCALL_SIMPLE(DropEntity, _ZN21CTaskSimpleHoldEntity10DropEntityEP4CPedb, void, (CPed* pPed, bool bAtSpeed), (pPed, bAtSpeed));
+    DECL_THISCALL_SIMPLE(PlayAnim, _ZN21CTaskSimpleHoldEntity8PlayAnimE11AnimationId12AssocGroupId, void, (AnimationId nAnimId, AssocGroupId nAnimGroup), (nAnimId, nAnimGroup));
     DECL_THISCALL_SIMPLE(CanThrowEntity, _ZN21CTaskSimpleHoldEntity14CanThrowEntityEv, bool);
-    DECL_THISCALL_HEAD(ChoosePutDownHeight, _ZN21CTaskSimpleHoldEntity19ChoosePutDownHeightEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(ChoosePutDownHeight, pPed)
-    DECL_THISCALL_HEAD(StartAnim, _ZN21CTaskSimpleHoldEntity9StartAnimEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(StartAnim, pPed)
+    DECL_THISCALL_SIMPLE(ChoosePutDownHeight, _ZN21CTaskSimpleHoldEntity19ChoosePutDownHeightEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(StartAnim, _ZN21CTaskSimpleHoldEntity9StartAnimEP4CPed, void, (CPed* pPed), (pPed));
 
     // Member values
     CEntity* m_pHoldEntity;
@@ -450,10 +413,8 @@ DECL_CLASS_BASED(CTaskSimpleThrowProjectile, CTaskSimple)
     DECL_FASTCALL_SIMPLE(FinishAnimThrowProjectileCB, _ZN26CTaskSimpleThrowProjectile27FinishAnimThrowProjectileCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* pAnim, void* pData);
 
     // Member functions
-    DECL_THISCALL_HEAD(ControlThrow, _ZN26CTaskSimpleThrowProjectile12ControlThrowEbP7CEntityP7CVector, bool, bool bButtonReleased, CEntity* pEntity, CVector* pVecCoords)
-    DECL_THISCALL_TAIL(ControlThrow, bButtonReleased, pEntity, pVecCoords)
-    DECL_THISCALL_HEAD(StartAnim, _ZN26CTaskSimpleThrowProjectile9StartAnimEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(StartAnim, pPed)
+    DECL_THISCALL_SIMPLE(ControlThrow, _ZN26CTaskSimpleThrowProjectile12ControlThrowEbP7CEntityP7CVector, bool, (bool bButtonReleased, CEntity* pEntity, CVector* pVecCoords), (bButtonReleased, pEntity, pVecCoords));
+    DECL_THISCALL_SIMPLE(StartAnim, _ZN26CTaskSimpleThrowProjectile9StartAnimEP4CPed, void, (CPed* pPed), (pPed));
 
     // Member values
     bool m_bIsFinished;
@@ -491,8 +452,7 @@ DECL_CLASS_BASED(CTaskSimpleInAir, CTaskSimple)
     DECL_VALUE_PLT_FLT(ms_fMaxStuckVelocity, BYBIT(0x6769E8, 0x84B418));
 
     // Member functions
-    DECL_THISCALL_HEAD(ApplyRollAndPitch, _ZN16CTaskSimpleInAir17ApplyRollAndPitchEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(ApplyRollAndPitch, pPed)
+    DECL_THISCALL_SIMPLE(ApplyRollAndPitch, _ZN16CTaskSimpleInAir17ApplyRollAndPitchEP4CPed, void, (CPed* pPed), (pPed));
 
     // Member values
     CVector m_vecEdge;
@@ -550,18 +510,12 @@ DECL_CLASS_BASED(CTaskSimpleClimb, CTaskSimple)
     DECL_OBJECT_PLT(CColModel, ms_FindEdgeColModel, BYBIT(0x678048, 0x84E0B0));
 
     // Member functions
-    DECL_THISCALL_HEAD(GetCameraTargetPos, _ZN16CTaskSimpleClimb18GetCameraTargetPosEP4CPedR7CVector, void, CPed* pPed, CVector& vecTarget)
-    DECL_THISCALL_TAIL(GetCameraTargetPos, pPed, vecTarget)
-    DECL_THISCALL_HEAD(GetCameraStickModifier, _ZN16CTaskSimpleClimb22GetCameraStickModifierEP4CPedRfS2_S2_S2_, void, CPed* pPed, float& fAlpha, float& fBeta, float& fStickAlpha, float& fStickBeta)
-    DECL_THISCALL_TAIL(GetCameraStickModifier, pPed, fAlpha, fBeta, fStickAlpha, fStickBeta)
-    DECL_THISCALL_HEAD(TestForVault, _ZN16CTaskSimpleClimb12TestForVaultEP4CPedR7CVectorf, bool, CPed* pPed, CVector& vecHoldPos, float fHoldHeading)
-    DECL_THISCALL_TAIL(TestForVault, pPed, vecHoldPos, fHoldHeading)
-    DECL_THISCALL_HEAD(TestForStandUp, _ZN16CTaskSimpleClimb14TestForStandUpEP4CPedR7CVectorf, bool, CPed* pPed, CVector& vecHoldPos, float fHoldHeading)
-    DECL_THISCALL_TAIL(TestForStandUp, pPed, vecHoldPos, fHoldHeading)
-    DECL_THISCALL_HEAD(StartAnim, _ZN16CTaskSimpleClimb9StartAnimEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(StartAnim, pPed)
-    DECL_THISCALL_HEAD(StartSpeech, _ZNK16CTaskSimpleClimb11StartSpeechEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(StartSpeech, pPed)
+    DECL_THISCALL_SIMPLE(GetCameraTargetPos, _ZN16CTaskSimpleClimb18GetCameraTargetPosEP4CPedR7CVector, void, (CPed* pPed, CVector& vecTarget), (pPed, vecTarget));
+    DECL_THISCALL_SIMPLE(GetCameraStickModifier, _ZN16CTaskSimpleClimb22GetCameraStickModifierEP4CPedRfS2_S2_S2_, void, (CPed* pPed, float& fAlpha, float& fBeta, float& fStickAlpha, float& fStickBeta), (pPed, fAlpha, fBeta, fStickAlpha, fStickBeta));
+    DECL_THISCALL_SIMPLE(TestForVault, _ZN16CTaskSimpleClimb12TestForVaultEP4CPedR7CVectorf, bool, (CPed* pPed, CVector& vecHoldPos, float fHoldHeading), (pPed, vecHoldPos, fHoldHeading));
+    DECL_THISCALL_SIMPLE(TestForStandUp, _ZN16CTaskSimpleClimb14TestForStandUpEP4CPedR7CVectorf, bool, (CPed* pPed, CVector& vecHoldPos, float fHoldHeading), (pPed, vecHoldPos, fHoldHeading));
+    DECL_THISCALL_SIMPLE(StartAnim, _ZN16CTaskSimpleClimb9StartAnimEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(StartSpeech, _ZNK16CTaskSimpleClimb11StartSpeechEP4CPed, void, (CPed* pPed), (pPed));
 
     // Member values
     bool m_bIsFinished;
@@ -615,22 +569,14 @@ DECL_CLASS_BASED(CTaskSimpleJetPack, CTaskSimple)
     DECL_VALUE_PLT_FLT(LEG_SWING_DAMP_FRAC, BYBIT(0x679E78, 0x851D00));
 
     // Member functions
-    DECL_THISCALL_HEAD(ApplyRollAndPitch, _ZN18CTaskSimpleJetPack17ApplyRollAndPitchEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(ApplyRollAndPitch, pPed)
-    DECL_THISCALL_HEAD(RenderJetPack, _ZN18CTaskSimpleJetPack13RenderJetPackEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(RenderJetPack, pPed)
-    DECL_THISCALL_HEAD(DropJetPack, _ZN18CTaskSimpleJetPack11DropJetPackEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(DropJetPack, pPed)
-    DECL_THISCALL_HEAD(ProcessControlInput, _ZN18CTaskSimpleJetPack19ProcessControlInputEP10CPlayerPed, void, CPlayerPed* pPlayerPed)
-    DECL_THISCALL_TAIL(ProcessControlInput, pPlayerPed)
-    DECL_THISCALL_HEAD(ProcessControlAI, _ZN18CTaskSimpleJetPack16ProcessControlAIEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(ProcessControlAI, pPed)
-    DECL_THISCALL_HEAD(ProcessAnims, _ZN18CTaskSimpleJetPack12ProcessAnimsEP4CPed, bool, CPed* pPed)
-    DECL_THISCALL_TAIL(ProcessAnims, pPed)
-    DECL_THISCALL_HEAD(ProcessThrust, _ZN18CTaskSimpleJetPack13ProcessThrustEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(ProcessThrust, pPed)
-    DECL_THISCALL_HEAD(DoJetPackEffect, _ZN18CTaskSimpleJetPack15DoJetPackEffectEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(DoJetPackEffect, pPed)
+    DECL_THISCALL_SIMPLE(ApplyRollAndPitch, _ZN18CTaskSimpleJetPack17ApplyRollAndPitchEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(RenderJetPack, _ZN18CTaskSimpleJetPack13RenderJetPackEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(DropJetPack, _ZN18CTaskSimpleJetPack11DropJetPackEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(ProcessControlInput, _ZN18CTaskSimpleJetPack19ProcessControlInputEP10CPlayerPed, void, (CPlayerPed* pPlayerPed), (pPlayerPed));
+    DECL_THISCALL_SIMPLE(ProcessControlAI, _ZN18CTaskSimpleJetPack16ProcessControlAIEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(ProcessAnims, _ZN18CTaskSimpleJetPack12ProcessAnimsEP4CPed, bool, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(ProcessThrust, _ZN18CTaskSimpleJetPack13ProcessThrustEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(DoJetPackEffect, _ZN18CTaskSimpleJetPack15DoJetPackEffectEP4CPed, void, (CPed* pPed), (pPed));
     DECL_THISCALL_SIMPLE(StopJetPackEffect, _ZN18CTaskSimpleJetPack17StopJetPackEffectEv, void);
 
     // Member values
@@ -688,20 +634,13 @@ DECL_CLASS_BASED(CTaskSimpleSwim, CTaskSimple)
     DECL_VALUE_PLT_FLT(SWIM_DIVE_UNDER_ANGLE, BYBIT(0x67983C, 0x851088));
 
     // Member functions
-    DECL_THISCALL_HEAD(ApplyRollAndPitch, _ZN15CTaskSimpleSwim17ApplyRollAndPitchEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(ApplyRollAndPitch, pPed)
-    DECL_THISCALL_HEAD(ProcessControlInput, _ZN15CTaskSimpleSwim19ProcessControlInputEP10CPlayerPed, void, CPlayerPed* pPlayerPed)
-    DECL_THISCALL_TAIL(ProcessControlInput, pPlayerPed)
-    DECL_THISCALL_HEAD(ProcessControlAI, _ZN15CTaskSimpleSwim16ProcessControlAIEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(ProcessControlAI, pPed)
-    DECL_THISCALL_HEAD(ProcessSwimAnims, _ZN15CTaskSimpleSwim16ProcessSwimAnimsEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(ProcessSwimAnims, pPed)
-    DECL_THISCALL_HEAD(ProcessSwimmingResistance, _ZN15CTaskSimpleSwim25ProcessSwimmingResistanceEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(ProcessSwimmingResistance, pPed)
-    DECL_THISCALL_HEAD(ProcessEffects, _ZN15CTaskSimpleSwim14ProcessEffectsEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(ProcessEffects, pPed)
-    DECL_THISCALL_HEAD(CreateFxSystem, _ZN15CTaskSimpleSwim14CreateFxSystemEP4CPedP11RwMatrixTag, void, CPed* pPed, RwMatrix* pMat)
-    DECL_THISCALL_TAIL(CreateFxSystem, pPed, pMat)
+    DECL_THISCALL_SIMPLE(ApplyRollAndPitch, _ZN15CTaskSimpleSwim17ApplyRollAndPitchEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(ProcessControlInput, _ZN15CTaskSimpleSwim19ProcessControlInputEP10CPlayerPed, void, (CPlayerPed* pPlayerPed), (pPlayerPed));
+    DECL_THISCALL_SIMPLE(ProcessControlAI, _ZN15CTaskSimpleSwim16ProcessControlAIEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(ProcessSwimAnims, _ZN15CTaskSimpleSwim16ProcessSwimAnimsEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(ProcessSwimmingResistance, _ZN15CTaskSimpleSwim25ProcessSwimmingResistanceEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(ProcessEffects, _ZN15CTaskSimpleSwim14ProcessEffectsEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(CreateFxSystem, _ZN15CTaskSimpleSwim14CreateFxSystemEP4CPedP11RwMatrixTag, void, (CPed* pPed, RwMatrix* pMat), (pPed, pMat));
     DECL_THISCALL_SIMPLE(DestroyFxSystem, _ZN15CTaskSimpleSwim15DestroyFxSystemEv, void);
 
     // Member values
@@ -765,19 +704,13 @@ DECL_CLASS_BASED(CTaskComplexFollowPointRoute, CTaskComplex)
     DECL_OBJECT_PLT(CPointRoute, ms_pointRoute, BYBIT(0x6781AC, 0x84E370));
 
     // Member functions
-    DECL_THISCALL_HEAD(SetRoute, _ZN28CTaskComplexFollowPointRoute8SetRouteERK11CPointRouteffb, void, CPointRoute const& route, float const fTargetRadius, float const fSlowDownDistance, bool const bForce)
-    DECL_THISCALL_TAIL(SetRoute, route, fTargetRadius, fSlowDownDistance, bForce)
+    DECL_THISCALL_SIMPLE(SetRoute, _ZN28CTaskComplexFollowPointRoute8SetRouteERK11CPointRouteffb, void, (CPointRoute const& route, float const fTargetRadius, float const fSlowDownDistance, bool const bForce), (route, fTargetRadius, fSlowDownDistance, bForce));
     DECL_THISCALL_SIMPLE(GetSubTaskType, _ZN28CTaskComplexFollowPointRoute14GetSubTaskTypeEv, int);
-    DECL_THISCALL_HEAD(CreateSubTask, _ZN28CTaskComplexFollowPointRoute13CreateSubTaskEiP4CPed, CTask*, int const iTaskType, CPed* pPed)
-    DECL_THISCALL_TAIL(CreateSubTask, iTaskType, pPed)
-    DECL_THISCALL_HEAD(CalcGoToTaskType, _ZN28CTaskComplexFollowPointRoute16CalcGoToTaskTypeEP4CPedi, int, CPed* pPed, int iSubTaskType)
-    DECL_THISCALL_TAIL(CalcGoToTaskType, pPed, iSubTaskType)
-    DECL_THISCALL_HEAD(CalcBlendRatio, _ZN28CTaskComplexFollowPointRoute14CalcBlendRatioEP4CPedb, float, CPed* ped, bool slowing)
-    DECL_THISCALL_TAIL(CalcBlendRatio, ped, slowing)
-    DECL_THISCALL_HEAD(GetLastWaypoint, _ZN28CTaskComplexFollowPointRoute15GetLastWaypointEP4CPed, CVector, CPed* ped)
-    DECL_THISCALL_TAIL(GetLastWaypoint, ped)
-    DECL_THISCALL_HEAD(GetNextWaypoint, _ZN28CTaskComplexFollowPointRoute15GetNextWaypointEP4CPed, CVector, CPed* ped)
-    DECL_THISCALL_TAIL(GetNextWaypoint, ped)
+    DECL_THISCALL_SIMPLE(CreateSubTask, _ZN28CTaskComplexFollowPointRoute13CreateSubTaskEiP4CPed, CTask*, (int const iTaskType, CPed* pPed), (iTaskType, pPed));
+    DECL_THISCALL_SIMPLE(CalcGoToTaskType, _ZN28CTaskComplexFollowPointRoute16CalcGoToTaskTypeEP4CPedi, int, (CPed* pPed, int iSubTaskType), (pPed, iSubTaskType));
+    DECL_THISCALL_SIMPLE(CalcBlendRatio, _ZN28CTaskComplexFollowPointRoute14CalcBlendRatioEP4CPedb, float, (CPed* ped, bool slowing), (ped, slowing));
+    DECL_THISCALL_SIMPLE(GetLastWaypoint, _ZN28CTaskComplexFollowPointRoute15GetLastWaypointEP4CPed, CVector, (CPed* ped), (ped));
+    DECL_THISCALL_SIMPLE(GetNextWaypoint, _ZN28CTaskComplexFollowPointRoute15GetNextWaypointEP4CPed, CVector, (CPed* ped), (ped));
 
     // Member values
     int m_iMode;
@@ -853,23 +786,17 @@ DECL_CLASS_BASED(CTaskComplexWander, CTaskComplex)
     DECL_OBJECT_PLT(float const, ms_fTargetRadius, BYBIT(0x678340, 0x84E698));
 
     // Member functions
-    DECL_THISCALL_HEAD(SetDir, _ZN18CTaskComplexWander6SetDirEi, void, int const iDir)
-    DECL_THISCALL_TAIL(SetDir, iDir)
-    DECL_THISCALL_HEAD(ContinueFrom, _ZN18CTaskComplexWander12ContinueFromERKS_, void, CTaskComplexWander const& taskWander)
-    DECL_THISCALL_TAIL(ContinueFrom, taskWander)
-    DECL_THISCALL_HEAD(ComputeTargetPos, _ZNK18CTaskComplexWander16ComputeTargetPosEPK4CPedR7CVectorRK12CNodeAddress, void, CPed const* pPed, CVector& vTargetPos, CNodeAddress const& nextNode)
-    DECL_THISCALL_TAIL(ComputeTargetPos, pPed, vTargetPos, nextNode)
+    DECL_THISCALL_SIMPLE(SetDir, _ZN18CTaskComplexWander6SetDirEi, void, (int const iDir), (iDir));
+    DECL_THISCALL_SIMPLE(ContinueFrom, _ZN18CTaskComplexWander12ContinueFromERKS_, void, (CTaskComplexWander const& taskWander), (taskWander));
+    DECL_THISCALL_SIMPLE(ComputeTargetPos, _ZNK18CTaskComplexWander16ComputeTargetPosEPK4CPedR7CVectorRK12CNodeAddress, void, (CPed const* pPed, CVector& vTargetPos, CNodeAddress const& nextNode), (pPed, vTargetPos, nextNode));
     DECL_THISCALL_SIMPLE(ValidNodes, _ZNK18CTaskComplexWander10ValidNodesEv, bool);
-    DECL_THISCALL_HEAD(ComputeTargetHeading, _ZNK18CTaskComplexWander20ComputeTargetHeadingEPK4CPed, float, CPed const* pPed)
-    DECL_THISCALL_TAIL(ComputeTargetHeading, pPed)
-    DECL_THISCALL_HEAD(ScanForBlockedNodes, _ZN18CTaskComplexWander19ScanForBlockedNodesEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(ScanForBlockedNodes, pPed)
+    DECL_THISCALL_SIMPLE(ComputeTargetHeading, _ZNK18CTaskComplexWander20ComputeTargetHeadingEPK4CPed, float, (CPed const* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(ScanForBlockedNodes, _ZN18CTaskComplexWander19ScanForBlockedNodesEP4CPed, void, (CPed* pPed), (pPed));
     DECL_THISCALL_NAMED_HEAD(ScanForBlockedNode1, ScanForBlockedNode, _ZNK18CTaskComplexWander18ScanForBlockedNodeEP4CPedRK12CNodeAddress, bool, CPed* pPed, CNodeAddress const& nextNode)
     DECL_THISCALL_TAIL(ScanForBlockedNode1, pPed, nextNode)
     DECL_THISCALL_NAMED_HEAD(ScanForBlockedNode2, ScanForBlockedNode, _ZNK18CTaskComplexWander18ScanForBlockedNodeERK7CVectorPK7CEntity, bool, CVector const& arg1, CEntity const* arg2)
     DECL_THISCALL_TAIL(ScanForBlockedNode2, arg1, arg2)
-    DECL_THISCALL_HEAD(CreateSubTask, _ZN18CTaskComplexWander13CreateSubTaskEPK4CPedi, CTask*, CPed const* pPed, int const iSubTaskType)
-    DECL_THISCALL_TAIL(CreateSubTask, pPed, iSubTaskType)
+    DECL_THISCALL_SIMPLE(CreateSubTask, _ZN18CTaskComplexWander13CreateSubTaskEPK4CPedi, CTask*, (CPed const* pPed, int const iSubTaskType), (pPed, iSubTaskType));
 
     // Member values
     int m_iMoveState;
@@ -917,8 +844,7 @@ DECL_CLASS_BASED(CTaskComplexCarDrive, CTaskComplex)
     DECL_FASTCALL_SIMPLE(CreateTask, _ZN20CTaskComplexCarDrive10CreateTaskEv, CTask*);
 
     // Member functions
-    DECL_THISCALL_HEAD(CreateSubTask, _ZNK20CTaskComplexCarDrive13CreateSubTaskEiP4CPed, CTask*, int const iSubTaskType, CPed* pPed)
-    DECL_THISCALL_TAIL(CreateSubTask, iSubTaskType, pPed)
+    DECL_THISCALL_SIMPLE(CreateSubTask, _ZNK20CTaskComplexCarDrive13CreateSubTaskEiP4CPed, CTask*, (int const iSubTaskType, CPed* pPed), (iSubTaskType, pPed));
 
     // Member values
     CVehicle* m_pVehicle;
@@ -953,20 +879,14 @@ DECL_CLASS_BASED(CTaskComplexEnterCar, CTaskComplex)
 
     // Member functions
     DECL_THISCALL_SIMPLE(GetTargetPos, _ZN20CTaskComplexEnterCar12GetTargetPosEv, CVector);
-    DECL_THISCALL_HEAD(GetCameraStickModifier, _ZN20CTaskComplexEnterCar22GetCameraStickModifierEP4CPedfRfS2_S2_S2_, void, CPed* pPed, float fCamDist, float& fAlpha, float& fBeta, float& fStickAlpha, float& fStickBeta)
-    DECL_THISCALL_TAIL(GetCameraStickModifier, pPed, fCamDist, fAlpha, fBeta, fStickAlpha, fStickBeta)
+    DECL_THISCALL_SIMPLE(GetCameraStickModifier, _ZN20CTaskComplexEnterCar22GetCameraStickModifierEP4CPedfRfS2_S2_S2_, void, (CPed* pPed, float fCamDist, float& fAlpha, float& fBeta, float& fStickAlpha, float& fStickBeta), (pPed, fCamDist, fAlpha, fBeta, fStickAlpha, fStickBeta));
     DECL_THISCALL_SIMPLE(GetCameraAvoidVehicle, _ZN20CTaskComplexEnterCar21GetCameraAvoidVehicleEv, CVehicle*);
-    DECL_THISCALL_HEAD(CreateSubTask, _ZN20CTaskComplexEnterCar13CreateSubTaskEiP4CPed, CTask*, int const iSubTaskType, CPed* pPed)
-    DECL_THISCALL_TAIL(CreateSubTask, iSubTaskType, pPed)
+    DECL_THISCALL_SIMPLE(CreateSubTask, _ZN20CTaskComplexEnterCar13CreateSubTaskEiP4CPed, CTask*, (int const iSubTaskType, CPed* pPed), (iSubTaskType, pPed));
     DECL_THISCALL_SIMPLE(ComputeTargetDoorOppositeToFlag, _ZN20CTaskComplexEnterCar31ComputeTargetDoorOppositeToFlagEv, int);
-    DECL_THISCALL_HEAD(SetVehicleFlags, _ZN20CTaskComplexEnterCar15SetVehicleFlagsEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(SetVehicleFlags, pPed)
-    DECL_THISCALL_HEAD(PrepareVehicleForPedEnter, _ZN20CTaskComplexEnterCar25PrepareVehicleForPedEnterEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(PrepareVehicleForPedEnter, pPed)
-    DECL_THISCALL_HEAD(PreparePedForVehicleEnter, _ZN20CTaskComplexEnterCar25PreparePedForVehicleEnterEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(PreparePedForVehicleEnter, pPed)
-    DECL_THISCALL_HEAD(CreateTaskUtilityLineUpPedWithCar, _ZN20CTaskComplexEnterCar33CreateTaskUtilityLineUpPedWithCarEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(CreateTaskUtilityLineUpPedWithCar, pPed)
+    DECL_THISCALL_SIMPLE(SetVehicleFlags, _ZN20CTaskComplexEnterCar15SetVehicleFlagsEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(PrepareVehicleForPedEnter, _ZN20CTaskComplexEnterCar25PrepareVehicleForPedEnterEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(PreparePedForVehicleEnter, _ZN20CTaskComplexEnterCar25PreparePedForVehicleEnterEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(CreateTaskUtilityLineUpPedWithCar, _ZN20CTaskComplexEnterCar33CreateTaskUtilityLineUpPedWithCarEP4CPed, void, (CPed* pPed), (pPed));
 
     // Member values
     CVehicle* m_pTargetVehicle;
@@ -1027,16 +947,11 @@ DECL_CLASS_BASED(CTaskComplexLeaveCar, CTaskComplex)
     DECL_FASTCALL_SIMPLE(CreateTask, _ZN20CTaskComplexLeaveCar10CreateTaskEv, CTask*);
 
     // Member functions
-    DECL_THISCALL_HEAD(CreateSubTask, _ZN20CTaskComplexLeaveCar13CreateSubTaskEiP4CPed, CTask*, int const iSubTaskType, CPed* pPed)
-    DECL_THISCALL_TAIL(CreateSubTask, iSubTaskType, pPed)
-    DECL_THISCALL_HEAD(ComputeTargetDoor, _ZN20CTaskComplexLeaveCar17ComputeTargetDoorEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(ComputeTargetDoor, pPed)
-    DECL_THISCALL_HEAD(CreateTaskUtilityLineUpPedWithCar, _ZN20CTaskComplexLeaveCar33CreateTaskUtilityLineUpPedWithCarEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(CreateTaskUtilityLineUpPedWithCar, pPed)
-    DECL_THISCALL_HEAD(PrepareVehicleForPedExit, _ZN20CTaskComplexLeaveCar24PrepareVehicleForPedExitEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(PrepareVehicleForPedExit, pPed)
-    DECL_THISCALL_HEAD(PreparePedForVehicleExit, _ZN20CTaskComplexLeaveCar24PreparePedForVehicleExitEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(PreparePedForVehicleExit, pPed)
+    DECL_THISCALL_SIMPLE(CreateSubTask, _ZN20CTaskComplexLeaveCar13CreateSubTaskEiP4CPed, CTask*, (int const iSubTaskType, CPed* pPed), (iSubTaskType, pPed));
+    DECL_THISCALL_SIMPLE(ComputeTargetDoor, _ZN20CTaskComplexLeaveCar17ComputeTargetDoorEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(CreateTaskUtilityLineUpPedWithCar, _ZN20CTaskComplexLeaveCar33CreateTaskUtilityLineUpPedWithCarEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(PrepareVehicleForPedExit, _ZN20CTaskComplexLeaveCar24PrepareVehicleForPedExitEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(PreparePedForVehicleExit, _ZN20CTaskComplexLeaveCar24PreparePedForVehicleExitEP4CPed, void, (CPed* pPed), (pPed));
 
     // Member values
     CVehicle* m_pTargetVehicle;
@@ -1075,25 +990,17 @@ DECL_CLASS_BASED(CTaskSimpleCarDrive, CTaskSimple)
     DECL_FASTCALL_SIMPLE(FinishAnimCloseDoorRollingCB, _ZN19CTaskSimpleCarDrive28FinishAnimCloseDoorRollingCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* pAnim, void* pData);
 
     // Member functions
-    DECL_THISCALL_HEAD(TriggerIK, _ZN19CTaskSimpleCarDrive9TriggerIKEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(TriggerIK, pPed)
-    DECL_THISCALL_HEAD(AbortIK, _ZN19CTaskSimpleCarDrive7AbortIKEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(AbortIK, pPed)
-    DECL_THISCALL_HEAD(StartAnimDoorCloseRolling, _ZN19CTaskSimpleCarDrive25StartAnimDoorCloseRollingEPK4CPed, void, CPed const* pPed)
-    DECL_THISCALL_TAIL(StartAnimDoorCloseRolling, pPed)
-    DECL_THISCALL_HEAD(ProcessBopping, _ZN19CTaskSimpleCarDrive14ProcessBoppingEP4CPedh, void, CPed* pPed, u8 active)
-    DECL_THISCALL_TAIL(ProcessBopping, pPed, active)
-    DECL_THISCALL_HEAD(GetPedsBopInfo, _ZN19CTaskSimpleCarDrive14GetPedsBopInfoEP4CPedPiS2_, void, CPed* pPed, i32* startTime, i32* bopPhase)
-    DECL_THISCALL_TAIL(GetPedsBopInfo, pPed, startTime, bopPhase)
+    DECL_THISCALL_SIMPLE(TriggerIK, _ZN19CTaskSimpleCarDrive9TriggerIKEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(AbortIK, _ZN19CTaskSimpleCarDrive7AbortIKEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(StartAnimDoorCloseRolling, _ZN19CTaskSimpleCarDrive25StartAnimDoorCloseRollingEPK4CPed, void, (CPed const* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(ProcessBopping, _ZN19CTaskSimpleCarDrive14ProcessBoppingEP4CPedh, void, (CPed* pPed, u8 active), (pPed, active));
+    DECL_THISCALL_SIMPLE(GetPedsBopInfo, _ZN19CTaskSimpleCarDrive14GetPedsBopInfoEP4CPedPiS2_, void, (CPed* pPed, i32* startTime, i32* bopPhase), (pPed, startTime, bopPhase));
     DECL_THISCALL_SIMPLE(IsBopping, _ZN19CTaskSimpleCarDrive9IsBoppingEv, u8);
-    DECL_THISCALL_HEAD(StartBopping, _ZN19CTaskSimpleCarDrive12StartBoppingEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(StartBopping, pPed)
+    DECL_THISCALL_SIMPLE(StartBopping, _ZN19CTaskSimpleCarDrive12StartBoppingEP4CPed, void, (CPed* pPed), (pPed));
     DECL_THISCALL_SIMPLE(StopBopping, _ZN19CTaskSimpleCarDrive11StopBoppingEv, void);
     DECL_THISCALL_SIMPLE(UpdateBopping, _ZN19CTaskSimpleCarDrive13UpdateBoppingEv, void);
-    DECL_THISCALL_HEAD(ProcessHeadBopping, _ZN19CTaskSimpleCarDrive18ProcessHeadBoppingEP4CPedhf, void, CPed* pPed, u8 active, float distSqr)
-    DECL_THISCALL_TAIL(ProcessHeadBopping, pPed, active, distSqr)
-    DECL_THISCALL_HEAD(ProcessArmBopping, _ZN19CTaskSimpleCarDrive17ProcessArmBoppingEP4CPedhf, void, CPed* pPed, u8 active, float distSqr)
-    DECL_THISCALL_TAIL(ProcessArmBopping, pPed, active, distSqr)
+    DECL_THISCALL_SIMPLE(ProcessHeadBopping, _ZN19CTaskSimpleCarDrive18ProcessHeadBoppingEP4CPedhf, void, (CPed* pPed, u8 active, float distSqr), (pPed, active, distSqr));
+    DECL_THISCALL_SIMPLE(ProcessArmBopping, _ZN19CTaskSimpleCarDrive17ProcessArmBoppingEP4CPedhf, void, (CPed* pPed, u8 active, float distSqr), (pPed, active, distSqr));
 
     // Member values
     CVehicle* m_pTargetVehicle;
@@ -1134,12 +1041,9 @@ DECL_CLASS_BASED(CTaskSimpleGoTo, CTaskSimple)
     DECL_NEWCALL(CTaskSimpleGoTo, BYBIT(_ZN5CTasknwEj, _ZN5CTasknwEm));
 
     // Member functions
-    DECL_THISCALL_HEAD(HasCircledTarget, _ZN15CTaskSimpleGoTo16HasCircledTargetEP4CPed, bool, CPed* pPed)
-    DECL_THISCALL_TAIL(HasCircledTarget, pPed)
-    DECL_THISCALL_HEAD(SetUpIK, _ZN15CTaskSimpleGoTo7SetUpIKEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(SetUpIK, pPed)
-    DECL_THISCALL_HEAD(QuitIK, _ZN15CTaskSimpleGoTo6QuitIKEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(QuitIK, pPed)
+    DECL_THISCALL_SIMPLE(HasCircledTarget, _ZN15CTaskSimpleGoTo16HasCircledTargetEP4CPed, bool, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(SetUpIK, _ZN15CTaskSimpleGoTo7SetUpIKEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(QuitIK, _ZN15CTaskSimpleGoTo6QuitIKEP4CPed, void, (CPed* pPed), (pPed));
 
     // STATIC values
     DECL_OBJECT_PLT(float const, ms_fTargetRadius, BYBIT(0x677A74, 0x84D510));
@@ -1200,14 +1104,10 @@ DECL_CLASS_BASED(CTaskSimpleGoToPointFine, CTaskSimpleGoTo)
     DECL_FASTCALL_SIMPLE(BaseRatio, _ZN24CTaskSimpleGoToPointFine9BaseRatioE10eMoveState, float, eMoveState movestate);
 
     // Member functions
-    DECL_THISCALL_HEAD(Finish, _ZN24CTaskSimpleGoToPointFine6FinishEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(Finish, pPed)
-    DECL_THISCALL_HEAD(SetTargetPos, _ZN24CTaskSimpleGoToPointFine12SetTargetPosE7CVector, void, CVector targetPos)
-    DECL_THISCALL_TAIL(SetTargetPos, targetPos)
-    DECL_THISCALL_HEAD(SetMoveRatio, _ZN24CTaskSimpleGoToPointFine12SetMoveRatioEf, void, float moveRatio)
-    DECL_THISCALL_TAIL(SetMoveRatio, moveRatio)
-    DECL_THISCALL_HEAD(SetBlendedMoveAnim, _ZN24CTaskSimpleGoToPointFine18SetBlendedMoveAnimEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(SetBlendedMoveAnim, pPed)
+    DECL_THISCALL_SIMPLE(Finish, _ZN24CTaskSimpleGoToPointFine6FinishEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(SetTargetPos, _ZN24CTaskSimpleGoToPointFine12SetTargetPosE7CVector, void, (CVector targetPos), (targetPos));
+    DECL_THISCALL_SIMPLE(SetMoveRatio, _ZN24CTaskSimpleGoToPointFine12SetMoveRatioEf, void, (float moveRatio), (moveRatio));
+    DECL_THISCALL_SIMPLE(SetBlendedMoveAnim, _ZN24CTaskSimpleGoToPointFine18SetBlendedMoveAnimEP4CPed, void, (CPed* pPed), (pPed));
 
     // Member values
     float m_moveBlendRatio;
@@ -1234,10 +1134,8 @@ DECL_CLASS_BASED(CTaskSimpleAchieveHeading, CTaskSimple)
     DECL_FASTCALL_SIMPLE(CreateTask, _ZN25CTaskSimpleAchieveHeading10CreateTaskEv, CTask*);
 
     // Member functions
-    DECL_THISCALL_HEAD(SetUpIK, _ZN25CTaskSimpleAchieveHeading7SetUpIKEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(SetUpIK, pPed)
-    DECL_THISCALL_HEAD(QuitIK, _ZN25CTaskSimpleAchieveHeading6QuitIKEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(QuitIK, pPed)
+    DECL_THISCALL_SIMPLE(SetUpIK, _ZN25CTaskSimpleAchieveHeading7SetUpIKEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(QuitIK, _ZN25CTaskSimpleAchieveHeading6QuitIKEP4CPed, void, (CPed* pPed), (pPed));
 
     // STATIC values
     DECL_OBJECT_PLT(float const, ms_fHeadingChangeRateFrac, BYBIT(0x6788C8, 0x84F1B0));
@@ -1271,10 +1169,8 @@ DECL_CLASS_BASED(CTaskSimpleRunNamedAnim, CTaskSimpleAnim)
     DECL_FASTCALL_SIMPLE(FinishRunAnimMovePedCB, _ZN23CTaskSimpleRunNamedAnim22FinishRunAnimMovePedCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* pAnim, void* pData);
 
     // Member functions
-    DECL_THISCALL_HEAD(StartAnim, _ZN23CTaskSimpleRunNamedAnim9StartAnimEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(StartAnim, pPed)
-    DECL_THISCALL_HEAD(OffsetPedPosition, _ZN23CTaskSimpleRunNamedAnim17OffsetPedPositionEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(OffsetPedPosition, pPed)
+    DECL_THISCALL_SIMPLE(StartAnim, _ZN23CTaskSimpleRunNamedAnim9StartAnimEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(OffsetPedPosition, _ZN23CTaskSimpleRunNamedAnim17OffsetPedPositionEP4CPed, void, (CPed* pPed), (pPed));
 
     // Member values
     char m_animName[24];
@@ -1307,8 +1203,7 @@ DECL_CLASS_BASED(CTaskSimpleRunTimedAnim, CTaskSimpleAnim)
     DECL_NEWCALL(CTaskSimpleRunTimedAnim, BYBIT(_ZN5CTasknwEj, _ZN5CTasknwEm));
 
     // Member functions
-    DECL_THISCALL_HEAD(StartAnim, _ZN23CTaskSimpleRunTimedAnim9StartAnimEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(StartAnim, pPed)
+    DECL_THISCALL_SIMPLE(StartAnim, _ZN23CTaskSimpleRunTimedAnim9StartAnimEP4CPed, void, (CPed* pPed), (pPed));
 
     // Member values
     AssocGroupId m_animGroup;
@@ -1339,8 +1234,7 @@ DECL_CLASS_BASED(CTaskSimpleRunAnimLoopedMiddle, CTaskSimpleAnim)
     DECL_NEWCALL(CTaskSimpleRunAnimLoopedMiddle, BYBIT(_ZN5CTasknwEj, _ZN5CTasknwEm));
 
     // Member functions
-    DECL_THISCALL_HEAD(StartAnim, _ZN30CTaskSimpleRunAnimLoopedMiddle9StartAnimEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(StartAnim, pPed)
+    DECL_THISCALL_SIMPLE(StartAnim, _ZN30CTaskSimpleRunAnimLoopedMiddle9StartAnimEP4CPed, void, (CPed* pPed), (pPed));
 
     // Member values
     AssocGroupId m_animGroup;
@@ -1394,8 +1288,7 @@ DECL_CLASS_BASED(CTaskComplexSequence, CTaskComplex)
     DECL_THISCALL_TAIL(AddTask1, pTask)
     DECL_THISCALL_NAMED_HEAD(AddTask2, AddTask, _ZN20CTaskComplexSequence7AddTaskEiP5CTask, void, int const arg1, CTask* arg2)
     DECL_THISCALL_TAIL(AddTask2, arg1, arg2)
-    DECL_THISCALL_HEAD(Contains, _ZN20CTaskComplexSequence8ContainsEi, bool, int const iTaskType)
-    DECL_THISCALL_TAIL(Contains, iTaskType)
+    DECL_THISCALL_SIMPLE(Contains, _ZN20CTaskComplexSequence8ContainsEi, bool, (int const iTaskType), (iTaskType));
 
     // Member values
     int m_iProgress;
@@ -1458,10 +1351,8 @@ DECL_CLASS_BASED(CTaskComplexGoToPointAndStandStill, CTaskComplex)
     DECL_FASTCALL_SIMPLE(CreateTask, _ZN34CTaskComplexGoToPointAndStandStill10CreateTaskEv, CTask*);
 
     // Member functions
-    DECL_THISCALL_HEAD(SelectMoveState, _ZNK34CTaskComplexGoToPointAndStandStill15SelectMoveStateEP20CTaskSimpleGoToPointP4CPedff, void, CTaskSimpleGoToPoint* pGoToPoint, CPed* pPed, float fRunDistance, float fSprintDistance)
-    DECL_THISCALL_TAIL(SelectMoveState, pGoToPoint, pPed, fRunDistance, fSprintDistance)
-    DECL_THISCALL_HEAD(CreateSubTask, _ZNK34CTaskComplexGoToPointAndStandStill13CreateSubTaskEiP4CPed, CTask*, int iSubTaskType, CPed* pPed)
-    DECL_THISCALL_TAIL(CreateSubTask, iSubTaskType, pPed)
+    DECL_THISCALL_SIMPLE(SelectMoveState, _ZNK34CTaskComplexGoToPointAndStandStill15SelectMoveStateEP20CTaskSimpleGoToPointP4CPedff, void, (CTaskSimpleGoToPoint* pGoToPoint, CPed* pPed, float fRunDistance, float fSprintDistance), (pGoToPoint, pPed, fRunDistance, fSprintDistance));
+    DECL_THISCALL_SIMPLE(CreateSubTask, _ZNK34CTaskComplexGoToPointAndStandStill13CreateSubTaskEiP4CPed, CTask*, (int iSubTaskType, CPed* pPed), (iSubTaskType, pPed));
 
     // STATIC values
     DECL_OBJECT_PLT(float const, ms_fTargetRadius, BYBIT(0x677B98, 0x84D750));
@@ -1518,8 +1409,7 @@ DECL_CLASS_BASED(CTaskComplexGoToPointAndStandStillAndAchieveHeading, CTaskCompl
     DECL_FASTCALL_SIMPLE(CreateTask, _ZN51CTaskComplexGoToPointAndStandStillAndAchieveHeading10CreateTaskEv, CTask*);
 
     // Member functions
-    DECL_THISCALL_HEAD(CreateSubTask, _ZN51CTaskComplexGoToPointAndStandStillAndAchieveHeading13CreateSubTaskEi, CTask*, int iSubTaskType)
-    DECL_THISCALL_TAIL(CreateSubTask, iSubTaskType)
+    DECL_THISCALL_SIMPLE(CreateSubTask, _ZN51CTaskComplexGoToPointAndStandStillAndAchieveHeading13CreateSubTaskEi, CTask*, (int iSubTaskType), (iSubTaskType));
 
     // Member values
     int m_iMoveState;
@@ -1556,23 +1446,15 @@ DECL_CLASS_BASED(CTaskComplexFollowNodeRoute, CTaskComplex)
 
     // Member functions
     DECL_THISCALL_SIMPLE(GetRouteSize, _ZN27CTaskComplexFollowNodeRoute12GetRouteSizeEv, int);
-    DECL_THISCALL_HEAD(SetTarget, _ZN27CTaskComplexFollowNodeRoute9SetTargetEPK4CPedRK7CVectorfffb, void, CPed const* pPed, CVector const& vTarget, float const fTargetRadius, float const fSlowDownDistance, float const fFollowNodeThresholdHeightChange, bool const bForce)
-    DECL_THISCALL_TAIL(SetTarget, pPed, vTarget, fTargetRadius, fSlowDownDistance, fFollowNodeThresholdHeightChange, bForce)
-    DECL_THISCALL_HEAD(CalcGoToTaskType, _ZN27CTaskComplexFollowNodeRoute16CalcGoToTaskTypeEP4CPedi, int, CPed* pPed, int iSubTaskType)
-    DECL_THISCALL_TAIL(CalcGoToTaskType, pPed, iSubTaskType)
-    DECL_THISCALL_HEAD(CalcBlendRatio, _ZN27CTaskComplexFollowNodeRoute14CalcBlendRatioEP4CPedb, float, CPed* ped, bool slowing)
-    DECL_THISCALL_TAIL(CalcBlendRatio, ped, slowing)
-    DECL_THISCALL_HEAD(GetLastWaypoint, _ZN27CTaskComplexFollowNodeRoute15GetLastWaypointEP4CPed, CVector, CPed* ped)
-    DECL_THISCALL_TAIL(GetLastWaypoint, ped)
-    DECL_THISCALL_HEAD(GetNextWaypoint, _ZN27CTaskComplexFollowNodeRoute15GetNextWaypointEP4CPed, CVector, CPed* ped)
-    DECL_THISCALL_TAIL(GetNextWaypoint, ped)
-    DECL_THISCALL_HEAD(ComputePathNodes, _ZN27CTaskComplexFollowNodeRoute16ComputePathNodesEPK4CPed, void, CPed const* pPed)
-    DECL_THISCALL_TAIL(ComputePathNodes, pPed)
+    DECL_THISCALL_SIMPLE(SetTarget, _ZN27CTaskComplexFollowNodeRoute9SetTargetEPK4CPedRK7CVectorfffb, void, (CPed const* pPed, CVector const& vTarget, float const fTargetRadius, float const fSlowDownDistance, float const fFollowNodeThresholdHeightChange, bool const bForce), (pPed, vTarget, fTargetRadius, fSlowDownDistance, fFollowNodeThresholdHeightChange, bForce));
+    DECL_THISCALL_SIMPLE(CalcGoToTaskType, _ZN27CTaskComplexFollowNodeRoute16CalcGoToTaskTypeEP4CPedi, int, (CPed* pPed, int iSubTaskType), (pPed, iSubTaskType));
+    DECL_THISCALL_SIMPLE(CalcBlendRatio, _ZN27CTaskComplexFollowNodeRoute14CalcBlendRatioEP4CPedb, float, (CPed* ped, bool slowing), (ped, slowing));
+    DECL_THISCALL_SIMPLE(GetLastWaypoint, _ZN27CTaskComplexFollowNodeRoute15GetLastWaypointEP4CPed, CVector, (CPed* ped), (ped));
+    DECL_THISCALL_SIMPLE(GetNextWaypoint, _ZN27CTaskComplexFollowNodeRoute15GetNextWaypointEP4CPed, CVector, (CPed* ped), (ped));
+    DECL_THISCALL_SIMPLE(ComputePathNodes, _ZN27CTaskComplexFollowNodeRoute16ComputePathNodesEPK4CPed, void, (CPed const* pPed), (pPed));
     DECL_THISCALL_SIMPLE(ComputeRoute, _ZN27CTaskComplexFollowNodeRoute12ComputeRouteEv, void);
-    DECL_THISCALL_HEAD(CanGoStraightThere, _ZNK27CTaskComplexFollowNodeRoute18CanGoStraightThereERK4CPedRK7CVectorS5_f, bool, CPed const& ped, CVector const& vStart, CVector const& vTarget, float const fFollowNodeThresholdDistance)
-    DECL_THISCALL_TAIL(CanGoStraightThere, ped, vStart, vTarget, fFollowNodeThresholdDistance)
-    DECL_THISCALL_HEAD(CreateSubTask, _ZNK27CTaskComplexFollowNodeRoute13CreateSubTaskEiP4CPed, CTask*, int const iSubTaskType, CPed* pPed)
-    DECL_THISCALL_TAIL(CreateSubTask, iSubTaskType, pPed)
+    DECL_THISCALL_SIMPLE(CanGoStraightThere, _ZNK27CTaskComplexFollowNodeRoute18CanGoStraightThereERK4CPedRK7CVectorS5_f, bool, (CPed const& ped, CVector const& vStart, CVector const& vTarget, float const fFollowNodeThresholdDistance), (ped, vStart, vTarget, fFollowNodeThresholdDistance));
+    DECL_THISCALL_SIMPLE(CreateSubTask, _ZNK27CTaskComplexFollowNodeRoute13CreateSubTaskEiP4CPed, CTask*, (int const iSubTaskType, CPed* pPed), (iSubTaskType, pPed));
 
     // STATIC values
     DECL_OBJECT_PLT(float const, ms_fTargetRadius, BYBIT(0x676B6C, 0x84B720));
@@ -1629,11 +1511,9 @@ DECL_CLASS_BASED(CTaskComplexFollowPatrolRoute, CTaskComplex)
     DECL_FASTCALL_SIMPLE(CreateTask, _ZN29CTaskComplexFollowPatrolRoute10CreateTaskEv, CTask*);
 
     // Member functions
-    DECL_THISCALL_HEAD(SetRoute, _ZN29CTaskComplexFollowPatrolRoute8SetRouteERK12CPatrolRouteffb, void, CPatrolRoute const& route, float const fTargetRadius, float const fSlowDownDistance, bool const bForce)
-    DECL_THISCALL_TAIL(SetRoute, route, fTargetRadius, fSlowDownDistance, bForce)
+    DECL_THISCALL_SIMPLE(SetRoute, _ZN29CTaskComplexFollowPatrolRoute8SetRouteERK12CPatrolRouteffb, void, (CPatrolRoute const& route, float const fTargetRadius, float const fSlowDownDistance, bool const bForce), (route, fTargetRadius, fSlowDownDistance, bForce));
     DECL_THISCALL_SIMPLE(GetSubTaskType, _ZN29CTaskComplexFollowPatrolRoute14GetSubTaskTypeEv, int);
-    DECL_THISCALL_HEAD(CreateSubTask, _ZN29CTaskComplexFollowPatrolRoute13CreateSubTaskEi, CTask*, int const iTaskType)
-    DECL_THISCALL_TAIL(CreateSubTask, iTaskType)
+    DECL_THISCALL_SIMPLE(CreateSubTask, _ZN29CTaskComplexFollowPatrolRoute13CreateSubTaskEi, CTask*, (int const iTaskType), (iTaskType));
 
     // STATIC values
     DECL_OBJECT_PLT(float const, ms_fTargetRadius, BYBIT(0x6770C0, 0x84C1B8));
@@ -1742,12 +1622,9 @@ DECL_CLASS_BASED(CTaskComplexFleePoint, CTaskComplex)
     DECL_NEWCALL(CTaskComplexFleePoint, BYBIT(_ZN5CTasknwEj, _ZN5CTasknwEm));
 
     // Member functions
-    DECL_THISCALL_HEAD(SetFleePosition, _ZN21CTaskComplexFleePoint15SetFleePositionERK7CVectorfb, void, CVector const& vFleePos, float const fSafeDistance, bool const bScream)
-    DECL_THISCALL_TAIL(SetFleePosition, vFleePos, fSafeDistance, bScream)
-    DECL_THISCALL_HEAD(ComputeTargetPoint, _ZN21CTaskComplexFleePoint18ComputeTargetPointEPK4CPed, void, CPed const* pPed)
-    DECL_THISCALL_TAIL(ComputeTargetPoint, pPed)
-    DECL_THISCALL_HEAD(CreateSubTask, _ZN21CTaskComplexFleePoint13CreateSubTaskEi, CTask*, int const iSubTaskType)
-    DECL_THISCALL_TAIL(CreateSubTask, iSubTaskType)
+    DECL_THISCALL_SIMPLE(SetFleePosition, _ZN21CTaskComplexFleePoint15SetFleePositionERK7CVectorfb, void, (CVector const& vFleePos, float const fSafeDistance, bool const bScream), (vFleePos, fSafeDistance, bScream));
+    DECL_THISCALL_SIMPLE(ComputeTargetPoint, _ZN21CTaskComplexFleePoint18ComputeTargetPointEPK4CPed, void, (CPed const* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(CreateSubTask, _ZN21CTaskComplexFleePoint13CreateSubTaskEi, CTask*, (int const iSubTaskType), (iSubTaskType));
 
     // STATIC values
     DECL_OBJECT_PLT(float const, ms_fSafeDistance, BYBIT(0x676800, 0x84B058));
@@ -1783,8 +1660,7 @@ DECL_CLASS_BASED(CTaskComplexFleeEntity, CTaskComplex)
     DECL_NEWCALL(CTaskComplexFleeEntity, BYBIT(_ZN5CTasknwEj, _ZN5CTasknwEm));
 
     // Member functions
-    DECL_THISCALL_HEAD(CreateSubTask, _ZN22CTaskComplexFleeEntity13CreateSubTaskEi, CTask*, int const iSubTaskType)
-    DECL_THISCALL_TAIL(CreateSubTask, iSubTaskType)
+    DECL_THISCALL_SIMPLE(CreateSubTask, _ZN22CTaskComplexFleeEntity13CreateSubTaskEi, CTask*, (int const iSubTaskType), (iSubTaskType));
 
     // STATIC values
     DECL_OBJECT_PLT(float const, ms_fSafeDistance, BYBIT(0x676F58, 0x84BEF0));
@@ -1823,14 +1699,10 @@ DECL_CLASS_BASED(CTaskComplexSmartFleePoint, CTaskComplex)
     DECL_NEWCALL(CTaskComplexSmartFleePoint, BYBIT(_ZN5CTasknwEj, _ZN5CTasknwEm));
 
     // Member functions
-    DECL_THISCALL_HEAD(SetFleePosition, _ZN26CTaskComplexSmartFleePoint15SetFleePositionERK7CVectorfb, void, CVector const& vFleePos, float const fSafeDistance, bool const bScream)
-    DECL_THISCALL_TAIL(SetFleePosition, vFleePos, fSafeDistance, bScream)
-    DECL_THISCALL_HEAD(CreateSubTask, _ZN26CTaskComplexSmartFleePoint13CreateSubTaskEiP4CPed, CTask*, int const iSubTaskType, CPed* pPed)
-    DECL_THISCALL_TAIL(CreateSubTask, iSubTaskType, pPed)
-    DECL_THISCALL_HEAD(ComputeFleeDir, _ZNK26CTaskComplexSmartFleePoint14ComputeFleeDirEP4CPed, u8, CPed* pPed)
-    DECL_THISCALL_TAIL(ComputeFleeDir, pPed)
-    DECL_THISCALL_HEAD(SetDefaultTaskWanderDir, _ZNK26CTaskComplexSmartFleePoint23SetDefaultTaskWanderDirEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(SetDefaultTaskWanderDir, pPed)
+    DECL_THISCALL_SIMPLE(SetFleePosition, _ZN26CTaskComplexSmartFleePoint15SetFleePositionERK7CVectorfb, void, (CVector const& vFleePos, float const fSafeDistance, bool const bScream), (vFleePos, fSafeDistance, bScream));
+    DECL_THISCALL_SIMPLE(CreateSubTask, _ZN26CTaskComplexSmartFleePoint13CreateSubTaskEiP4CPed, CTask*, (int const iSubTaskType, CPed* pPed), (iSubTaskType, pPed));
+    DECL_THISCALL_SIMPLE(ComputeFleeDir, _ZNK26CTaskComplexSmartFleePoint14ComputeFleeDirEP4CPed, u8, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(SetDefaultTaskWanderDir, _ZNK26CTaskComplexSmartFleePoint23SetDefaultTaskWanderDirEP4CPed, void, (CPed* pPed), (pPed));
 
     // STATIC values
     DECL_OBJECT_PLT(float const, ms_fSafeDistance, BYBIT(0x67717C, 0x84C330));
@@ -1871,8 +1743,7 @@ DECL_CLASS_BASED(CTaskComplexSmartFleeEntity, CTaskComplex)
     DECL_FASTCALL_SIMPLE(CreateTask, _ZN27CTaskComplexSmartFleeEntity10CreateTaskEv, CTask*);
 
     // Member functions
-    DECL_THISCALL_HEAD(CreateSubTask, _ZN27CTaskComplexSmartFleeEntity13CreateSubTaskEi, CTask*, int const iSubTaskType)
-    DECL_THISCALL_TAIL(CreateSubTask, iSubTaskType)
+    DECL_THISCALL_SIMPLE(CreateSubTask, _ZN27CTaskComplexSmartFleeEntity13CreateSubTaskEi, CTask*, (int const iSubTaskType), (iSubTaskType));
 
     // STATIC values
     DECL_OBJECT_PLT(float const, ms_fSafeDistance, BYBIT(0x6774E4, 0x84CA00));
@@ -1917,8 +1788,7 @@ DECL_CLASS_BASED(CTaskComplexTurnToFaceEntityOrCoord, CTaskComplex)
     DECL_FASTCALL_SIMPLE(CreateTask, _ZN35CTaskComplexTurnToFaceEntityOrCoord10CreateTaskEv, CTask*);
 
     // Member functions
-    DECL_THISCALL_HEAD(ComputeTargetHeading, _ZNK35CTaskComplexTurnToFaceEntityOrCoord20ComputeTargetHeadingEP4CPed, float, CPed* pPed)
-    DECL_THISCALL_TAIL(ComputeTargetHeading, pPed)
+    DECL_THISCALL_SIMPLE(ComputeTargetHeading, _ZNK35CTaskComplexTurnToFaceEntityOrCoord20ComputeTargetHeadingEP4CPed, float, (CPed* pPed), (pPed));
 
     // Member values
     CEntity* m_pEntity;
@@ -1945,18 +1815,12 @@ DECL_CLASS_BASED(CTaskSimplePlayerOnFoot, CTaskSimple)
     DECL_NEWCALL(CTaskSimplePlayerOnFoot, BYBIT(_ZN5CTasknwEj, _ZN5CTasknwEm));
 
     // Member functions
-    DECL_THISCALL_HEAD(ProcessPlayerWeapon, _ZN23CTaskSimplePlayerOnFoot19ProcessPlayerWeaponEP10CPlayerPed, void, CPlayerPed* pPlayerPed)
-    DECL_THISCALL_TAIL(ProcessPlayerWeapon, pPlayerPed)
-    DECL_THISCALL_HEAD(PlayIdleAnimations, _ZN23CTaskSimplePlayerOnFoot18PlayIdleAnimationsEP10CPlayerPed, void, CPlayerPed* pPlayerPed)
-    DECL_THISCALL_TAIL(PlayIdleAnimations, pPlayerPed)
-    DECL_THISCALL_HEAD(PlayerControlZelda, _ZN23CTaskSimplePlayerOnFoot18PlayerControlZeldaEP10CPlayerPedb, void, CPlayerPed* pPlayerPed, bool const bMoveOnly)
-    DECL_THISCALL_TAIL(PlayerControlZelda, pPlayerPed, bMoveOnly)
-    DECL_THISCALL_HEAD(PlayerControlZeldaWeapon, _ZN23CTaskSimplePlayerOnFoot24PlayerControlZeldaWeaponEP10CPlayerPed, void, CPlayerPed* pPlayerPed)
-    DECL_THISCALL_TAIL(PlayerControlZeldaWeapon, pPlayerPed)
-    DECL_THISCALL_HEAD(PlayerControlFighter, _ZN23CTaskSimplePlayerOnFoot20PlayerControlFighterEP10CPlayerPed, void, CPlayerPed* pPlayerPed)
-    DECL_THISCALL_TAIL(PlayerControlFighter, pPlayerPed)
-    DECL_THISCALL_HEAD(PlayerControlDucked, _ZN23CTaskSimplePlayerOnFoot19PlayerControlDuckedEP10CPlayerPed, void, CPlayerPed* pPlayerPed)
-    DECL_THISCALL_TAIL(PlayerControlDucked, pPlayerPed)
+    DECL_THISCALL_SIMPLE(ProcessPlayerWeapon, _ZN23CTaskSimplePlayerOnFoot19ProcessPlayerWeaponEP10CPlayerPed, void, (CPlayerPed* pPlayerPed), (pPlayerPed));
+    DECL_THISCALL_SIMPLE(PlayIdleAnimations, _ZN23CTaskSimplePlayerOnFoot18PlayIdleAnimationsEP10CPlayerPed, void, (CPlayerPed* pPlayerPed), (pPlayerPed));
+    DECL_THISCALL_SIMPLE(PlayerControlZelda, _ZN23CTaskSimplePlayerOnFoot18PlayerControlZeldaEP10CPlayerPedb, void, (CPlayerPed* pPlayerPed, bool const bMoveOnly), (pPlayerPed, bMoveOnly));
+    DECL_THISCALL_SIMPLE(PlayerControlZeldaWeapon, _ZN23CTaskSimplePlayerOnFoot24PlayerControlZeldaWeaponEP10CPlayerPed, void, (CPlayerPed* pPlayerPed), (pPlayerPed));
+    DECL_THISCALL_SIMPLE(PlayerControlFighter, _ZN23CTaskSimplePlayerOnFoot20PlayerControlFighterEP10CPlayerPed, void, (CPlayerPed* pPlayerPed), (pPlayerPed));
+    DECL_THISCALL_SIMPLE(PlayerControlDucked, _ZN23CTaskSimplePlayerOnFoot19PlayerControlDuckedEP10CPlayerPed, void, (CPlayerPed* pPlayerPed), (pPlayerPed));
 
     // Member values
     CVector m_vecEdge;
@@ -1991,8 +1855,7 @@ DECL_CLASS_BASED(CTaskSimpleStealthKill, CTaskSimple)
     DECL_FASTCALL_SIMPLE(FinishAnimStealthKillCB, _ZN22CTaskSimpleStealthKill23FinishAnimStealthKillCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* pAnim, void* pData);
 
     // Member functions
-    DECL_THISCALL_HEAD(ManageAnim, _ZN22CTaskSimpleStealthKill10ManageAnimEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(ManageAnim, pPed)
+    DECL_THISCALL_SIMPLE(ManageAnim, _ZN22CTaskSimpleStealthKill10ManageAnimEP4CPed, void, (CPed* pPed), (pPed));
 
     // Member values
     bool m_bAttacker;
@@ -2026,18 +1889,12 @@ DECL_CLASS_BASED(CTaskSimpleGangDriveBy, CTaskSimple)
     DECL_FASTCALL_SIMPLE(CreateTask, _ZN22CTaskSimpleGangDriveBy10CreateTaskEv, CTask*);
 
     // Member functions
-    DECL_THISCALL_HEAD(FireGun, _ZN22CTaskSimpleGangDriveBy7FireGunEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(FireGun, pPed)
-    DECL_THISCALL_HEAD(LookForTarget, _ZN22CTaskSimpleGangDriveBy13LookForTargetEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(LookForTarget, pPed)
-    DECL_THISCALL_HEAD(PlayerTarget, _ZN22CTaskSimpleGangDriveBy12PlayerTargetEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(PlayerTarget, pPed)
-    DECL_THISCALL_HEAD(ManageAnim, _ZN22CTaskSimpleGangDriveBy10ManageAnimEP4CPed, bool, CPed* pPed)
-    DECL_THISCALL_TAIL(ManageAnim, pPed)
-    DECL_THISCALL_HEAD(AimGun, _ZN22CTaskSimpleGangDriveBy6AimGunEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(AimGun, pPed)
-    DECL_THISCALL_HEAD(LineOfSightClearForAttack, _ZN22CTaskSimpleGangDriveBy25LineOfSightClearForAttackEP4CPedR7CVector, bool, CPed* pPed, CVector& vecTarget)
-    DECL_THISCALL_TAIL(LineOfSightClearForAttack, pPed, vecTarget)
+    DECL_THISCALL_SIMPLE(FireGun, _ZN22CTaskSimpleGangDriveBy7FireGunEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(LookForTarget, _ZN22CTaskSimpleGangDriveBy13LookForTargetEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(PlayerTarget, _ZN22CTaskSimpleGangDriveBy12PlayerTargetEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(ManageAnim, _ZN22CTaskSimpleGangDriveBy10ManageAnimEP4CPed, bool, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(AimGun, _ZN22CTaskSimpleGangDriveBy6AimGunEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(LineOfSightClearForAttack, _ZN22CTaskSimpleGangDriveBy25LineOfSightClearForAttackEP4CPedR7CVector, bool, (CPed* pPed, CVector& vecTarget), (pPed, vecTarget));
 
     // STATIC values
     DECL_OBJECT_PLT(float, ANIM_LOOP_START, BYBIT(0x678CDC, 0x84F9E0));
@@ -2091,8 +1948,7 @@ DECL_CLASS_BASED(CTaskSimpleGunControl, CTaskSimple)
     DECL_FASTCALL_SIMPLE(CreateTask, _ZN21CTaskSimpleGunControl10CreateTaskEv, CTask*);
 
     // Member functions
-    DECL_THISCALL_HEAD(ChangeFiringTask, _ZN21CTaskSimpleGunControl16ChangeFiringTaskEaP7CEntityP7CVectorS3_, void, i8 nFiringTask, CEntity* pTargetEntity, CVector* pTargetPos, CVector* pMoveTarget)
-    DECL_THISCALL_TAIL(ChangeFiringTask, nFiringTask, pTargetEntity, pTargetPos, pMoveTarget)
+    DECL_THISCALL_SIMPLE(ChangeFiringTask, _ZN21CTaskSimpleGunControl16ChangeFiringTaskEaP7CEntityP7CVectorS3_, void, (i8 nFiringTask, CEntity* pTargetEntity, CVector* pTargetPos, CVector* pMoveTarget), (nFiringTask, pTargetEntity, pTargetPos, pMoveTarget));
 
     // STATIC values
     DECL_OBJECT_PLT(u32, DEFAULT_GUN_ATTACK_PERIOD, BYBIT(0x677B80, 0x84D720));
@@ -2164,8 +2020,7 @@ DECL_CLASS_BASED(CTaskSimpleDie, CTaskSimple)
     DECL_FASTCALL_SIMPLE(FinishAnimDieCB, _ZN14CTaskSimpleDie15FinishAnimDieCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* pAnim, void* pData);
 
     // Member functions
-    DECL_THISCALL_HEAD(StartAnim, _ZN14CTaskSimpleDie9StartAnimEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(StartAnim, pPed)
+    DECL_THISCALL_SIMPLE(StartAnim, _ZN14CTaskSimpleDie9StartAnimEP4CPed, void, (CPed* pPed), (pPed));
 
     // Member values
     AssocGroupId m_animGroup;
@@ -2200,10 +2055,8 @@ DECL_CLASS_BASED(CTaskSimpleFall, CTaskSimple)
     DECL_FASTCALL_SIMPLE(FinishAnimFallCB, _ZN15CTaskSimpleFall16FinishAnimFallCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* pAnim, void* pData);
 
     // Member functions
-    DECL_THISCALL_HEAD(StartAnim, _ZN15CTaskSimpleFall9StartAnimEP4CPed, bool, CPed* pPed)
-    DECL_THISCALL_TAIL(StartAnim, pPed)
-    DECL_THISCALL_HEAD(ProcessFall, _ZN15CTaskSimpleFall11ProcessFallEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(ProcessFall, pPed)
+    DECL_THISCALL_SIMPLE(StartAnim, _ZN15CTaskSimpleFall9StartAnimEP4CPed, bool, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(ProcessFall, _ZN15CTaskSimpleFall11ProcessFallEP4CPed, void, (CPed* pPed), (pPed));
 
     // Member values
     bool m_bIsFinished;
@@ -2234,8 +2087,7 @@ DECL_CLASS_BASED(CTaskSimpleGetUp, CTaskSimple)
     DECL_FASTCALL_SIMPLE(FinishAnimGetUpCB, _ZN16CTaskSimpleGetUp17FinishAnimGetUpCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* pAnim, void* pData);
 
     // Member functions
-    DECL_THISCALL_HEAD(StartAnim, _ZN16CTaskSimpleGetUp9StartAnimEP4CPed, bool, CPed* pPed)
-    DECL_THISCALL_TAIL(StartAnim, pPed)
+    DECL_THISCALL_SIMPLE(StartAnim, _ZN16CTaskSimpleGetUp9StartAnimEP4CPed, bool, (CPed* pPed), (pPed));
 
     // Member values
     bool m_bHasPedGotUp;
@@ -2296,12 +2148,9 @@ DECL_CLASS_BASED(CTaskSimpleJump, CTaskSimple)
     DECL_FASTCALL_SIMPLE(FinishAnimLaunchCB, _ZN15CTaskSimpleJump18FinishAnimLaunchCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* pAnim, void* pData);
 
     // Member functions
-    DECL_THISCALL_HEAD(StartLaunchAnim, _ZN15CTaskSimpleJump15StartLaunchAnimEP4CPed, bool, CPed* pPed)
-    DECL_THISCALL_TAIL(StartLaunchAnim, pPed)
-    DECL_THISCALL_HEAD(Launch, _ZN15CTaskSimpleJump6LaunchEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(Launch, pPed)
-    DECL_THISCALL_HEAD(HasPedHitHead, _ZN15CTaskSimpleJump13HasPedHitHeadEP4CPed, bool, CPed* pPed)
-    DECL_THISCALL_TAIL(HasPedHitHead, pPed)
+    DECL_THISCALL_SIMPLE(StartLaunchAnim, _ZN15CTaskSimpleJump15StartLaunchAnimEP4CPed, bool, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(Launch, _ZN15CTaskSimpleJump6LaunchEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(HasPedHitHead, _ZN15CTaskSimpleJump13HasPedHitHeadEP4CPed, bool, (CPed* pPed), (pPed));
 
     // Member values
     CVector m_vecEdge;
@@ -2344,8 +2193,7 @@ DECL_CLASS_BASED(CTaskComplexJump, CTaskComplex)
     DECL_NEWCALL(CTaskComplexJump, BYBIT(_ZN5CTasknwEj, _ZN5CTasknwEm));
 
     // Member functions
-    DECL_THISCALL_HEAD(CreateSubTask, _ZN16CTaskComplexJump13CreateSubTaskEiP4CPed, CTask*, int const iSubTaskType, CPed* pPed)
-    DECL_THISCALL_TAIL(CreateSubTask, iSubTaskType, pPed)
+    DECL_THISCALL_SIMPLE(CreateSubTask, _ZN16CTaskComplexJump13CreateSubTaskEiP4CPed, CTask*, (int const iSubTaskType, CPed* pPed), (iSubTaskType, pPed));
 
     // Member values
     i32 m_nForceClimb;
@@ -2377,11 +2225,9 @@ DECL_CLASS_BASED(CTaskComplexFallAndGetUp, CTaskComplex)
     DECL_FASTCALL_SIMPLE(CreateTask, _ZN24CTaskComplexFallAndGetUp10CreateTaskEv, CTask*);
 
     // Member functions
-    DECL_THISCALL_HEAD(SetDownTime, _ZN24CTaskComplexFallAndGetUp11SetDownTimeEi, void, int const iDownTime)
-    DECL_THISCALL_TAIL(SetDownTime, iDownTime)
+    DECL_THISCALL_SIMPLE(SetDownTime, _ZN24CTaskComplexFallAndGetUp11SetDownTimeEi, void, (int const iDownTime), (iDownTime));
     DECL_THISCALL_SIMPLE(IsFalling, _ZNK24CTaskComplexFallAndGetUp9IsFallingEv, bool);
-    DECL_THISCALL_HEAD(CreateSubTask, _ZN24CTaskComplexFallAndGetUp13CreateSubTaskEi, CTask*, int const iSubTaskType)
-    DECL_THISCALL_TAIL(CreateSubTask, iSubTaskType)
+    DECL_THISCALL_SIMPLE(CreateSubTask, _ZN24CTaskComplexFallAndGetUp13CreateSubTaskEi, CTask*, (int const iSubTaskType), (iSubTaskType));
 
     // Member values
     AnimationId m_animID;
@@ -2447,8 +2293,7 @@ DECL_CLASS_BASED(CTaskSimpleArrestPed, CTaskSimple)
     DECL_FASTCALL_SIMPLE(FinishAnimArrestPedCB, _ZN20CTaskSimpleArrestPed21FinishAnimArrestPedCBEP21CAnimBlendAssociationPv, void, CAnimBlendAssociation* pAnim, void* pData);
 
     // Member functions
-    DECL_THISCALL_HEAD(StartAnim, _ZN20CTaskSimpleArrestPed9StartAnimEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(StartAnim, pPed)
+    DECL_THISCALL_SIMPLE(StartAnim, _ZN20CTaskSimpleArrestPed9StartAnimEP4CPed, void, (CPed* pPed), (pPed));
 
     // Member values
     CPed* m_pArrestedPed;
@@ -2476,8 +2321,7 @@ DECL_CLASS_BASED(CTaskComplexArrestPed, CTaskComplex)
     DECL_NEWCALL(CTaskComplexArrestPed, BYBIT(_ZN5CTasknwEj, _ZN5CTasknwEm));
 
     // Member functions
-    DECL_THISCALL_HEAD(CreateSubTask, _ZN21CTaskComplexArrestPed13CreateSubTaskEiP4CPed, CTask*, int iSubTaskType, CPed* pPed)
-    DECL_THISCALL_TAIL(CreateSubTask, iSubTaskType, pPed)
+    DECL_THISCALL_SIMPLE(CreateSubTask, _ZN21CTaskComplexArrestPed13CreateSubTaskEiP4CPed, CTask*, (int iSubTaskType, CPed* pPed), (iSubTaskType, pPed));
 
     // Member values
     bool m_bNewTarget;
@@ -2507,16 +2351,11 @@ DECL_CLASS_BASED(CTaskComplexPolicePursuit, CTaskComplex)
     DECL_NEWCALL(CTaskComplexPolicePursuit, BYBIT(_ZN5CTasknwEj, _ZN5CTasknwEm));
 
     // Member functions
-    DECL_THISCALL_HEAD(SetPursuit, _ZN25CTaskComplexPolicePursuit10SetPursuitEP4CPed, bool, CPed* pPed)
-    DECL_THISCALL_TAIL(SetPursuit, pPed)
-    DECL_THISCALL_HEAD(ClearPursuit, _ZN25CTaskComplexPolicePursuit12ClearPursuitEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(ClearPursuit, pPed)
-    DECL_THISCALL_HEAD(PersistPursuit, _ZN25CTaskComplexPolicePursuit14PersistPursuitEP4CPed, bool, CPed* pPed)
-    DECL_THISCALL_TAIL(PersistPursuit, pPed)
-    DECL_THISCALL_HEAD(SetWeapon, _ZN25CTaskComplexPolicePursuit9SetWeaponEP4CPed, void, CPed* pPed)
-    DECL_THISCALL_TAIL(SetWeapon, pPed)
-    DECL_THISCALL_HEAD(CreateSubTask, _ZNK25CTaskComplexPolicePursuit13CreateSubTaskEiP4CPed, CTask*, int const iSubTaskType, CPed* pPed)
-    DECL_THISCALL_TAIL(CreateSubTask, iSubTaskType, pPed)
+    DECL_THISCALL_SIMPLE(SetPursuit, _ZN25CTaskComplexPolicePursuit10SetPursuitEP4CPed, bool, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(ClearPursuit, _ZN25CTaskComplexPolicePursuit12ClearPursuitEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(PersistPursuit, _ZN25CTaskComplexPolicePursuit14PersistPursuitEP4CPed, bool, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(SetWeapon, _ZN25CTaskComplexPolicePursuit9SetWeaponEP4CPed, void, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(CreateSubTask, _ZNK25CTaskComplexPolicePursuit13CreateSubTaskEiP4CPed, CTask*, (int const iSubTaskType, CPed* pPed), (iSubTaskType, pPed));
 
     // Member values
     u8 m_bRoadBlockCop : 1;
@@ -2589,8 +2428,7 @@ DECL_CLASS_BASED(CTaskSimpleIKChain, CTaskSimple)
     DECL_VIRTUALCALL_TAIL(arg1)
 
     // Member functions
-    DECL_THISCALL_HEAD(BlendOut, _ZN18CTaskSimpleIKChain8BlendOutEi, void, i32 blendOutTime)
-    DECL_THISCALL_TAIL(BlendOut, blendOutTime)
+    DECL_THISCALL_SIMPLE(BlendOut, _ZN18CTaskSimpleIKChain8BlendOutEi, void, (i32 blendOutTime), (blendOutTime));
     DECL_THISCALL_SIMPLE(GetIKChain, _ZN18CTaskSimpleIKChain10GetIKChainEv, IKChain_c*);
 
     // Member values
@@ -2622,8 +2460,7 @@ DECL_CLASS_BASED(CTaskSimpleIKLookAt, CTaskSimpleIKChain)
     DECL_NEWCALL(CTaskSimpleIKLookAt, BYBIT(_ZN5CTasknwEj, _ZN5CTasknwEm));
 
     // Member functions
-    DECL_THISCALL_HEAD(UpdateLookAtInfo, _ZN19CTaskSimpleIKLookAt16UpdateLookAtInfoEPcP4CPedP7CEntityii5RwV3dhfii, void, char* idString, CPed* pPed, CEntity* pEntity, i32 time, i32 offsetBoneTag, RwV3d offsetPos, u8 useTorso, float speed, i32 blendTime, i32 priority)
-    DECL_THISCALL_TAIL(UpdateLookAtInfo, idString, pPed, pEntity, time, offsetBoneTag, offsetPos, useTorso, speed, blendTime, priority)
+    DECL_THISCALL_SIMPLE(UpdateLookAtInfo, _ZN19CTaskSimpleIKLookAt16UpdateLookAtInfoEPcP4CPedP7CEntityii5RwV3dhfii, void, (char* idString, CPed* pPed, CEntity* pEntity, i32 time, i32 offsetBoneTag, RwV3d offsetPos, u8 useTorso, float speed, i32 blendTime, i32 priority), (idString, pPed, pEntity, time, offsetBoneTag, offsetPos, useTorso, speed, blendTime, priority));
     DECL_THISCALL_SIMPLE(GetLookAtEntity, _ZN19CTaskSimpleIKLookAt15GetLookAtEntityEv, CEntity*);
     DECL_THISCALL_SIMPLE(GetLookAtOffset, _ZN19CTaskSimpleIKLookAt15GetLookAtOffsetEv, CVector);
 
@@ -2641,8 +2478,7 @@ DECL_CLASS_BASED(CTaskSimpleIKPointArm, CTaskSimpleIKChain)
     DECL_NEWCALL(CTaskSimpleIKPointArm, BYBIT(_ZN5CTasknwEj, _ZN5CTasknwEm));
 
     // Member functions
-    DECL_THISCALL_HEAD(UpdatePointArmInfo, _ZN21CTaskSimpleIKPointArm18UpdatePointArmInfoEPcP7CEntityi5RwV3dfi, void, char* idString, CEntity* pEntity, i32 offsetBoneTag, RwV3d offsetPos, float speed, i32 blendTime)
-    DECL_THISCALL_TAIL(UpdatePointArmInfo, idString, pEntity, offsetBoneTag, offsetPos, speed, blendTime)
+    DECL_THISCALL_SIMPLE(UpdatePointArmInfo, _ZN21CTaskSimpleIKPointArm18UpdatePointArmInfoEPcP7CEntityi5RwV3dfi, void, (char* idString, CEntity* pEntity, i32 offsetBoneTag, RwV3d offsetPos, float speed, i32 blendTime), (idString, pEntity, offsetBoneTag, offsetPos, speed, blendTime));
     DECL_THISCALL_SIMPLE(GetPointAtEntity, _ZN21CTaskSimpleIKPointArm16GetPointAtEntityEv, CEntity*);
 
     // Member values

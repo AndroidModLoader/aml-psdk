@@ -36,24 +36,21 @@ DECL_CLASS_END()
 DECL_CLASS_BASED(CPedScanner, CEntityScanner)
     CPedScanner() = delete;
     // Member functions
-    DECL_THISCALL_HEAD(ScanForPedsInRange, _ZN11CPedScanner18ScanForPedsInRangeERK4CPed, void, CPed const& ped)
-    DECL_THISCALL_TAIL(ScanForPedsInRange, ped)
+    DECL_THISCALL_SIMPLE(ScanForPedsInRange, _ZN11CPedScanner18ScanForPedsInRangeERK4CPed, void, (CPed const& ped), (ped));
     DECL_THISCALL_SIMPLE(GetClosestPedInRange, _ZNK11CPedScanner20GetClosestPedInRangeEv, CPed*);
 
 DECL_CLASS_END()
 DECL_CLASS_BASED(CVehicleScanner, CEntityScanner)
     CVehicleScanner() = delete;
     // Member functions
-    DECL_THISCALL_HEAD(ScanForVehiclesInRange, _ZN15CVehicleScanner22ScanForVehiclesInRangeERK4CPed, void, CPed const& ped)
-    DECL_THISCALL_TAIL(ScanForVehiclesInRange, ped)
+    DECL_THISCALL_SIMPLE(ScanForVehiclesInRange, _ZN15CVehicleScanner22ScanForVehiclesInRangeERK4CPed, void, (CPed const& ped), (ped));
     DECL_THISCALL_SIMPLE(GetClosestVehicleInRange, _ZNK15CVehicleScanner24GetClosestVehicleInRangeEv, CVehicle*);
 
 DECL_CLASS_END()
 DECL_CLASS_BASED(CObjectScanner, CEntityScanner)
     CObjectScanner() = delete;
     // Member functions
-    DECL_THISCALL_HEAD(ScanForObjectsInRange, _ZN14CObjectScanner21ScanForObjectsInRangeERK4CPed, void, CPed const& ped)
-    DECL_THISCALL_TAIL(ScanForObjectsInRange, ped)
+    DECL_THISCALL_SIMPLE(ScanForObjectsInRange, _ZN14CObjectScanner21ScanForObjectsInRangeERK4CPed, void, (CPed const& ped), (ped));
     DECL_THISCALL_SIMPLE(GetClosestObjectInRange, _ZNK14CObjectScanner23GetClosestObjectInRangeEv, CObject*);
 
 DECL_CLASS_END()
@@ -61,8 +58,7 @@ CHECKSIZE(CObjectScanner, 0x50, 0x98);
 
 DECL_CLASS(CCollisionEventScanner)
     // Member functions
-    DECL_THISCALL_HEAD(ScanForCollisionEvents, _ZN22CCollisionEventScanner22ScanForCollisionEventsER4CPedP11CEventGroup, void, CPed& victim, CEventGroup* eventGroup)
-    DECL_THISCALL_TAIL(ScanForCollisionEvents, victim, eventGroup)
+    DECL_THISCALL_SIMPLE(ScanForCollisionEvents, _ZN22CCollisionEventScanner22ScanForCollisionEventsER4CPedP11CEventGroup, void, (CPed& victim, CEventGroup* eventGroup), (victim, eventGroup));
 
     bool m_bAlreadyHitByCar;
 DECL_CLASS_END()
@@ -78,14 +74,10 @@ DECL_CLASS(CAttractorScanner)
     DECL_FASTCALL_SIMPLE(GetNearestPedNotUsingAttractor, _ZN17CAttractorScanner30GetNearestPedNotUsingAttractorERK9C2dEffect, CPed*, C2dEffect const& arg1);
 
     // Member functions
-    DECL_THISCALL_HEAD(ScanForAttractorsInRange, _ZN17CAttractorScanner24ScanForAttractorsInRangeERK4CPed, void, CPed const& arg1)
-    DECL_THISCALL_TAIL(ScanForAttractorsInRange, arg1)
-    DECL_THISCALL_HEAD(ScanForAttractorsInPtrList, _ZN17CAttractorScanner26ScanForAttractorsInPtrListER8CPtrListRK4CPed, void, CPtrList& arg1, CPed const& arg2)
-    DECL_THISCALL_TAIL(ScanForAttractorsInPtrList, arg1, arg2)
-    DECL_THISCALL_HEAD(AddEffect, _ZN17CAttractorScanner9AddEffectEP9C2dEffectP7CEntityRK4CPed, void, C2dEffect* pC2dEffect1, CEntity* pCEntity2, CPed const& arg3)
-    DECL_THISCALL_TAIL(AddEffect, pC2dEffect1, pCEntity2, arg3)
-    DECL_THISCALL_HEAD(GetNearestAttractorInRange, _ZNK17CAttractorScanner26GetNearestAttractorInRangeERP9C2dEffectRP7CEntity, void, C2dEffect*& pC2dEffect1, CEntity*& pCEntity2)
-    DECL_THISCALL_TAIL(GetNearestAttractorInRange, pC2dEffect1, pCEntity2)
+    DECL_THISCALL_SIMPLE(ScanForAttractorsInRange, _ZN17CAttractorScanner24ScanForAttractorsInRangeERK4CPed, void, (CPed const& arg1), (arg1));
+    DECL_THISCALL_SIMPLE(ScanForAttractorsInPtrList, _ZN17CAttractorScanner26ScanForAttractorsInPtrListER8CPtrListRK4CPed, void, (CPtrList& arg1, CPed const& arg2), (arg1, arg2));
+    DECL_THISCALL_SIMPLE(AddEffect, _ZN17CAttractorScanner9AddEffectEP9C2dEffectP7CEntityRK4CPed, void, (C2dEffect* pC2dEffect1, CEntity* pCEntity2, CPed const& arg3), (pC2dEffect1, pCEntity2, arg3));
+    DECL_THISCALL_SIMPLE(GetNearestAttractorInRange, _ZNK17CAttractorScanner26GetNearestAttractorInRangeERP9C2dEffectRP7CEntity, void, (C2dEffect*& pC2dEffect1, CEntity*& pCEntity2), (pC2dEffect1, pCEntity2));
     DECL_THISCALL_SIMPLE(Clear, _ZN17CAttractorScanner5ClearEv, void);
 
     // Member values
@@ -109,18 +101,12 @@ DECL_CLASS(CPedAcquaintanceScanner)
     DECL_VALUE_PLT_FLT(ms_fThresholdDotProduct, BYBIT(0x67871C, 0x84EE60));
 
     // Member functions
-    DECL_THISCALL_HEAD(ScanForPedAcquaintanceEvents, _ZN23CPedAcquaintanceScanner28ScanForPedAcquaintanceEventsER4CPedPP7CEntityi, void, CPed& arg1, CEntity** pCEntity2, i32 arg3)
-    DECL_THISCALL_TAIL(ScanForPedAcquaintanceEvents, arg1, pCEntity2, arg3)
-    DECL_THISCALL_HEAD(FindClosestAcquaintance, _ZN23CPedAcquaintanceScanner23FindClosestAcquaintanceER4CPediPP7CEntityiRPS0_Ri, void, CPed& arg1, i32 arg2, CEntity** pCEntity3, i32 arg4, CPed*& pCPed5, i32& arg6)
-    DECL_THISCALL_TAIL(FindClosestAcquaintance, arg1, arg2, pCEntity3, arg4, pCPed5, arg6)
-    DECL_THISCALL_HEAD(SetTimer, _ZN23CPedAcquaintanceScanner8SetTimerEi, void, i32 arg1)
-    DECL_THISCALL_TAIL(SetTimer, arg1)
-    DECL_THISCALL_HEAD(ScanAcquaintanceTypes, _ZN23CPedAcquaintanceScanner21ScanAcquaintanceTypesERK4CPediiPS0_RS3_Ri, i32, CPed const& arg1, i32 arg2, i32 arg3, CPed* pCPed4, CPed*& pCPed5, i32& arg6)
-    DECL_THISCALL_TAIL(ScanAcquaintanceTypes, arg1, arg2, arg3, pCPed4, pCPed5, arg6)
-    DECL_THISCALL_HEAD(AddAcquaintanceEvent, _ZN23CPedAcquaintanceScanner20AddAcquaintanceEventERK4CPediPS0_, bool, CPed const& arg1, i32 arg2, CPed* pCPed3)
-    DECL_THISCALL_TAIL(AddAcquaintanceEvent, arg1, arg2, pCPed3)
-    DECL_THISCALL_HEAD(IsScanPermitted, _ZNK23CPedAcquaintanceScanner15IsScanPermittedERK4CPed, bool, CPed const& arg1)
-    DECL_THISCALL_TAIL(IsScanPermitted, arg1)
+    DECL_THISCALL_SIMPLE(ScanForPedAcquaintanceEvents, _ZN23CPedAcquaintanceScanner28ScanForPedAcquaintanceEventsER4CPedPP7CEntityi, void, (CPed& arg1, CEntity** pCEntity2, i32 arg3), (arg1, pCEntity2, arg3));
+    DECL_THISCALL_SIMPLE(FindClosestAcquaintance, _ZN23CPedAcquaintanceScanner23FindClosestAcquaintanceER4CPediPP7CEntityiRPS0_Ri, void, (CPed& arg1, i32 arg2, CEntity** pCEntity3, i32 arg4, CPed*& pCPed5, i32& arg6), (arg1, arg2, pCEntity3, arg4, pCPed5, arg6));
+    DECL_THISCALL_SIMPLE(SetTimer, _ZN23CPedAcquaintanceScanner8SetTimerEi, void, (i32 arg1), (arg1));
+    DECL_THISCALL_SIMPLE(ScanAcquaintanceTypes, _ZN23CPedAcquaintanceScanner21ScanAcquaintanceTypesERK4CPediiPS0_RS3_Ri, i32, (CPed const& arg1, i32 arg2, i32 arg3, CPed* pCPed4, CPed*& pCPed5, i32& arg6), (arg1, arg2, arg3, pCPed4, pCPed5, arg6));
+    DECL_THISCALL_SIMPLE(AddAcquaintanceEvent, _ZN23CPedAcquaintanceScanner20AddAcquaintanceEventERK4CPediPS0_, bool, (CPed const& arg1, i32 arg2, CPed* pCPed3), (arg1, arg2, pCPed3));
+    DECL_THISCALL_SIMPLE(IsScanPermitted, _ZNK23CPedAcquaintanceScanner15IsScanPermittedERK4CPed, bool, (CPed const& arg1), (arg1));
 
     // Member values
     CTaskTimer m_timer;
@@ -131,8 +117,7 @@ DECL_CLASS_END()
 
 DECL_CLASS(CObjectPotentialCollisionScanner)
     // Member functions
-    DECL_THISCALL_HEAD(ScanForObjectPotentialCollisionEvents, _ZN32CObjectPotentialCollisionScanner37ScanForObjectPotentialCollisionEventsERK4CPed, void, CPed const& ped)
-    DECL_THISCALL_TAIL(ScanForObjectPotentialCollisionEvents, ped)
+    DECL_THISCALL_SIMPLE(ScanForObjectPotentialCollisionEvents, _ZN32CObjectPotentialCollisionScanner37ScanForObjectPotentialCollisionEventsERK4CPed, void, (CPed const& ped), (ped));
 
     inline CTaskTimer* GetTimer() { return &m_timer; }
 
@@ -148,8 +133,7 @@ CHECKSIZE(CObjectPotentialCollisionScanner, 0xC, 0xC);
 
 DECL_CLASS(CVehiclePotentialCollisionScanner)
     // Member functions
-    DECL_THISCALL_HEAD(ScanForVehiclePotentialCollisionEvents, _ZN33CVehiclePotentialCollisionScanner38ScanForVehiclePotentialCollisionEventsERK4CPedPP7CEntityi, void, CPed const& ped, CEntity** entities, i32 count)
-    DECL_THISCALL_TAIL(ScanForVehiclePotentialCollisionEvents, ped, entities, count)
+    DECL_THISCALL_SIMPLE(ScanForVehiclePotentialCollisionEvents, _ZN33CVehiclePotentialCollisionScanner38ScanForVehiclePotentialCollisionEventsERK4CPedPP7CEntityi, void, (CPed const& ped, CEntity** entities, i32 count), (ped, entities, count));
 
     inline CTaskTimer* GetTimer() { return &m_timer; }
 
@@ -171,8 +155,7 @@ CHECKSIZE(CVehiclePotentialCollisionScanner, 0xC, 0xC);
 
 DECL_CLASS(CPedPotentialCollisionScanner)
     // Member functions
-    DECL_THISCALL_HEAD(ScanForPedPotentialCollisionEvents, _ZNK29CPedPotentialCollisionScanner34ScanForPedPotentialCollisionEventsERK4CPedPS0_, void, CPed const& ped, CPed* otherPed)
-    DECL_THISCALL_TAIL(ScanForPedPotentialCollisionEvents, ped, otherPed)
+    DECL_THISCALL_SIMPLE(ScanForPedPotentialCollisionEvents, _ZNK29CPedPotentialCollisionScanner34ScanForPedPotentialCollisionEventsERK4CPedPS0_, void, (CPed const& ped, CPed* otherPed), (ped, otherPed));
 
     // STATIC values
     DECL_OBJECT_PLT(float const, ms_fPedAvoidDistance, BYBIT(0x679888, 0x851128));
@@ -181,8 +164,7 @@ CHECKSIZE(CPedPotentialCollisionScanner, 0x1, 0x1);
 
 DECL_CLASS(CNearbyFireScanner)
     // Member functions
-    DECL_THISCALL_HEAD(ScanForNearbyFires, _ZN18CNearbyFireScanner18ScanForNearbyFiresERK4CPed, void, CPed const& ped)
-    DECL_THISCALL_TAIL(ScanForNearbyFires, ped)
+    DECL_THISCALL_SIMPLE(ScanForNearbyFires, _ZN18CNearbyFireScanner18ScanForNearbyFiresERK4CPed, void, (CPed const& ped), (ped));
 
     inline CTaskTimer* GetTimer() { return &m_timer; }
 
@@ -198,10 +180,8 @@ CHECKSIZE(CNearbyFireScanner, 0xC, 0xC);
 
 DECL_CLASS(CSexyPedScanner)
     // Member functions
-    DECL_THISCALL_HEAD(ScanForSexyPedEvents, _ZN15CSexyPedScanner20ScanForSexyPedEventsERK4CPedPP7CEntityi, void, CPed const& ped, CEntity** entities, i32 count)
-    DECL_THISCALL_TAIL(ScanForSexyPedEvents, ped, entities, count)
-    DECL_THISCALL_HEAD(IsScanPermitted, _ZNK15CSexyPedScanner15IsScanPermittedERK4CPed, bool, CPed const& ped)
-    DECL_THISCALL_TAIL(IsScanPermitted, ped)
+    DECL_THISCALL_SIMPLE(ScanForSexyPedEvents, _ZN15CSexyPedScanner20ScanForSexyPedEventsERK4CPedPP7CEntityi, void, (CPed const& ped, CEntity** entities, i32 count), (ped, entities, count));
+    DECL_THISCALL_SIMPLE(IsScanPermitted, _ZNK15CSexyPedScanner15IsScanPermittedERK4CPed, bool, (CPed const& ped), (ped));
 
     inline CTaskTimer* GetTimer() { return &m_timer; }
 
@@ -224,10 +204,8 @@ DECL_CLASS(CEventScanner)
     DECL_VALUE_PLT_U32(m_sDeadPedWalkingTimer, BYBIT(0x679798, 0x850F38));
 
     // Member functions
-    DECL_THISCALL_HEAD(ScanForEvents, _ZN13CEventScanner13ScanForEventsER4CPed, void, CPed& arg1)
-    DECL_THISCALL_TAIL(ScanForEvents, arg1)
-    DECL_THISCALL_HEAD(ScanForEventsNow, _ZN13CEventScanner16ScanForEventsNowERK4CPedi, void, CPed const& arg1, i32 arg2)
-    DECL_THISCALL_TAIL(ScanForEventsNow, arg1, arg2)
+    DECL_THISCALL_SIMPLE(ScanForEvents, _ZN13CEventScanner13ScanForEventsER4CPed, void, (CPed& arg1), (arg1));
+    DECL_THISCALL_SIMPLE(ScanForEventsNow, _ZN13CEventScanner16ScanForEventsNowERK4CPedi, void, (CPed const& arg1, i32 arg2), (arg1, arg2));
     DECL_THISCALL_SIMPLE(Clear, _ZN13CEventScanner5ClearEv, void);
 
     // Member values

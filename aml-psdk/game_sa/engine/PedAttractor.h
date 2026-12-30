@@ -29,29 +29,21 @@ DECL_CLASS(CPedAttractor)
     DECL_CTORCALL_ARG_TAIL(pEffect, pEntity, iMoveState, iMaxNoOfPeds, fSpacing, fAchieveQueueTime, fAchieveQueueShuffleTime, fArriveRange, fHeadingRange, fDeltaPos, fDeltaHeading)
     DECL_NEWCALL(CPedAttractor, BYBIT(_ZN13CPedAttractornwEj, _ZN13CPedAttractornwEm));
     DECL_DLCALL(CPedAttractor, _ZN13CPedAttractordlEPv);
-    DECL_THISCALL_HEAD(GetTaskForPed, _ZNK13CPedAttractor13GetTaskForPedEP4CPed, CTask*, CPed* pPed)
-    DECL_THISCALL_TAIL(GetTaskForPed, pPed)
+    DECL_THISCALL_SIMPLE(GetTaskForPed, _ZNK13CPedAttractor13GetTaskForPedEP4CPed, CTask*, (CPed* pPed), (pPed));
     DECL_THISCALL_SIMPLE(AbortPedTasks, _ZN13CPedAttractor13AbortPedTasksEv, void);
     DECL_THISCALL_SIMPLE(GetHeadOfQueue, _ZNK13CPedAttractor14GetHeadOfQueueEv, CPed*);
     DECL_THISCALL_SIMPLE(GetTailOfQueue, _ZNK13CPedAttractor14GetTailOfQueueEv, CPed*);
-    DECL_THISCALL_HEAD(GetQueueSlot, _ZNK13CPedAttractor12GetQueueSlotEPK4CPed, int, CPed const* pPed)
-    DECL_THISCALL_TAIL(GetQueueSlot, pPed)
+    DECL_THISCALL_SIMPLE(GetQueueSlot, _ZNK13CPedAttractor12GetQueueSlotEPK4CPed, int, (CPed const* pPed), (pPed));
     DECL_THISCALL_SIMPLE(GetNoOfRegisteredPeds, _ZNK13CPedAttractor21GetNoOfRegisteredPedsEv, int);
-    DECL_THISCALL_HEAD(ComputeAttractTime, _ZNK13CPedAttractor18ComputeAttractTimeEibRf, void, int const iSlot, bool bHasArrived, float& fAttractTime)
-    DECL_THISCALL_TAIL(ComputeAttractTime, iSlot, bHasArrived, fAttractTime)
+    DECL_THISCALL_SIMPLE(ComputeAttractTime, _ZNK13CPedAttractor18ComputeAttractTimeEibRf, void, (int const iSlot, bool bHasArrived, float& fAttractTime), (iSlot, bHasArrived, fAttractTime));
     DECL_THISCALL_SIMPLE(ComputeFreeSlot, _ZNK13CPedAttractor15ComputeFreeSlotEv, int);
     DECL_THISCALL_SIMPLE(ComputeDeltaPos, _ZNK13CPedAttractor15ComputeDeltaPosEv, float);
     DECL_THISCALL_SIMPLE(ComputeDeltaHeading, _ZNK13CPedAttractor19ComputeDeltaHeadingEv, float);
-    DECL_THISCALL_HEAD(RegisterPed, _ZN13CPedAttractor11RegisterPedEP4CPed, bool, CPed* pPed)
-    DECL_THISCALL_TAIL(RegisterPed, pPed)
-    DECL_THISCALL_HEAD(DeRegisterPed, _ZN13CPedAttractor13DeRegisterPedEP4CPed, bool, CPed* pPed)
-    DECL_THISCALL_TAIL(DeRegisterPed, pPed)
-    DECL_THISCALL_HEAD(BroadcastArrival, _ZN13CPedAttractor16BroadcastArrivalEP4CPed, bool, CPed* pPed)
-    DECL_THISCALL_TAIL(BroadcastArrival, pPed)
-    DECL_THISCALL_HEAD(IsRegisteredWithPed, _ZNK13CPedAttractor19IsRegisteredWithPedEPK4CPed, bool, CPed const* pPed)
-    DECL_THISCALL_TAIL(IsRegisteredWithPed, pPed)
-    DECL_THISCALL_HEAD(SetTaskForPed, _ZN13CPedAttractor13SetTaskForPedEP4CPedP5CTask, void, CPed* pPed, CTask* pTask)
-    DECL_THISCALL_TAIL(SetTaskForPed, pPed, pTask)
+    DECL_THISCALL_SIMPLE(RegisterPed, _ZN13CPedAttractor11RegisterPedEP4CPed, bool, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(DeRegisterPed, _ZN13CPedAttractor13DeRegisterPedEP4CPed, bool, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(BroadcastArrival, _ZN13CPedAttractor16BroadcastArrivalEP4CPed, bool, (CPed* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(IsRegisteredWithPed, _ZNK13CPedAttractor19IsRegisteredWithPedEPK4CPed, bool, (CPed const* pPed), (pPed));
+    DECL_THISCALL_SIMPLE(SetTaskForPed, _ZN13CPedAttractor13SetTaskForPedEP4CPedP5CTask, void, (CPed* pPed, CTask* pTask), (pPed, pTask));
 
     // STATIC values
     DECL_OBJECT_PLT(SArray<const CTask*>, ms_tasks, BYBIT(0x6787E0, 0x84EFE8));
@@ -89,42 +81,29 @@ CHECKSIZE(CPedAttractorPedPlacer, 0x4, 0x4);
 
 DECL_CLASS(CPedAttractorManager)
     // Member functions
-    DECL_THISCALL_HEAD(RegisterPedWithAttractor, _ZN20CPedAttractorManager24RegisterPedWithAttractorEP4CPedP9C2dEffectP7CEntityi, CPedAttractor*, CPed* pPed, C2dEffect* pEffect, CEntity* pEntity, int const iMoveState)
-    DECL_THISCALL_TAIL(RegisterPedWithAttractor, pPed, pEffect, pEntity, iMoveState)
-    DECL_THISCALL_HEAD(BroadcastArrival, _ZN20CPedAttractorManager16BroadcastArrivalEP4CPedP13CPedAttractor, bool, CPed* pPed, CPedAttractor* pAttractor)
-    DECL_THISCALL_TAIL(BroadcastArrival, pPed, pAttractor)
-    DECL_THISCALL_HEAD(BroadcastDeparture, _ZN20CPedAttractorManager18BroadcastDepartureEP4CPedP13CPedAttractor, bool, CPed* pPed, CPedAttractor* pAttractor)
-    DECL_THISCALL_TAIL(BroadcastDeparture, pPed, pAttractor)
-    DECL_THISCALL_HEAD(IsPedRegisteredWithEffect, _ZNK20CPedAttractorManager25IsPedRegisteredWithEffectEP4CPed, bool, CPed* pPed)
-    DECL_THISCALL_TAIL(IsPedRegisteredWithEffect, pPed)
+    DECL_THISCALL_SIMPLE(RegisterPedWithAttractor, _ZN20CPedAttractorManager24RegisterPedWithAttractorEP4CPedP9C2dEffectP7CEntityi, CPedAttractor*, (CPed* pPed, C2dEffect* pEffect, CEntity* pEntity, int const iMoveState), (pPed, pEffect, pEntity, iMoveState));
+    DECL_THISCALL_SIMPLE(BroadcastArrival, _ZN20CPedAttractorManager16BroadcastArrivalEP4CPedP13CPedAttractor, bool, (CPed* pPed, CPedAttractor* pAttractor), (pPed, pAttractor));
+    DECL_THISCALL_SIMPLE(BroadcastDeparture, _ZN20CPedAttractorManager18BroadcastDepartureEP4CPedP13CPedAttractor, bool, (CPed* pPed, CPedAttractor* pAttractor), (pPed, pAttractor));
+    DECL_THISCALL_SIMPLE(IsPedRegisteredWithEffect, _ZNK20CPedAttractorManager25IsPedRegisteredWithEffectEP4CPed, bool, (CPed* pPed), (pPed));
     DECL_THISCALL_NAMED_HEAD(IsPedRegisteredWithEffect2, IsPedRegisteredWithEffect, _ZNK20CPedAttractorManager25IsPedRegisteredWithEffectEP4CPedPK9C2dEffectPK7CEntity, bool, CPed* arg1, C2dEffect const* arg2, CEntity const* arg3)
     DECL_THISCALL_TAIL(IsPedRegisteredWithEffect2, arg1, arg2, arg3)
-    DECL_THISCALL_HEAD(HasEmptySlot, _ZNK20CPedAttractorManager12HasEmptySlotEPK9C2dEffectPK7CEntity, bool, C2dEffect const* pEffect, CEntity const* pEntity)
-    DECL_THISCALL_TAIL(HasEmptySlot, pEffect, pEntity)
-    DECL_THISCALL_HEAD(DeRegisterPed, _ZN20CPedAttractorManager13DeRegisterPedEP4CPedP13CPedAttractor, bool, CPed* arg1, CPedAttractor* arg2)
-    DECL_THISCALL_TAIL(DeRegisterPed, arg1, arg2)
-    DECL_THISCALL_HEAD(RemoveEffect, _ZNK20CPedAttractorManager12RemoveEffectEPK9C2dEffect, bool, C2dEffect const* pEffect)
-    DECL_THISCALL_TAIL(RemoveEffect, pEffect)
-    DECL_THISCALL_HEAD(HasQueueTailArrivedAtSlot, _ZN20CPedAttractorManager25HasQueueTailArrivedAtSlotEPK9C2dEffectPK7CEntity, bool, C2dEffect const* pEffect, CEntity const* pEntity)
-    DECL_THISCALL_TAIL(HasQueueTailArrivedAtSlot, pEffect, pEntity)
+    DECL_THISCALL_SIMPLE(HasEmptySlot, _ZNK20CPedAttractorManager12HasEmptySlotEPK9C2dEffectPK7CEntity, bool, (C2dEffect const* pEffect, CEntity const* pEntity), (pEffect, pEntity));
+    DECL_THISCALL_SIMPLE(DeRegisterPed, _ZN20CPedAttractorManager13DeRegisterPedEP4CPedP13CPedAttractor, bool, (CPed* arg1, CPedAttractor* arg2), (arg1, arg2));
+    DECL_THISCALL_SIMPLE(RemoveEffect, _ZNK20CPedAttractorManager12RemoveEffectEPK9C2dEffect, bool, (C2dEffect const* pEffect), (pEffect));
+    DECL_THISCALL_SIMPLE(HasQueueTailArrivedAtSlot, _ZN20CPedAttractorManager25HasQueueTailArrivedAtSlotEPK9C2dEffectPK7CEntity, bool, (C2dEffect const* pEffect, CEntity const* pEntity), (pEffect, pEntity));
     DECL_FASTCALL_SIMPLE(ComputeEffectPos, _ZN20CPedAttractorManager16ComputeEffectPosEPK9C2dEffectRK7CMatrixR7CVector, void, C2dEffect const* pEffect, CMatrix const& mat, CVector& vPos);
     DECL_FASTCALL_SIMPLE(ComputeEffectQueueDir, _ZN20CPedAttractorManager21ComputeEffectQueueDirEPK9C2dEffectRK7CMatrixR7CVector, void, C2dEffect const* pEffect, CMatrix const& mat, CVector& vQueueDir);
     DECL_FASTCALL_SIMPLE(ComputeEffectUseDir, _ZN20CPedAttractorManager19ComputeEffectUseDirEPK9C2dEffectRK7CMatrixR7CVector, void, C2dEffect const* pEffect, CMatrix const& mat, CVector& vUseDir);
     DECL_FASTCALL_SIMPLE(ComputeEffectForwardDir, _ZN20CPedAttractorManager23ComputeEffectForwardDirEPK9C2dEffectRK7CMatrixR7CVector, void, C2dEffect const* pEffect, CMatrix const& mat, CVector& vForwardDir);
     DECL_FASTCALL_SIMPLE(IsApproachable, _ZN20CPedAttractorManager14IsApproachableEP9C2dEffectRK7CMatrixiP4CPed, bool, C2dEffect* pEffect, CMatrix const& mat, int const iSlot, CPed* pPed);
-    DECL_THISCALL_HEAD(GetPedUsingEffect, _ZN20CPedAttractorManager17GetPedUsingEffectEPK9C2dEffectPK7CEntity, CPed*, C2dEffect const* pEffect, CEntity const* pEntity)
-    DECL_THISCALL_TAIL(GetPedUsingEffect, pEffect, pEntity)
-    DECL_THISCALL_HEAD(GetRelevantAttractor, _ZNK20CPedAttractorManager20GetRelevantAttractorEPK4CPedPK9C2dEffectPK7CEntity, CPedAttractor const*, CPed const* pPed, C2dEffect const* pEffect, CEntity const* pEntity)
-    DECL_THISCALL_TAIL(GetRelevantAttractor, pPed, pEffect, pEntity)
+    DECL_THISCALL_SIMPLE(GetPedUsingEffect, _ZN20CPedAttractorManager17GetPedUsingEffectEPK9C2dEffectPK7CEntity, CPed*, (C2dEffect const* pEffect, CEntity const* pEntity), (pEffect, pEntity));
+    DECL_THISCALL_SIMPLE(GetRelevantAttractor, _ZNK20CPedAttractorManager20GetRelevantAttractorEPK4CPedPK9C2dEffectPK7CEntity, CPedAttractor const*, (CPed const* pPed, C2dEffect const* pEffect, CEntity const* pEntity), (pPed, pEffect, pEntity));
     DECL_THISCALL_SIMPLE(RestoreStuffFromMem, _ZN20CPedAttractorManager19RestoreStuffFromMemEv, void);
-    DECL_THISCALL_HEAD(FindAssociatedAttractor, _ZNK20CPedAttractorManager23FindAssociatedAttractorEPK9C2dEffectPK7CEntityRK6SArrayIP13CPedAttractorE, CPedAttractor*, C2dEffect const* pEffect, CEntity const* pEntity, SArray<CPedAttractor *> const& attractors)
-    DECL_THISCALL_TAIL(FindAssociatedAttractor, pEffect, pEntity, attractors)
-    DECL_THISCALL_HEAD(IsPedRegistered, _ZNK20CPedAttractorManager15IsPedRegisteredEP4CPedRK6SArrayIP13CPedAttractorE, bool, CPed* pPed, SArray<CPedAttractor *> const& attractors)
-    DECL_THISCALL_TAIL(IsPedRegistered, pPed, attractors)
+    DECL_THISCALL_SIMPLE(FindAssociatedAttractor, _ZNK20CPedAttractorManager23FindAssociatedAttractorEPK9C2dEffectPK7CEntityRK6SArrayIP13CPedAttractorE, CPedAttractor*, (C2dEffect const* pEffect, CEntity const* pEntity, SArray<CPedAttractor *> const& attractors), (pEffect, pEntity, attractors));
+    DECL_THISCALL_SIMPLE(IsPedRegistered, _ZNK20CPedAttractorManager15IsPedRegisteredEP4CPedRK6SArrayIP13CPedAttractorE, bool, (CPed* pPed, SArray<CPedAttractor *> const& attractors), (pPed, attractors));
     DECL_THISCALL_NAMED_HEAD(IsPedRegisteredWithEffect3, IsPedRegisteredWithEffect, _ZNK20CPedAttractorManager25IsPedRegisteredWithEffectEP4CPedPK9C2dEffectPK7CEntityRK6SArrayIP13CPedAttractorE, bool, CPed* arg1, C2dEffect const* arg2, CEntity const* arg3, SArray<CPedAttractor *> const& arg4)
     DECL_THISCALL_TAIL(IsPedRegisteredWithEffect3, arg1, arg2, arg3, arg4)
-    DECL_THISCALL_HEAD(RegisterPed, _ZN20CPedAttractorManager11RegisterPedEP4CPedP9C2dEffectP7CEntityiR6SArrayIP13CPedAttractorE, CPedAttractor*, CPed* pPed, C2dEffect* pEffect, CEntity* pEntity, int const iMoveState, SArray<CPedAttractor *>& attractors)
-    DECL_THISCALL_TAIL(RegisterPed, pPed, pEffect, pEntity, iMoveState, attractors)
+    DECL_THISCALL_SIMPLE(RegisterPed, _ZN20CPedAttractorManager11RegisterPedEP4CPedP9C2dEffectP7CEntityiR6SArrayIP13CPedAttractorE, CPedAttractor*, (CPed* pPed, C2dEffect* pEffect, CEntity* pEntity, int const iMoveState, SArray<CPedAttractor *>& attractors), (pPed, pEffect, pEntity, iMoveState, attractors));
     DECL_THISCALL_NAMED_HEAD(BroadcastArrival2, BroadcastArrival, _ZN20CPedAttractorManager16BroadcastArrivalEP4CPedP13CPedAttractorR6SArrayIS3_E, bool, CPed* arg1, CPedAttractor* arg2, SArray<CPedAttractor *>& arg3)
     DECL_THISCALL_TAIL(BroadcastArrival2, arg1, arg2, arg3)
     DECL_THISCALL_NAMED_HEAD(BroadcastDeparture2, BroadcastDeparture, _ZN20CPedAttractorManager18BroadcastDepartureEP4CPedP13CPedAttractorR6SArrayIS3_E, bool, CPed* arg1, CPedAttractor* arg2, SArray<CPedAttractor *>& arg3)

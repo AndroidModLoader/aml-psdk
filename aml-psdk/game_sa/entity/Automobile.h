@@ -118,10 +118,8 @@ DECL_CLASS(CBouncingPanel)
 
     // Member functions
     DECL_THISCALL_SIMPLE(ResetPanel, _ZN14CBouncingPanel10ResetPanelEv, void);
-    DECL_THISCALL_HEAD(SetPanel, _ZN14CBouncingPanel8SetPanelEssf, void, i16 frameId, i16 axis, float angleLimit)
-    DECL_THISCALL_TAIL(SetPanel, frameId, axis, angleLimit)
-    DECL_THISCALL_HEAD(ProcessPanel, _ZN14CBouncingPanel12ProcessPanelEP8CVehicleP7RwFrame7CVectorS4_ff, void, CVehicle* vehicle, RwFrame* frame, CVector arg2, CVector arg3, float arg4, float arg5)
-    DECL_THISCALL_TAIL(ProcessPanel, vehicle, frame, arg2, arg3, arg4, arg5)
+    DECL_THISCALL_SIMPLE(SetPanel, _ZN14CBouncingPanel8SetPanelEssf, void, (i16 frameId, i16 axis, float angleLimit), (frameId, axis, angleLimit));
+    DECL_THISCALL_SIMPLE(ProcessPanel, _ZN14CBouncingPanel12ProcessPanelEP8CVehicleP7RwFrame7CVectorS4_ff, void, (CVehicle* vehicle, RwFrame* frame, CVector arg2, CVector arg3, float arg4, float arg5), (vehicle, frame, arg2, arg3, arg4, arg5));
 
     short m_nFrameId;
     short m_nAxis;
@@ -175,31 +173,19 @@ DECL_CLASS(CDamageManager)
     unsigned int m_nPanelsStatus;
 
     // Member functions
-    DECL_THISCALL_HEAD(GetComponentGroup, _ZN14CDamageManager17GetComponentGroupE10tComponentP15tComponentGroupPh, bool, tComponent component, tComponentGroup* group, u8* damageCompId)
-    DECL_THISCALL_TAIL(GetComponentGroup, component, group, damageCompId)
-    DECL_THISCALL_HEAD(ProgressEngineDamage, _ZN14CDamageManager20ProgressEngineDamageEf, bool, float arg0)
-    DECL_THISCALL_TAIL(ProgressEngineDamage, arg0)
-    DECL_THISCALL_HEAD(ProgressDoorDamage, _ZN14CDamageManager18ProgressDoorDamageEhP11CAutomobile, bool, u8 damageCompId, CAutomobile* car)
-    DECL_THISCALL_TAIL(ProgressDoorDamage, damageCompId, car)
-    DECL_THISCALL_HEAD(ProgressPanelDamage, _ZN14CDamageManager19ProgressPanelDamageEh, bool, u8 panel)
-    DECL_THISCALL_TAIL(ProgressPanelDamage, panel)
-    DECL_THISCALL_HEAD(ProgressWheelDamage, _ZN14CDamageManager19ProgressWheelDamageEh, bool, u8 wheel)
-    DECL_THISCALL_TAIL(ProgressWheelDamage, wheel)
-    DECL_THISCALL_HEAD(ProgressAeroplaneDamage, _ZN14CDamageManager23ProgressAeroplaneDamageEh, bool, u8 component)
-    DECL_THISCALL_TAIL(ProgressAeroplaneDamage, component)
+    DECL_THISCALL_SIMPLE(GetComponentGroup, _ZN14CDamageManager17GetComponentGroupE10tComponentP15tComponentGroupPh, bool, (tComponent component, tComponentGroup* group, u8* damageCompId), (component, group, damageCompId));
+    DECL_THISCALL_SIMPLE(ProgressEngineDamage, _ZN14CDamageManager20ProgressEngineDamageEf, bool, (float arg0), (arg0));
+    DECL_THISCALL_SIMPLE(ProgressDoorDamage, _ZN14CDamageManager18ProgressDoorDamageEhP11CAutomobile, bool, (u8 damageCompId, CAutomobile* car), (damageCompId, car));
+    DECL_THISCALL_SIMPLE(ProgressPanelDamage, _ZN14CDamageManager19ProgressPanelDamageEh, bool, (u8 panel), (panel));
+    DECL_THISCALL_SIMPLE(ProgressWheelDamage, _ZN14CDamageManager19ProgressWheelDamageEh, bool, (u8 wheel), (wheel));
+    DECL_THISCALL_SIMPLE(ProgressAeroplaneDamage, _ZN14CDamageManager23ProgressAeroplaneDamageEh, bool, (u8 component), (component));
     DECL_THISCALL_SIMPLE(ResetDamageStatus, _ZN14CDamageManager17ResetDamageStatusEv, void);
-    DECL_THISCALL_HEAD(SetLightStatus, _ZN14CDamageManager14SetLightStatusE7eLightsj, void, eLights light, u32 status)
-    DECL_THISCALL_TAIL(SetLightStatus, light, status)
-    DECL_THISCALL_HEAD(GetLightStatus, _ZNK14CDamageManager14GetLightStatusE7eLights, u32, eLights light)
-    DECL_THISCALL_TAIL(GetLightStatus, light)
-    DECL_THISCALL_HEAD(SetPanelStatus, _ZN14CDamageManager14SetPanelStatusEij, void, i32 panel, u32 status)
-    DECL_THISCALL_TAIL(SetPanelStatus, panel, status)
-    DECL_THISCALL_HEAD(GetPanelStatus, _ZNK14CDamageManager14GetPanelStatusEi, u32, i32 arg0)
-    DECL_THISCALL_TAIL(GetPanelStatus, arg0)
-    DECL_THISCALL_HEAD(SetWheelStatus, _ZN14CDamageManager14SetWheelStatusEij, void, i32 wheel, u32 status)
-    DECL_THISCALL_TAIL(SetWheelStatus, wheel, status)
-    DECL_THISCALL_HEAD(GetWheelStatus, _ZNK14CDamageManager14GetWheelStatusEi, u32, i32 wheel)
-    DECL_THISCALL_TAIL(GetWheelStatus, wheel)
+    DECL_THISCALL_SIMPLE(SetLightStatus, _ZN14CDamageManager14SetLightStatusE7eLightsj, void, (eLights light, u32 status), (light, status));
+    DECL_THISCALL_SIMPLE(GetLightStatus, _ZNK14CDamageManager14GetLightStatusE7eLights, u32, (eLights light), (light));
+    DECL_THISCALL_SIMPLE(SetPanelStatus, _ZN14CDamageManager14SetPanelStatusEij, void, (i32 panel, u32 status), (panel, status));
+    DECL_THISCALL_SIMPLE(GetPanelStatus, _ZNK14CDamageManager14GetPanelStatusEi, u32, (i32 arg0), (arg0));
+    DECL_THISCALL_SIMPLE(SetWheelStatus, _ZN14CDamageManager14SetWheelStatusEij, void, (i32 wheel, u32 status), (wheel, status));
+    DECL_THISCALL_SIMPLE(GetWheelStatus, _ZNK14CDamageManager14GetWheelStatusEi, u32, (i32 wheel), (wheel));
     DECL_THISCALL_NAMED_HEAD(SetDoorStatus1, SetDoorStatus, _ZN14CDamageManager13SetDoorStatusE6eDoorsj, void, eDoors arg1, u32 arg2)
     DECL_THISCALL_TAIL(SetDoorStatus1, arg1, arg2)
     DECL_THISCALL_NAMED_HEAD(SetDoorStatus2, SetDoorStatus, _ZN14CDamageManager13SetDoorStatusEij, void, i32 iDoorIndex, u32 Status)
@@ -208,17 +194,12 @@ DECL_CLASS(CDamageManager)
     DECL_THISCALL_TAIL(GetDoorStatus1, iDoorIndex)
     DECL_THISCALL_NAMED_HEAD(GetDoorStatus2, GetDoorStatus, _ZNK14CDamageManager13GetDoorStatusE6eDoors, u32, eDoors arg1)
     DECL_THISCALL_TAIL(GetDoorStatus2, arg1)
-    DECL_THISCALL_HEAD(SetEngineStatus, _ZN14CDamageManager15SetEngineStatusEj, void, u32 status)
-    DECL_THISCALL_TAIL(SetEngineStatus, status)
+    DECL_THISCALL_SIMPLE(SetEngineStatus, _ZN14CDamageManager15SetEngineStatusEj, void, (u32 status), (status));
     DECL_THISCALL_SIMPLE(GetEngineStatus, _ZNK14CDamageManager15GetEngineStatusEv, u32);
-    DECL_THISCALL_HEAD(SetAeroplaneCompStatus, _ZN14CDamageManager22SetAeroplaneCompStatusEij, void, i32 component, u32 status)
-    DECL_THISCALL_TAIL(SetAeroplaneCompStatus, component, status)
-    DECL_THISCALL_HEAD(GetAeroplaneCompStatus, _ZNK14CDamageManager22GetAeroplaneCompStatusEi, u32, i32 component)
-    DECL_THISCALL_TAIL(GetAeroplaneCompStatus, component)
-    DECL_THISCALL_HEAD(ApplyDamage, _ZN14CDamageManager11ApplyDamageEP11CAutomobile10tComponentff, bool, CAutomobile* car, tComponent component, float intensity, float arg3)
-    DECL_THISCALL_TAIL(ApplyDamage, car, component, intensity, arg3)
-    DECL_THISCALL_HEAD(FuckCarCompletely, _ZN14CDamageManager17FuckCarCompletelyEb, void, bool skipWheels)
-    DECL_THISCALL_TAIL(FuckCarCompletely, skipWheels)
+    DECL_THISCALL_SIMPLE(SetAeroplaneCompStatus, _ZN14CDamageManager22SetAeroplaneCompStatusEij, void, (i32 component, u32 status), (component, status));
+    DECL_THISCALL_SIMPLE(GetAeroplaneCompStatus, _ZNK14CDamageManager22GetAeroplaneCompStatusEi, u32, (i32 component), (component));
+    DECL_THISCALL_SIMPLE(ApplyDamage, _ZN14CDamageManager11ApplyDamageEP11CAutomobile10tComponentff, bool, (CAutomobile* car, tComponent component, float intensity, float arg3), (car, component, intensity, arg3));
+    DECL_THISCALL_SIMPLE(FuckCarCompletely, _ZN14CDamageManager17FuckCarCompletelyEb, void, (bool skipWheels), (skipWheels));
 DECL_CLASS_END()
 
 
@@ -267,93 +248,62 @@ DECL_CLASS_BASED(CAutomobile, CVehicle)
     DECL_THISCALL_SIMPLE(ReduceHornCounter, _ZN11CAutomobile17ReduceHornCounterEv, void);
     DECL_THISCALL_SIMPLE(PlayHornIfNecessary, _ZN11CAutomobile19PlayHornIfNecessaryEv, void);
     DECL_THISCALL_SIMPLE(RcbanditCheckHitWheels, _ZNK11CAutomobile22RcbanditCheckHitWheelsEv, u16);
-    DECL_THISCALL_HEAD(RcbanditCheck1CarWheels, _ZNK11CAutomobile23RcbanditCheck1CarWheelsER8CPtrList, u16, CPtrList& ptrlist)
-    DECL_THISCALL_TAIL(RcbanditCheck1CarWheels, ptrlist)
+    DECL_THISCALL_SIMPLE(RcbanditCheck1CarWheels, _ZNK11CAutomobile23RcbanditCheck1CarWheelsER8CPtrList, u16, (CPtrList& ptrlist), (ptrlist));
     DECL_THISCALL_SIMPLE(HydraulicControl, _ZN11CAutomobile16HydraulicControlEv, void);
-    DECL_THISCALL_HEAD(UpdateMovingCollision, _ZN11CAutomobile21UpdateMovingCollisionEf, bool, float angle)
-    DECL_THISCALL_TAIL(UpdateMovingCollision, angle)
+    DECL_THISCALL_SIMPLE(UpdateMovingCollision, _ZN11CAutomobile21UpdateMovingCollisionEf, bool, (float angle), (angle));
     DECL_THISCALL_SIMPLE(GetMovingCollisionOffset, _ZN11CAutomobile24GetMovingCollisionOffsetEv, float);
     DECL_THISCALL_SIMPLE(ProcessBuoyancy, _ZN11CAutomobile15ProcessBuoyancyEv, void);
-    DECL_THISCALL_HEAD(UpdateWheelMatrix, _ZN11CAutomobile17UpdateWheelMatrixEii, void, i32 nodeIndex, i32 flags)
-    DECL_THISCALL_TAIL(UpdateWheelMatrix, nodeIndex, flags)
+    DECL_THISCALL_SIMPLE(UpdateWheelMatrix, _ZN11CAutomobile17UpdateWheelMatrixEii, void, (i32 nodeIndex, i32 flags), (nodeIndex, flags));
     DECL_THISCALL_SIMPLE(ShowAllComps, _ZN11CAutomobile12ShowAllCompsEv, void);
     DECL_THISCALL_SIMPLE(HideAllComps, _ZN11CAutomobile12HideAllCompsEv, void);
-    DECL_THISCALL_HEAD(SetBumperDamage, _ZN11CAutomobile15SetBumperDamageE7ePanelsb, void, ePanels panel, bool withoutVisualEffect)
-    DECL_THISCALL_TAIL(SetBumperDamage, panel, withoutVisualEffect)
-    DECL_THISCALL_HEAD(SetPanelDamage, _ZN11CAutomobile14SetPanelDamageE7ePanelsb, void, ePanels panel, bool createWindowGlass)
-    DECL_THISCALL_TAIL(SetPanelDamage, panel, createWindowGlass)
-    DECL_THISCALL_HEAD(SetDoorDamage, _ZN11CAutomobile13SetDoorDamageE6eDoorsb, void, eDoors door, bool withoutVisualEffect)
-    DECL_THISCALL_TAIL(SetDoorDamage, door, withoutVisualEffect)
-    DECL_THISCALL_HEAD(SetRandomDamage, _ZN11CAutomobile15SetRandomDamageEb, void, bool arg0)
-    DECL_THISCALL_TAIL(SetRandomDamage, arg0)
-    DECL_THISCALL_HEAD(SetTotalDamage, _ZN11CAutomobile14SetTotalDamageEb, void, bool arg0)
-    DECL_THISCALL_TAIL(SetTotalDamage, arg0)
-    DECL_THISCALL_HEAD(FixTyre, _ZN11CAutomobile7FixTyreE7eWheels, void, eWheels wheel)
-    DECL_THISCALL_TAIL(FixTyre, wheel)
-    DECL_THISCALL_HEAD(FixDoor, _ZN11CAutomobile7FixDoorEi6eDoors, void, i32 nodeIndex, eDoors door)
-    DECL_THISCALL_TAIL(FixDoor, nodeIndex, door)
-    DECL_THISCALL_HEAD(PopDoor, _ZN11CAutomobile7PopDoorEi6eDoorsb, void, i32 nodeIndex, eDoors door, bool showVisualEffect)
-    DECL_THISCALL_TAIL(PopDoor, nodeIndex, door, showVisualEffect)
-    DECL_THISCALL_HEAD(FixPanel, _ZN11CAutomobile8FixPanelEi7ePanels, void, i32 nodeIndex, ePanels panel)
-    DECL_THISCALL_TAIL(FixPanel, nodeIndex, panel)
-    DECL_THISCALL_HEAD(PopPanel, _ZN11CAutomobile8PopPanelEi7ePanelsb, void, i32 nodeIndex, ePanels panel, bool showVisualEffect)
-    DECL_THISCALL_TAIL(PopPanel, nodeIndex, panel, showVisualEffect)
-    DECL_THISCALL_HEAD(ProcessSwingingDoor, _ZN11CAutomobile19ProcessSwingingDoorEi6eDoors, void, i32 nodeIndex, eDoors door)
-    DECL_THISCALL_TAIL(ProcessSwingingDoor, nodeIndex, door)
-    DECL_THISCALL_HEAD(SpawnFlyingComponent, _ZN11CAutomobile20SpawnFlyingComponentEij, CPhysical*, i32 nodeIndex, u32 collisionType)
-    DECL_THISCALL_TAIL(SpawnFlyingComponent, nodeIndex, collisionType)
+    DECL_THISCALL_SIMPLE(SetBumperDamage, _ZN11CAutomobile15SetBumperDamageE7ePanelsb, void, (ePanels panel, bool withoutVisualEffect), (panel, withoutVisualEffect));
+    DECL_THISCALL_SIMPLE(SetPanelDamage, _ZN11CAutomobile14SetPanelDamageE7ePanelsb, void, (ePanels panel, bool createWindowGlass), (panel, createWindowGlass));
+    DECL_THISCALL_SIMPLE(SetDoorDamage, _ZN11CAutomobile13SetDoorDamageE6eDoorsb, void, (eDoors door, bool withoutVisualEffect), (door, withoutVisualEffect));
+    DECL_THISCALL_SIMPLE(SetRandomDamage, _ZN11CAutomobile15SetRandomDamageEb, void, (bool arg0), (arg0));
+    DECL_THISCALL_SIMPLE(SetTotalDamage, _ZN11CAutomobile14SetTotalDamageEb, void, (bool arg0), (arg0));
+    DECL_THISCALL_SIMPLE(FixTyre, _ZN11CAutomobile7FixTyreE7eWheels, void, (eWheels wheel), (wheel));
+    DECL_THISCALL_SIMPLE(FixDoor, _ZN11CAutomobile7FixDoorEi6eDoors, void, (i32 nodeIndex, eDoors door), (nodeIndex, door));
+    DECL_THISCALL_SIMPLE(PopDoor, _ZN11CAutomobile7PopDoorEi6eDoorsb, void, (i32 nodeIndex, eDoors door, bool showVisualEffect), (nodeIndex, door, showVisualEffect));
+    DECL_THISCALL_SIMPLE(FixPanel, _ZN11CAutomobile8FixPanelEi7ePanels, void, (i32 nodeIndex, ePanels panel), (nodeIndex, panel));
+    DECL_THISCALL_SIMPLE(PopPanel, _ZN11CAutomobile8PopPanelEi7ePanelsb, void, (i32 nodeIndex, ePanels panel, bool showVisualEffect), (nodeIndex, panel, showVisualEffect));
+    DECL_THISCALL_SIMPLE(ProcessSwingingDoor, _ZN11CAutomobile19ProcessSwingingDoorEi6eDoors, void, (i32 nodeIndex, eDoors door), (nodeIndex, door));
+    DECL_THISCALL_SIMPLE(SpawnFlyingComponent, _ZN11CAutomobile20SpawnFlyingComponentEij, CPhysical*, (i32 nodeIndex, u32 collisionType), (nodeIndex, collisionType));
     DECL_THISCALL_SIMPLE(RemoveBonnetInPedCollision, _ZN11CAutomobile26RemoveBonnetInPedCollisionEv, CPhysical*);
-    DECL_THISCALL_HEAD(SetTaxiLight, _ZN11CAutomobile12SetTaxiLightEb, void, bool enable)
-    DECL_THISCALL_TAIL(SetTaxiLight, enable)
+    DECL_THISCALL_SIMPLE(SetTaxiLight, _ZN11CAutomobile12SetTaxiLightEb, void, (bool enable), (enable));
     DECL_THISCALL_SIMPLE(HasCarStoppedBecauseOfLight, _ZNK11CAutomobile27HasCarStoppedBecauseOfLightEv, bool);
     DECL_THISCALL_SIMPLE(ScanForCrimes, _ZN11CAutomobile13ScanForCrimesEv, void);
-    DECL_THISCALL_HEAD(FireTruckControl, _ZN11CAutomobile16FireTruckControlEP5CFire, void, CFire* arg0)
-    DECL_THISCALL_TAIL(FireTruckControl, arg0)
+    DECL_THISCALL_SIMPLE(FireTruckControl, _ZN11CAutomobile16FireTruckControlEP5CFire, void, (CFire* arg0), (arg0));
     DECL_THISCALL_SIMPLE(TankControl, _ZN11CAutomobile11TankControlEv, void);
     DECL_THISCALL_SIMPLE(BlowUpCarsInPath, _ZN11CAutomobile16BlowUpCarsInPathEv, void);
     DECL_THISCALL_SIMPLE(BoostJumpControl, _ZN11CAutomobile16BoostJumpControlEv, void);
-    DECL_THISCALL_HEAD(NitrousControl, _ZN11CAutomobile14NitrousControlEa, void, i8 boost)
-    DECL_THISCALL_TAIL(NitrousControl, boost)
+    DECL_THISCALL_SIMPLE(NitrousControl, _ZN11CAutomobile14NitrousControlEa, void, (i8 boost), (boost));
     DECL_THISCALL_SIMPLE(StopNitroEffect, _ZN11CAutomobile15StopNitroEffectEv, void);
-    DECL_THISCALL_HEAD(DoNitroEffect, _ZN11CAutomobile13DoNitroEffectEf, void, float state)
-    DECL_THISCALL_TAIL(DoNitroEffect, state)
+    DECL_THISCALL_SIMPLE(DoNitroEffect, _ZN11CAutomobile13DoNitroEffectEf, void, (float state), (state));
     DECL_THISCALL_SIMPLE(TowTruckControl, _ZN11CAutomobile15TowTruckControlEv, void);
-    DECL_THISCALL_HEAD(SetBusDoorTimer, _ZN11CAutomobile15SetBusDoorTimerEjh, void, u32 time, u8 arg1)
-    DECL_THISCALL_TAIL(SetBusDoorTimer, time, arg1)
+    DECL_THISCALL_SIMPLE(SetBusDoorTimer, _ZN11CAutomobile15SetBusDoorTimerEjh, void, (u32 time, u8 arg1), (time, arg1));
     DECL_THISCALL_SIMPLE(ProcessAutoBusDoors, _ZN11CAutomobile19ProcessAutoBusDoorsEv, void);
     DECL_THISCALL_SIMPLE(PlaceOnRoadProperly, _ZN11CAutomobile19PlaceOnRoadProperlyEv, void);
-    DECL_THISCALL_HEAD(ProcessCarOnFireAndExplode, _ZN11CAutomobile26ProcessCarOnFireAndExplodeEh, void, u8 arg0)
-    DECL_THISCALL_TAIL(ProcessCarOnFireAndExplode, arg0)
-    DECL_THISCALL_HEAD(TellHeliToGoToCoors, _ZN11CAutomobile19TellHeliToGoToCoorsEfffff, void, float x, float y, float z, float altitudeMin, float altitudeMax)
-    DECL_THISCALL_TAIL(TellHeliToGoToCoors, x, y, z, altitudeMin, altitudeMax)
-    DECL_THISCALL_HEAD(SetHeliOrientation, _ZN11CAutomobile18SetHeliOrientationEf, void, float angle)
-    DECL_THISCALL_TAIL(SetHeliOrientation, angle)
+    DECL_THISCALL_SIMPLE(ProcessCarOnFireAndExplode, _ZN11CAutomobile26ProcessCarOnFireAndExplodeEh, void, (u8 arg0), (arg0));
+    DECL_THISCALL_SIMPLE(TellHeliToGoToCoors, _ZN11CAutomobile19TellHeliToGoToCoorsEfffff, void, (float x, float y, float z, float altitudeMin, float altitudeMax), (x, y, z, altitudeMin, altitudeMax));
+    DECL_THISCALL_SIMPLE(SetHeliOrientation, _ZN11CAutomobile18SetHeliOrientationEf, void, (float angle), (angle));
     DECL_THISCALL_SIMPLE(ClearHeliOrientation, _ZN11CAutomobile20ClearHeliOrientationEv, void);
-    DECL_THISCALL_HEAD(TellPlaneToGoToCoors, _ZN11CAutomobile20TellPlaneToGoToCoorsEfffff, void, float x, float y, float z, float altitudeMin, float altitudeMax)
-    DECL_THISCALL_TAIL(TellPlaneToGoToCoors, x, y, z, altitudeMin, altitudeMax)
-    DECL_THISCALL_HEAD(KnockPedOutCar, _ZN11CAutomobile14KnockPedOutCarE11eWeaponTypetP4CPed, CPed*, eWeaponType arg0, u16 arg1, CPed* arg2)
-    DECL_THISCALL_TAIL(KnockPedOutCar, arg0, arg1, arg2)
+    DECL_THISCALL_SIMPLE(TellPlaneToGoToCoors, _ZN11CAutomobile20TellPlaneToGoToCoorsEfffff, void, (float x, float y, float z, float altitudeMin, float altitudeMax), (x, y, z, altitudeMin, altitudeMax));
+    DECL_THISCALL_SIMPLE(KnockPedOutCar, _ZN11CAutomobile14KnockPedOutCarE11eWeaponTypetP4CPed, CPed*, (eWeaponType arg0, u16 arg1, CPed* arg2), (arg0, arg1, arg2));
     DECL_THISCALL_SIMPLE(PopBoot, _ZN11CAutomobile7PopBootEv, void);
     DECL_THISCALL_SIMPLE(PopBootUsingPhysics, _ZN11CAutomobile19PopBootUsingPhysicsEv, void);
     DECL_THISCALL_SIMPLE(CloseBoot, _ZN11CAutomobile9CloseBootEv, void);
     DECL_THISCALL_SIMPLE(CloseAllDoors, _ZN11CAutomobile13CloseAllDoorsEv, void);
-    DECL_THISCALL_HEAD(DoSoftGroundResistance, _ZN11CAutomobile22DoSoftGroundResistanceERj, void, u32& arg0)
-    DECL_THISCALL_TAIL(DoSoftGroundResistance, arg0)
-    DECL_THISCALL_HEAD(ProcessCarWheelPair, _ZN11CAutomobile19ProcessCarWheelPairEiifP7CVectorS1_fffb, void, i32 arg0, i32 arg1, float arg2, CVector* arg3, CVector* arg4, float arg5, float arg6, float arg7, bool arg8)
-    DECL_THISCALL_TAIL(ProcessCarWheelPair, arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8)
+    DECL_THISCALL_SIMPLE(DoSoftGroundResistance, _ZN11CAutomobile22DoSoftGroundResistanceERj, void, (u32& arg0), (arg0));
+    DECL_THISCALL_SIMPLE(ProcessCarWheelPair, _ZN11CAutomobile19ProcessCarWheelPairEiifP7CVectorS1_fffb, void, (i32 arg0, i32 arg1, float arg2, CVector* arg3, CVector* arg4, float arg5, float arg6, float arg7, bool arg8), (arg0, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8));
     DECL_THISCALL_SIMPLE(GetCarRoll, _ZN11CAutomobile10GetCarRollEv, float);
     DECL_THISCALL_SIMPLE(GetCarPitch, _ZN11CAutomobile11GetCarPitchEv, float);
     DECL_THISCALL_SIMPLE(ProcessHarvester, _ZN11CAutomobile16ProcessHarvesterEv, void);
     DECL_THISCALL_SIMPLE(SetupModelNodes, _ZN11CAutomobile15SetupModelNodesEv, void);
     DECL_THISCALL_SIMPLE(DebugCode, _ZN11CAutomobile9DebugCodeEv, void);
-    DECL_THISCALL_HEAD(dmgDrawCarCollidingParticles, _ZN11CAutomobile28dmgDrawCarCollidingParticlesERK7CVectorf11eWeaponType, void, CVector const& DamagePosition, float fImpulse, eWeaponType weaponType)
-    DECL_THISCALL_TAIL(dmgDrawCarCollidingParticles, DamagePosition, fImpulse, weaponType)
-    DECL_THISCALL_HEAD(DoHeliDustEffect, _ZN11CAutomobile16DoHeliDustEffectEff, void, float arg0, float arg1)
-    DECL_THISCALL_TAIL(DoHeliDustEffect, arg0, arg1)
-    DECL_THISCALL_HEAD(CustomCarPlate_BeforeRenderingStart, _ZN11CAutomobile35CustomCarPlate_BeforeRenderingStartEP17CVehicleModelInfo, void, CVehicleModelInfo* model)
-    DECL_THISCALL_TAIL(CustomCarPlate_BeforeRenderingStart, model)
-    DECL_THISCALL_HEAD(CustomCarPlate_AfterRenderingStop, _ZN11CAutomobile33CustomCarPlate_AfterRenderingStopEP17CVehicleModelInfo, void, CVehicleModelInfo* model)
-    DECL_THISCALL_TAIL(CustomCarPlate_AfterRenderingStop, model)
+    DECL_THISCALL_SIMPLE(dmgDrawCarCollidingParticles, _ZN11CAutomobile28dmgDrawCarCollidingParticlesERK7CVectorf11eWeaponType, void, (CVector const& DamagePosition, float fImpulse, eWeaponType weaponType), (DamagePosition, fImpulse, weaponType));
+    DECL_THISCALL_SIMPLE(DoHeliDustEffect, _ZN11CAutomobile16DoHeliDustEffectEff, void, (float arg0, float arg1), (arg0, arg1));
+    DECL_THISCALL_SIMPLE(CustomCarPlate_BeforeRenderingStart, _ZN11CAutomobile35CustomCarPlate_BeforeRenderingStartEP17CVehicleModelInfo, void, (CVehicleModelInfo* model), (model));
+    DECL_THISCALL_SIMPLE(CustomCarPlate_AfterRenderingStop, _ZN11CAutomobile33CustomCarPlate_AfterRenderingStopEP17CVehicleModelInfo, void, (CVehicleModelInfo* model), (model));
     DECL_THISCALL_SIMPLE(IsInAir, _ZN11CAutomobile7IsInAirEv, u8);
 
     // Member values
@@ -661,8 +611,7 @@ DECL_CLASS_BASED(CHeli, CAutomobile)
 
     // Member functions
     DECL_THISCALL_SIMPLE(SendDownSwat, _ZN5CHeli12SendDownSwatEv, bool);
-    DECL_THISCALL_HEAD(FindSwatPositionRelativeToHeli, _ZN5CHeli30FindSwatPositionRelativeToHeliEi, CVector, i32 swatNumber)
-    DECL_THISCALL_TAIL(FindSwatPositionRelativeToHeli, swatNumber)
+    DECL_THISCALL_SIMPLE(FindSwatPositionRelativeToHeli, _ZN5CHeli30FindSwatPositionRelativeToHeliEi, CVector, (i32 swatNumber), (swatNumber));
 
     // Member values
     union

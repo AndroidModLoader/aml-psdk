@@ -12,8 +12,7 @@ struct ChunkHeader
 
 DECL_CLASS(CText__TDat)
     // Member functions
-    DECL_THISCALL_HEAD(Load, BYBIT(_ZN5CData4LoadEjjPjh, _ZN5CData4LoadEjyPjh), u8, u32 blockSize, uintptr_t file, u32* offset, u8 skipRead)
-    DECL_THISCALL_TAIL(Load, blockSize, file, offset, skipRead)
+    DECL_THISCALL_SIMPLE(Load, BYBIT(_ZN5CData4LoadEjjPjh, _ZN5CData4LoadEjyPjh), u8, (u32 blockSize, uintptr_t file, u32* offset, u8 skipRead), (blockSize, file, offset, skipRead));
     DECL_THISCALL_SIMPLE(Unload, _ZN5CData6UnloadEv, void);
 
     // Member values
@@ -39,15 +38,11 @@ struct tGXT_VERSION_2_TKEY_item
 };
 DECL_CLASS(CText__TKey)
     // Member functions
-    DECL_THISCALL_HEAD(Load, BYBIT(_ZN9CKeyArray4LoadEjjPjh, _ZN9CKeyArray4LoadEjyPjh), u8, u32 blockSize, uintptr_t file, u32* offset, u8 skipRead)
-    DECL_THISCALL_TAIL(Load, blockSize, file, offset, skipRead)
+    DECL_THISCALL_SIMPLE(Load, BYBIT(_ZN9CKeyArray4LoadEjjPjh, _ZN9CKeyArray4LoadEjyPjh), u8, (u32 blockSize, uintptr_t file, u32* offset, u8 skipRead), (blockSize, file, offset, skipRead));
     DECL_THISCALL_SIMPLE(Unload, _ZN9CKeyArray6UnloadEv, void);
-    DECL_THISCALL_HEAD(Update, _ZN9CKeyArray6UpdateEPt, void, GxtChar* text)
-    DECL_THISCALL_TAIL(Update, text)
-    DECL_THISCALL_HEAD(Search, _ZN9CKeyArray6SearchEPKcPh, GxtChar*, char const* key, u8* found)
-    DECL_THISCALL_TAIL(Search, key, found)
-    DECL_THISCALL_HEAD(BinarySearch, _ZN9CKeyArray12BinarySearchEjP9CKeyEntryss, tGXT_VERSION_2_TKEY_item*, u32 key, tGXT_VERSION_2_TKEY_item* entries, i16 first, i16 last)
-    DECL_THISCALL_TAIL(BinarySearch, key, entries, first, last)
+    DECL_THISCALL_SIMPLE(Update, _ZN9CKeyArray6UpdateEPt, void, (GxtChar* text), (text));
+    DECL_THISCALL_SIMPLE(Search, _ZN9CKeyArray6SearchEPKcPh, GxtChar*, (char const* key, u8* found), (key, found));
+    DECL_THISCALL_SIMPLE(BinarySearch, _ZN9CKeyArray12BinarySearchEjP9CKeyEntryss, tGXT_VERSION_2_TKEY_item*, (u32 key, tGXT_VERSION_2_TKEY_item* entries, i16 first, i16 last), (key, entries, first, last));
 
     // Member values
     tGXT_VERSION_2_TKEY_item* data;
@@ -63,26 +58,19 @@ DECL_CLASS(CText)
     // Member functions
     DECL_THISCALL_SIMPLE(LoadMissionPackText, _ZN5CText19LoadMissionPackTextEv, void);
 
-    DECL_THISCALL_HEAD(GetUpperCase, _ZN5CText12GetUpperCaseEt, GxtChar, const GxtChar C)
-    DECL_THISCALL_TAIL(GetUpperCase, C)
+    DECL_THISCALL_SIMPLE(GetUpperCase, _ZN5CText12GetUpperCaseEt, GxtChar, (const GxtChar C), (C));
 
-    DECL_THISCALL_HEAD(ReadChunkHeader, BYBIT(_ZN5CText15ReadChunkHeaderEP11ChunkHeaderjPjh, _ZN5CText15ReadChunkHeaderEP11ChunkHeaderyPjh), u8, ChunkHeader *pHead, uintptr_t FileId, u32 *pNumCharsRead, u8 LoadFromMemoryCard)
-    DECL_THISCALL_TAIL(ReadChunkHeader, pHead, FileId, pNumCharsRead, LoadFromMemoryCard)
+    DECL_THISCALL_SIMPLE(ReadChunkHeader, BYBIT(_ZN5CText15ReadChunkHeaderEP11ChunkHeaderjPjh, _ZN5CText15ReadChunkHeaderEP11ChunkHeaderyPjh), u8, (ChunkHeader *pHead, uintptr_t FileId, u32 *pNumCharsRead, u8 LoadFromMemoryCard), (pHead, FileId, pNumCharsRead, LoadFromMemoryCard));
 
-    DECL_THISCALL_HEAD(Load, _ZN5CText4LoadEh, void, u8 bKeepMissionText)
-    DECL_THISCALL_TAIL(Load, bKeepMissionText)
+    DECL_THISCALL_SIMPLE(Load, _ZN5CText4LoadEh, void, (u8 bKeepMissionText), (bKeepMissionText));
 
-    DECL_THISCALL_HEAD(Unload, _ZN5CText6UnloadEh, void, u8 bKeepMissionText)
-    DECL_THISCALL_TAIL(Unload, bKeepMissionText)
+    DECL_THISCALL_SIMPLE(Unload, _ZN5CText6UnloadEh, void, (u8 bKeepMissionText), (bKeepMissionText));
 
-    DECL_THISCALL_HEAD(Get, _ZN5CText3GetEPKc, GxtChar*, const char *Ident)
-    DECL_THISCALL_TAIL(Get, Ident)
+    DECL_THISCALL_SIMPLE(Get, _ZN5CText3GetEPKc, GxtChar*, (const char *Ident), (Ident));
 
-    DECL_THISCALL_HEAD(GetNameOfLoadedMissionText, _ZN5CText26GetNameOfLoadedMissionTextEPc, void, char *pStringToFill)
-    DECL_THISCALL_TAIL(GetNameOfLoadedMissionText, pStringToFill)
+    DECL_THISCALL_SIMPLE(GetNameOfLoadedMissionText, _ZN5CText26GetNameOfLoadedMissionTextEPc, void, (char *pStringToFill), (pStringToFill));
 
-    DECL_THISCALL_HEAD(LoadMissionText, _ZN5CText15LoadMissionTextEPc, void, char *pMissionTextStem)
-    DECL_THISCALL_TAIL(LoadMissionText, pMissionTextStem)
+    DECL_THISCALL_SIMPLE(LoadMissionText, _ZN5CText15LoadMissionTextEPc, void, (char *pMissionTextStem), (pMissionTextStem));
 
     // Member values
     CText__TKey tkeyMain;

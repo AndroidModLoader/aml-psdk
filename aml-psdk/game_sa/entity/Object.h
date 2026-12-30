@@ -50,35 +50,27 @@ DECL_CLASS_BASED(CObject, CPhysical)
     // Member functions
     DECL_THISCALL_SIMPLE(Init, _ZN7CObject4InitEv, void);
     DECL_THISCALL_SIMPLE(CanBeDeleted, _ZN7CObject12CanBeDeletedEv, u8);
-    DECL_THISCALL_HEAD(SetRelatedDummy, _ZN7CObject15SetRelatedDummyEP12CDummyObject, void, CDummyObject* relatedDummy)
-    DECL_THISCALL_TAIL(SetRelatedDummy, relatedDummy)
+    DECL_THISCALL_SIMPLE(SetRelatedDummy, _ZN7CObject15SetRelatedDummyEP12CDummyObject, void, (CDummyObject* relatedDummy), (relatedDummy));
     DECL_THISCALL_SIMPLE(ProcessControlLogic, _ZN7CObject19ProcessControlLogicEv, void);
     DECL_THISCALL_SIMPLE(ProcessSamSiteBehaviour, _ZN7CObject23ProcessSamSiteBehaviourEv, void);
     DECL_THISCALL_SIMPLE(ProcessTrainCrossingBehaviour, _ZN7CObject29ProcessTrainCrossingBehaviourEv, void);
     DECL_THISCALL_SIMPLE(ProcessGarageDoorBehaviour, _ZN7CObject26ProcessGarageDoorBehaviourEv, void);
-    DECL_THISCALL_HEAD(ObjectDamage, _ZN7CObject12ObjectDamageEfP7CVectorS1_P7CEntity11eWeaponType, void, float damage, CVector* fxOrigin, CVector* fxDirection, CEntity* damager, eWeaponType weaponType)
-    DECL_THISCALL_TAIL(ObjectDamage, damage, fxOrigin, fxDirection, damager, weaponType)
-    DECL_THISCALL_HEAD(ObjectFireDamage, _ZN7CObject16ObjectFireDamageEfP7CEntity, void, float damage, CEntity* damager)
-    DECL_THISCALL_TAIL(ObjectFireDamage, damage, damager)
+    DECL_THISCALL_SIMPLE(ObjectDamage, _ZN7CObject12ObjectDamageEfP7CVectorS1_P7CEntity11eWeaponType, void, (float damage, CVector* fxOrigin, CVector* fxDirection, CEntity* damager, eWeaponType weaponType), (damage, fxOrigin, fxDirection, damager, weaponType));
+    DECL_THISCALL_SIMPLE(ObjectFireDamage, _ZN7CObject16ObjectFireDamageEfP7CEntity, void, (float damage, CEntity* damager), (damage, damager));
     DECL_THISCALL_SIMPLE(GetLightingFromCollisionBelow, _ZN7CObject29GetLightingFromCollisionBelowEv, void);
     DECL_THISCALL_SIMPLE(TryToExplode, _ZN7CObject12TryToExplodeEv, u8);
     DECL_THISCALL_SIMPLE(Explode, _ZN7CObject7ExplodeEv, void);
-    DECL_THISCALL_HEAD(SetObjectTargettable, _ZN7CObject20SetObjectTargettableEh, void, u8 targetable)
-    DECL_THISCALL_TAIL(SetObjectTargettable, targetable)
+    DECL_THISCALL_SIMPLE(SetObjectTargettable, _ZN7CObject20SetObjectTargettableEh, void, (u8 targetable), (targetable));
     DECL_THISCALL_SIMPLE(CanBeTargetted, _ZN7CObject14CanBeTargettedEv, u8);
-    DECL_THISCALL_HEAD(RefModelInfo, _ZN7CObject12RefModelInfoEi, void, i32 modelIndex)
-    DECL_THISCALL_TAIL(RefModelInfo, modelIndex)
-    DECL_THISCALL_HEAD(SetRemapTexture, _ZN7CObject15SetRemapTextureEP9RwTexturePKc, void, RwTexture* remapTexture, char const* txdName)
-    DECL_THISCALL_TAIL(SetRemapTexture, remapTexture, txdName)
+    DECL_THISCALL_SIMPLE(RefModelInfo, _ZN7CObject12RefModelInfoEi, void, (i32 modelIndex), (modelIndex));
+    DECL_THISCALL_SIMPLE(SetRemapTexture, _ZN7CObject15SetRemapTextureEP9RwTexturePKc, void, (RwTexture* remapTexture, char const* txdName), (remapTexture, txdName));
     DECL_THISCALL_SIMPLE(AddToControlCodeList, _ZN7CObject20AddToControlCodeListEv, void);
     DECL_THISCALL_SIMPLE(RemoveFromControlCodeList, _ZN7CObject25RemoveFromControlCodeListEv, void);
     DECL_THISCALL_SIMPLE(GetRopeHeight, _ZN7CObject13GetRopeHeightEv, float);
-    DECL_THISCALL_HEAD(SetRopeHeight, _ZN7CObject13SetRopeHeightEf, void, float height)
-    DECL_THISCALL_TAIL(SetRopeHeight, height)
+    DECL_THISCALL_SIMPLE(SetRopeHeight, _ZN7CObject13SetRopeHeightEf, void, (float height), (height));
     DECL_THISCALL_SIMPLE(GetObjectCarriedWithRope, _ZN7CObject24GetObjectCarriedWithRopeEv, CPhysical*);
     DECL_THISCALL_SIMPLE(ReleaseObjectCarriedWithRope, _ZN7CObject28ReleaseObjectCarriedWithRopeEv, void);
-    DECL_THISCALL_HEAD(GrabObjectToCarryWithRope, _ZN7CObject25GrabObjectToCarryWithRopeEP9CPhysical, void, CPhysical* attachTo)
-    DECL_THISCALL_TAIL(GrabObjectToCarryWithRope, attachTo)
+    DECL_THISCALL_SIMPLE(GrabObjectToCarryWithRope, _ZN7CObject25GrabObjectToCarryWithRopeEP9CPhysical, void, (CPhysical* attachTo), (attachTo));
     DECL_THISCALL_SIMPLE(CanBeUsedToTakeCoverBehind, _ZN7CObject26CanBeUsedToTakeCoverBehindEv, bool);
     DECL_THISCALL_SIMPLE(ResetDoorAngle, _ZN7CObject14ResetDoorAngleEv, void);
     DECL_THISCALL_SIMPLE(LockDoor, _ZN7CObject8LockDoorEv, void);

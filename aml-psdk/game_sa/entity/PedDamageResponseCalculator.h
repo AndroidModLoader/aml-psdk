@@ -31,20 +31,13 @@ DECL_CLASS(CPedDamageResponseCalculator)
     DECL_OBJECT_PLT(float, ms_fStealthKillDamage, BYBIT(0x679444, 0x8508a0));
 
     // Member functions
-    DECL_THISCALL_HEAD(AdjustPedDamage, _ZN28CPedDamageResponseCalculator15AdjustPedDamageEP4CPed, void, CPed* ped)
-    DECL_THISCALL_TAIL(AdjustPedDamage, ped)
-    DECL_THISCALL_HEAD(ComputeDamageResponse, _ZN28CPedDamageResponseCalculator21ComputeDamageResponseEP4CPedR18CPedDamageResponseb, void, CPed* ped, CPedDamageResponse& response, bool const speak)
-    DECL_THISCALL_TAIL(ComputeDamageResponse, ped, response, speak)
-    DECL_THISCALL_HEAD(AccountForPedDamageStats, _ZN28CPedDamageResponseCalculator24AccountForPedDamageStatsEP4CPedR18CPedDamageResponse, void, CPed* ped, CPedDamageResponse& response)
-    DECL_THISCALL_TAIL(AccountForPedDamageStats, ped, response)
-    DECL_THISCALL_HEAD(AccountForPedArmour, _ZN28CPedDamageResponseCalculator19AccountForPedArmourEP4CPedR18CPedDamageResponse, void, CPed* ped, CPedDamageResponse& response)
-    DECL_THISCALL_TAIL(AccountForPedArmour, ped, response)
-    DECL_THISCALL_HEAD(ComputeWillKillPed, _ZN28CPedDamageResponseCalculator18ComputeWillKillPedEP4CPedR18CPedDamageResponseb, void, CPed* ped, CPedDamageResponse& response, bool const speak)
-    DECL_THISCALL_TAIL(ComputeWillKillPed, ped, response, speak)
-    DECL_THISCALL_HEAD(ComputeWillForceDeath, _ZN28CPedDamageResponseCalculator21ComputeWillForceDeathEP4CPedR18CPedDamageResponse, bool, CPed* ped, CPedDamageResponse& response)
-    DECL_THISCALL_TAIL(ComputeWillForceDeath, ped, response)
-    DECL_THISCALL_HEAD(IsBleedingWeapon, _ZN28CPedDamageResponseCalculator16IsBleedingWeaponEP4CPed, bool, CPed* ped)
-    DECL_THISCALL_TAIL(IsBleedingWeapon, ped)
+    DECL_THISCALL_SIMPLE(AdjustPedDamage, _ZN28CPedDamageResponseCalculator15AdjustPedDamageEP4CPed, void, (CPed* ped), (ped));
+    DECL_THISCALL_SIMPLE(ComputeDamageResponse, _ZN28CPedDamageResponseCalculator21ComputeDamageResponseEP4CPedR18CPedDamageResponseb, void, (CPed* ped, CPedDamageResponse& response, bool const speak), (ped, response, speak));
+    DECL_THISCALL_SIMPLE(AccountForPedDamageStats, _ZN28CPedDamageResponseCalculator24AccountForPedDamageStatsEP4CPedR18CPedDamageResponse, void, (CPed* ped, CPedDamageResponse& response), (ped, response));
+    DECL_THISCALL_SIMPLE(AccountForPedArmour, _ZN28CPedDamageResponseCalculator19AccountForPedArmourEP4CPedR18CPedDamageResponse, void, (CPed* ped, CPedDamageResponse& response), (ped, response));
+    DECL_THISCALL_SIMPLE(ComputeWillKillPed, _ZN28CPedDamageResponseCalculator18ComputeWillKillPedEP4CPedR18CPedDamageResponseb, void, (CPed* ped, CPedDamageResponse& response, bool const speak), (ped, response, speak));
+    DECL_THISCALL_SIMPLE(ComputeWillForceDeath, _ZN28CPedDamageResponseCalculator21ComputeWillForceDeathEP4CPedR18CPedDamageResponse, bool, (CPed* ped, CPedDamageResponse& response), (ped, response));
+    DECL_THISCALL_SIMPLE(IsBleedingWeapon, _ZN28CPedDamageResponseCalculator16IsBleedingWeaponEP4CPed, bool, (CPed* ped), (ped));
 
     // Member values
     CEntity const* m_pInflictor;

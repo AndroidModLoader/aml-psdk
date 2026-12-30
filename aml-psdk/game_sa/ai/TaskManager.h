@@ -43,11 +43,9 @@ DECL_CLASS(CTaskManager)
     DECL_THISCALL_SIMPLE(Flush, _ZN12CTaskManager5FlushEv, void);
     DECL_THISCALL_SIMPLE(FlushImmediately, _ZN12CTaskManager16FlushImmediatelyEv, void);
 
-    DECL_THISCALL_HEAD(SetTask, _ZN12CTaskManager7SetTaskEP5CTaskib, void, CTask *pTask, const int iPriority, const bool bForceNewTask)
-    DECL_THISCALL_TAIL(SetTask, pTask, iPriority, bForceNewTask)
+    DECL_THISCALL_SIMPLE(SetTask, _ZN12CTaskManager7SetTaskEP5CTaskib, void, (CTask *pTask, const int iPriority, const bool bForceNewTask), (pTask, iPriority, bForceNewTask));
 
-    DECL_THISCALL_HEAD(AddSubTasks, _ZN12CTaskManager11AddSubTasksEP5CTask, void, CTask *pTask)
-    DECL_THISCALL_TAIL(AddSubTasks, pTask)
+    DECL_THISCALL_SIMPLE(AddSubTasks, _ZN12CTaskManager11AddSubTasksEP5CTask, void, (CTask *pTask), (pTask));
 
     DECL_FASTCALL_SIMPLE(FuncProxy_GetSimplestTask, _ZN12CTaskManager15GetSimplestTaskEP5CTask, CTask*, CTask *pTask);
     static inline CTask* GetSimplestTask(CTask *pTask) { return FuncProxy_GetSimplestTask(pTask); }
@@ -55,29 +53,21 @@ DECL_CLASS(CTaskManager)
     DECL_THISCALL_NAMED_HEAD(GetSimplestTask1, GetSimplestTask, _ZNK12CTaskManager15GetSimplestTaskEi, CTask*, const int iPriority)
     DECL_THISCALL_TAIL(GetSimplestTask1, iPriority)
 
-    DECL_THISCALL_HEAD(FindActiveTaskByType, _ZNK12CTaskManager20FindActiveTaskByTypeEi, CTask*, const int iTaskType)
-    DECL_THISCALL_TAIL(FindActiveTaskByType, iTaskType)
+    DECL_THISCALL_SIMPLE(FindActiveTaskByType, _ZNK12CTaskManager20FindActiveTaskByTypeEi, CTask*, (const int iTaskType), (iTaskType));
 
-    DECL_THISCALL_HEAD(FindTaskByType, _ZNK12CTaskManager14FindTaskByTypeEii, CTask*, const int iPriority, const int iTaskType)
-    DECL_THISCALL_TAIL(FindTaskByType, iPriority, iTaskType)
+    DECL_THISCALL_SIMPLE(FindTaskByType, _ZNK12CTaskManager14FindTaskByTypeEii, CTask*, (const int iPriority, const int iTaskType), (iPriority, iTaskType));
 
-    DECL_THISCALL_HEAD(SetTaskSecondary, _ZN12CTaskManager16SetTaskSecondaryEP5CTaski, void, CTask *pTaskSecondary, const int iType)
-    DECL_THISCALL_TAIL(SetTaskSecondary, pTaskSecondary, iType)
+    DECL_THISCALL_SIMPLE(SetTaskSecondary, _ZN12CTaskManager16SetTaskSecondaryEP5CTaski, void, (CTask *pTaskSecondary, const int iType), (pTaskSecondary, iType));
 
-    DECL_THISCALL_HEAD(GetTaskSecondary, _ZNK12CTaskManager16GetTaskSecondaryEi, CTask*, const int iType)
-    DECL_THISCALL_TAIL(GetTaskSecondary, iType)
+    DECL_THISCALL_SIMPLE(GetTaskSecondary, _ZNK12CTaskManager16GetTaskSecondaryEi, CTask*, (const int iType), (iType));
 
-    DECL_THISCALL_HEAD(HasTaskSecondary, _ZNK12CTaskManager16HasTaskSecondaryEPK5CTask, bool, const CTask *pTaskSecondary)
-    DECL_THISCALL_TAIL(HasTaskSecondary, pTaskSecondary)
+    DECL_THISCALL_SIMPLE(HasTaskSecondary, _ZNK12CTaskManager16HasTaskSecondaryEPK5CTask, bool, (const CTask *pTaskSecondary), (pTaskSecondary));
 
-    DECL_THISCALL_HEAD(SetNextSubTask, _ZN12CTaskManager14SetNextSubTaskEP5CTask, void, CTask *pTask)
-    DECL_THISCALL_TAIL(SetNextSubTask, pTask)
+    DECL_THISCALL_SIMPLE(SetNextSubTask, _ZN12CTaskManager14SetNextSubTaskEP5CTask, void, (CTask *pTask), (pTask));
 
-    DECL_THISCALL_HEAD(ParentsControlChildren, _ZN12CTaskManager22ParentsControlChildrenEP5CTask, void, CTask *pTask)
-    DECL_THISCALL_TAIL(ParentsControlChildren, pTask)
+    DECL_THISCALL_SIMPLE(ParentsControlChildren, _ZN12CTaskManager22ParentsControlChildrenEP5CTask, void, (CTask *pTask), (pTask));
 
-    DECL_THISCALL_HEAD(StopTimers, _ZN12CTaskManager10StopTimersEPK6CEvent, void, const CEvent *pEvent)
-    DECL_THISCALL_TAIL(StopTimers, pEvent)
+    DECL_THISCALL_SIMPLE(StopTimers, _ZN12CTaskManager10StopTimersEPK6CEvent, void, (const CEvent *pEvent), (pEvent));
 
     // Member values
     CTask *m_aPrimaryTasks[TASK_PRIMARY_MAX];

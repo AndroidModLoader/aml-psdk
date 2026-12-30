@@ -63,8 +63,7 @@ DECL_CLASS_BASED(CHeli, CVehicle)
     // Member functions
     DECL_THISCALL_SIMPLE(PreRenderAlways, _ZN5CHeli15PreRenderAlwaysEv, void);
     DECL_THISCALL_SIMPLE(SendDownSwat, _ZN5CHeli12SendDownSwatEv, bool);
-    DECL_THISCALL_HEAD(SpawnFlyingComponent, _ZN5CHeli20SpawnFlyingComponentEi, CObject*, i32 component)
-    DECL_THISCALL_TAIL(SpawnFlyingComponent, component)
+    DECL_THISCALL_SIMPLE(SpawnFlyingComponent, _ZN5CHeli20SpawnFlyingComponentEi, CObject*, (i32 component), (component));
 
     // Member values
     RwFrame* m_apModelNodes[HELI_NUM_NODES];

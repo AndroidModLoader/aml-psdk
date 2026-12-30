@@ -32,8 +32,7 @@ DECL_CLASS_END()
 DECL_CLASS(CPtrList)
     // Member functions
     DECL_THISCALL_SIMPLE(CountElements, _ZN8CPtrList13CountElementsEv, i32);
-    DECL_THISCALL_HEAD(IsMemberOfList, _ZN8CPtrList14IsMemberOfListEPv, bool, void* data)
-    DECL_THISCALL_TAIL(IsMemberOfList, data)
+    DECL_THISCALL_SIMPLE(IsMemberOfList, _ZN8CPtrList14IsMemberOfListEPv, bool, (void* data), (data));
 
     CPtrNode *m_pHead;
 DECL_CLASS_END()
@@ -384,12 +383,9 @@ DECL_CLASS(List_c)
     // Member functions
     DECL_THISCALL_SIMPLE(RemoveAll, _ZN6List_c9RemoveAllEv, i32);
     DECL_THISCALL_SIMPLE(GetNumItems, _ZN6List_c11GetNumItemsEv, i32);
-    DECL_THISCALL_HEAD(AppendItem, _ZN6List_c10AppendItemEP10ListItem_c, i32, ListItem_c* pListItem_c1)
-    DECL_THISCALL_TAIL(AppendItem, pListItem_c1)
-    DECL_THISCALL_HEAD(InsertAfterItem, _ZN6List_c15InsertAfterItemEP10ListItem_cS1_, i32, ListItem_c* pListItem_c1, ListItem_c* pListItem_c2)
-    DECL_THISCALL_TAIL(InsertAfterItem, pListItem_c1, pListItem_c2)
-    DECL_THISCALL_HEAD(InsertBeforeItem, _ZN6List_c16InsertBeforeItemEP10ListItem_cS1_, i32, ListItem_c* pListItem_c1, ListItem_c* pListItem_c2)
-    DECL_THISCALL_TAIL(InsertBeforeItem, pListItem_c1, pListItem_c2)
+    DECL_THISCALL_SIMPLE(AppendItem, _ZN6List_c10AppendItemEP10ListItem_c, i32, (ListItem_c* pListItem_c1), (pListItem_c1));
+    DECL_THISCALL_SIMPLE(InsertAfterItem, _ZN6List_c15InsertAfterItemEP10ListItem_cS1_, i32, (ListItem_c* pListItem_c1, ListItem_c* pListItem_c2), (pListItem_c1, pListItem_c2));
+    DECL_THISCALL_SIMPLE(InsertBeforeItem, _ZN6List_c16InsertBeforeItemEP10ListItem_cS1_, i32, (ListItem_c* pListItem_c1, ListItem_c* pListItem_c2), (pListItem_c1, pListItem_c2));
     DECL_THISCALL_SIMPLE(RemoveTail, _ZN6List_c10RemoveTailEv, ListItem_c*);
     DECL_THISCALL_SIMPLE(GetTail, _ZN6List_c7GetTailEv, ListItem_c*);
 DECL_CLASS_END()

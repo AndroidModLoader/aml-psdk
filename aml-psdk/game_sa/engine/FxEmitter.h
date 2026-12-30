@@ -27,12 +27,9 @@ DECL_CLASS_BASED(FxEmitterBP_c, FxPrimBP_c)
     DECL_VIRTUALCALL_TAIL(system)
 
     // Member functions
-    DECL_THISCALL_HEAD(RenderHeatHaze, _ZN13FxEmitterBP_c14RenderHeatHazeEP8RwCamerajf, void, RwCamera* camera, u32 primId, float brightness)
-    DECL_THISCALL_TAIL(RenderHeatHaze, camera, primId, brightness)
-    DECL_THISCALL_HEAD(UpdateParticle, _ZN13FxEmitterBP_c14UpdateParticleEfP14FxEmitterPrt_c, u8, float deltaTime, FxEmitterPrt_c* particle)
-    DECL_THISCALL_TAIL(UpdateParticle, deltaTime, particle)
-    DECL_THISCALL_HEAD(IsFxInfoPresent, _ZN13FxEmitterBP_c15IsFxInfoPresentEi, u8, i32 type)
-    DECL_THISCALL_TAIL(IsFxInfoPresent, type)
+    DECL_THISCALL_SIMPLE(RenderHeatHaze, _ZN13FxEmitterBP_c14RenderHeatHazeEP8RwCamerajf, void, (RwCamera* camera, u32 primId, float brightness), (camera, primId, brightness));
+    DECL_THISCALL_SIMPLE(UpdateParticle, _ZN13FxEmitterBP_c14UpdateParticleEfP14FxEmitterPrt_c, u8, (float deltaTime, FxEmitterPrt_c* particle), (deltaTime, particle));
+    DECL_THISCALL_SIMPLE(IsFxInfoPresent, _ZN13FxEmitterBP_c15IsFxInfoPresentEi, u8, (i32 type), (type));
 
     // Member values
     u16 m_lodStart_ui16;
@@ -60,10 +57,8 @@ DECL_CLASS_BASED(FxEmitter_c, FxPrim_c)
     DECL_VIRTUALCALL_TAIL(matrix, velocity, timeSince, multipliers, zRotation, lightMult, local)
 
     // Member functions
-    DECL_THISCALL_HEAD(CreateParticles, _ZN11FxEmitter_c15CreateParticlesEff, void, float currentTime, float deltaTime)
-    DECL_THISCALL_TAIL(CreateParticles, currentTime, deltaTime)
-    DECL_THISCALL_HEAD(CreateParticle, _ZN11FxEmitter_c14CreateParticleEP14EmissionInfo_tP11RwMatrixTagP5RwV3dfP11FxPrtMult_cfh, FxEmitterPrt_c*, EmissionInfo_t* emissionInfo, RwMatrix* matrix, RwV3d* velocity, float timeSince, FxPrtMult_c* multipliers, float zRotation, u8 local)
-    DECL_THISCALL_TAIL(CreateParticle, emissionInfo, matrix, velocity, timeSince, multipliers, zRotation, local)
+    DECL_THISCALL_SIMPLE(CreateParticles, _ZN11FxEmitter_c15CreateParticlesEff, void, (float currentTime, float deltaTime), (currentTime, deltaTime));
+    DECL_THISCALL_SIMPLE(CreateParticle, _ZN11FxEmitter_c14CreateParticleEP14EmissionInfo_tP11RwMatrixTagP5RwV3dfP11FxPrtMult_cfh, FxEmitterPrt_c*, (EmissionInfo_t* emissionInfo, RwMatrix* matrix, RwV3d* velocity, float timeSince, FxPrtMult_c* multipliers, float zRotation, u8 local), (emissionInfo, matrix, velocity, timeSince, multipliers, zRotation, local));
 
     // Member values
     float m_particleCount;

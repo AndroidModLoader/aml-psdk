@@ -38,8 +38,7 @@ CHECKSIZE(CPlantSurfProp, 0x7c, 0x7c);
 
 DECL_CLASS(CPlantLocTri)
     // Member functions
-    DECL_THISCALL_HEAD(Add, _ZN12CPlantLocTri3AddERK5RwV3dS2_S2_hhhh, CPlantLocTri*, RwV3d const& value1, RwV3d const& value2, RwV3d const& value3, u8 value14, u8 value25, u8 value36, u8 value4)
-    DECL_THISCALL_TAIL(Add, value1, value2, value3, value14, value25, value36, value4)
+    DECL_THISCALL_SIMPLE(Add, _ZN12CPlantLocTri3AddERK5RwV3dS2_S2_hhhh, CPlantLocTri*, (RwV3d const& value1, RwV3d const& value2, RwV3d const& value3, u8 value14, u8 value25, u8 value36, u8 value4), (value1, value2, value3, value14, value25, value36, value4));
     DECL_THISCALL_SIMPLE(Release, _ZN12CPlantLocTri7ReleaseEv, void);
 
     // Member values
@@ -62,8 +61,7 @@ CHECKSIZE(CPlantLocTri, 0x54, 0x60);
 
 DECL_CLASS(CPlantColEntEntry)
     // Member functions
-    DECL_THISCALL_HEAD(AddEntry, _ZN17CPlantColEntEntry8AddEntryEP7CEntity, CPlantColEntEntry*, CEntity* entity)
-    DECL_THISCALL_TAIL(AddEntry, entity)
+    DECL_THISCALL_SIMPLE(AddEntry, _ZN17CPlantColEntEntry8AddEntryEP7CEntity, CPlantColEntEntry*, (CEntity* entity), (entity));
     DECL_THISCALL_SIMPLE(ReleaseEntry, _ZN17CPlantColEntEntry12ReleaseEntryEv, void);
 
     // Member values

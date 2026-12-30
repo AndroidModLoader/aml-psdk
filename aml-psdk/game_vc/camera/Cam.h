@@ -76,72 +76,39 @@ DECL_CLASS(CCam)
     DECL_THISCALL_SIMPLE(ProcessPedsDeadBaby, _ZN4CCam19ProcessPedsDeadBabyEv, void);
     DECL_THISCALL_SIMPLE(ProcessSpecialHeightRoutines, _ZN4CCam28ProcessSpecialHeightRoutinesEv, void);
     DECL_THISCALL_SIMPLE(ClipIfPedInFrontOfPlayer, _ZN4CCam24ClipIfPedInFrontOfPlayerEv, void);
-    DECL_THISCALL_HEAD(LookOffsetAngle, _ZN4CCam15LookOffsetAngleEf, void, float angle)
-    DECL_THISCALL_TAIL(LookOffsetAngle, angle)
-    DECL_THISCALL_HEAD(IsTargetInWater, _ZN4CCam15IsTargetInWaterERK7CVector, bool, CVector const& target)
-    DECL_THISCALL_TAIL(IsTargetInWater, target)
-    DECL_THISCALL_HEAD(DoAverageOnVector, _ZN4CCam17DoAverageOnVectorERK7CVector, CVector, CVector const& vector)
-    DECL_THISCALL_TAIL(DoAverageOnVector, vector)
-    DECL_THISCALL_HEAD(FixCamWhenObscuredByVehicle, _ZN4CCam27FixCamWhenObscuredByVehicleERK7CVector, void, CVector const& target)
-    DECL_THISCALL_TAIL(FixCamWhenObscuredByVehicle, target)
-    DECL_THISCALL_HEAD(GetBoatLook_L_R_HeightOffset, _ZN4CCam28GetBoatLook_L_R_HeightOffsetERf, bool, float& heightOffset)
-    DECL_THISCALL_TAIL(GetBoatLook_L_R_HeightOffset, heightOffset)
-    DECL_THISCALL_HEAD(NeedsTracking, _ZN4CCam13NeedsTrackingEP7CEntity, bool, CEntity* entity)
-    DECL_THISCALL_TAIL(NeedsTracking, entity)
-    DECL_THISCALL_HEAD(RotCamIfInFrontCar, _ZN4CCam18RotCamIfInFrontCarERK7CVectorf, bool, CVector const& target, float orientation)
-    DECL_THISCALL_TAIL(RotCamIfInFrontCar, target, orientation)
-    DECL_THISCALL_HEAD(Cam_On_A_String_Unobscured, _ZN4CCam26Cam_On_A_String_UnobscuredERK7CVectorf, void, CVector const& target, float height)
-    DECL_THISCALL_TAIL(Cam_On_A_String_Unobscured, target, height)
-    DECL_THISCALL_HEAD(WorkOutCamHeight, _ZN4CCam16WorkOutCamHeightERK7CVectorff, void, CVector const& target, float orientation, float topHeight)
-    DECL_THISCALL_TAIL(WorkOutCamHeight, target, orientation, topHeight)
-    DECL_THISCALL_HEAD(KeepTrackOfTheSpeed, _ZN4CCam19KeepTrackOfTheSpeedERK7CVectorS2_S2_RKfS4_S4_, void, CVector const& source, CVector const& target, CVector const& up, float const& alpha, float const& beta, float const& fov)
-    DECL_THISCALL_TAIL(KeepTrackOfTheSpeed, source, target, up, alpha, beta, fov)
-    DECL_THISCALL_HEAD(Process_1stPerson, _ZN4CCam17Process_1stPersonERK7CVectorfff, void, CVector const& target, float orientation, float speed, float desiredSpeed)
-    DECL_THISCALL_TAIL(Process_1stPerson, target, orientation, speed, desiredSpeed)
-    DECL_THISCALL_HEAD(Process_M16_1stPerson, _ZN4CCam21Process_M16_1stPersonERK7CVectorfff, void, CVector const& target, float orientation, float speed, float desiredSpeed)
-    DECL_THISCALL_TAIL(Process_M16_1stPerson, target, orientation, speed, desiredSpeed)
-    DECL_THISCALL_HEAD(Process_Rocket, _ZN4CCam14Process_RocketERK7CVectorfff, void, CVector const& target, float orientation, float speed, float desiredSpeed)
-    DECL_THISCALL_TAIL(Process_Rocket, target, orientation, speed, desiredSpeed)
-    DECL_THISCALL_HEAD(Process_Sniper, _ZN4CCam14Process_SniperERK7CVectorfff, void, CVector const& target, float orientation, float speed, float desiredSpeed)
-    DECL_THISCALL_TAIL(Process_Sniper, target, orientation, speed, desiredSpeed)
-    DECL_THISCALL_HEAD(Process_FollowPed, _ZN4CCam17Process_FollowPedERK7CVectorfff, void, CVector const& target, float orientation, float speed, float desiredSpeed)
-    DECL_THISCALL_TAIL(Process_FollowPed, target, orientation, speed, desiredSpeed)
-    DECL_THISCALL_HEAD(Process_FollowPedWithMouse, _ZN4CCam26Process_FollowPedWithMouseERK7CVectorfff, void, CVector const& target, float orientation, float speed, float desiredSpeed)
-    DECL_THISCALL_TAIL(Process_FollowPedWithMouse, target, orientation, speed, desiredSpeed)
-    DECL_THISCALL_HEAD(Process_Fight_Cam, _ZN4CCam17Process_Fight_CamERK7CVectorfff, void, CVector const& target, float orientation, float speed, float desiredSpeed)
-    DECL_THISCALL_TAIL(Process_Fight_Cam, target, orientation, speed, desiredSpeed)
-    DECL_THISCALL_HEAD(Process_Fixed, _ZN4CCam13Process_FixedERK7CVectorfff, void, CVector const& target, float orientation, float speed, float desiredSpeed)
-    DECL_THISCALL_TAIL(Process_Fixed, target, orientation, speed, desiredSpeed)
-    DECL_THISCALL_HEAD(Process_LightHouse, _ZN4CCam18Process_LightHouseERK7CVectorfff, void, CVector const& target, float orientation, float speed, float desiredSpeed)
-    DECL_THISCALL_TAIL(Process_LightHouse, target, orientation, speed, desiredSpeed)
-    DECL_THISCALL_HEAD(Process_Syphon, _ZN4CCam14Process_SyphonERK7CVectorfff, void, CVector const& target, float orientation, float speed, float desiredSpeed)
-    DECL_THISCALL_TAIL(Process_Syphon, target, orientation, speed, desiredSpeed)
-    DECL_THISCALL_HEAD(Process_Syphon_Crim_In_Front, _ZN4CCam28Process_Syphon_Crim_In_FrontERK7CVectorfff, void, CVector const& target, float orientation, float speed, float desiredSpeed)
-    DECL_THISCALL_TAIL(Process_Syphon_Crim_In_Front, target, orientation, speed, desiredSpeed)
-    DECL_THISCALL_HEAD(Process_Editor, _ZN4CCam14Process_EditorERK7CVectorfff, void, CVector const& target, float orientation, float speed, float desiredSpeed)
-    DECL_THISCALL_TAIL(Process_Editor, target, orientation, speed, desiredSpeed)
-    DECL_THISCALL_HEAD(Process_1rstPersonPedOnPC, _ZN4CCam25Process_1rstPersonPedOnPCERK7CVectorfff, void, CVector const& target, float orientation, float speed, float desiredSpeed)
-    DECL_THISCALL_TAIL(Process_1rstPersonPedOnPC, target, orientation, speed, desiredSpeed)
-    DECL_THISCALL_HEAD(Process_FlyBy, _ZN4CCam13Process_FlyByERK7CVectorfff, void, CVector const& target, float orientation, float speed, float desiredSpeed)
-    DECL_THISCALL_TAIL(Process_FlyBy, target, orientation, speed, desiredSpeed)
-    DECL_THISCALL_HEAD(Process_BehindCar, _ZN4CCam17Process_BehindCarERK7CVectorfff, void, CVector const& target, float orientation, float speed, float desiredSpeed)
-    DECL_THISCALL_TAIL(Process_BehindCar, target, orientation, speed, desiredSpeed)
-    DECL_THISCALL_HEAD(Process_BehindBoat, _ZN4CCam18Process_BehindBoatERK7CVectorfff, void, CVector const& target, float orientation, float speed, float desiredSpeed)
-    DECL_THISCALL_TAIL(Process_BehindBoat, target, orientation, speed, desiredSpeed)
-    DECL_THISCALL_HEAD(Process_Player_Fallen_Water, _ZN4CCam27Process_Player_Fallen_WaterERK7CVectorfff, void, CVector const& target, float orientation, float speed, float desiredSpeed)
-    DECL_THISCALL_TAIL(Process_Player_Fallen_Water, target, orientation, speed, desiredSpeed)
-    DECL_THISCALL_HEAD(Process_SpecialFixedForSyphon, _ZN4CCam29Process_SpecialFixedForSyphonERK7CVectorfff, void, CVector const& target, float orientation, float speed, float desiredSpeed)
-    DECL_THISCALL_TAIL(Process_SpecialFixedForSyphon, target, orientation, speed, desiredSpeed)
-    DECL_THISCALL_HEAD(Process_Cam_On_A_String, _ZN4CCam23Process_Cam_On_A_StringERK7CVectorfff, void, CVector const& target, float orientation, float speed, float desiredSpeed)
-    DECL_THISCALL_TAIL(Process_Cam_On_A_String, target, orientation, speed, desiredSpeed)
-    DECL_THISCALL_HEAD(Process_WheelCam, _ZN4CCam16Process_WheelCamERK7CVectorfff, bool, CVector const& target, float orientation, float speed, float desiredSpeed)
-    DECL_THISCALL_TAIL(Process_WheelCam, target, orientation, speed, desiredSpeed)
-    DECL_THISCALL_HEAD(GetLookOverShoulderPos, _ZN4CCam22GetLookOverShoulderPosEP7CEntityP4CPedR7CVectorS5_, bool, CEntity* targetEntity, CPed* cop, CVector& target, CVector& source)
-    DECL_THISCALL_TAIL(GetLookOverShoulderPos, targetEntity, cop, target, source)
-    DECL_THISCALL_HEAD(GetLookAlongGroundPos, _ZN4CCam21GetLookAlongGroundPosEP7CEntityP4CPedR7CVectorS5_, bool, CEntity* targetEntity, CPed* cop, CVector& target, CVector& source)
-    DECL_THISCALL_TAIL(GetLookAlongGroundPos, targetEntity, cop, target, source)
-    DECL_THISCALL_HEAD(GetLookFromLampPostPos, _ZN4CCam22GetLookFromLampPostPosEP7CEntityP4CPedR7CVectorS5_, bool, CEntity* targetEntity, CPed* cop, CVector& target, CVector& source)
-    DECL_THISCALL_TAIL(GetLookFromLampPostPos, targetEntity, cop, target, source)
+    DECL_THISCALL_SIMPLE(LookOffsetAngle, _ZN4CCam15LookOffsetAngleEf, void, (float angle), (angle));
+    DECL_THISCALL_SIMPLE(IsTargetInWater, _ZN4CCam15IsTargetInWaterERK7CVector, bool, (CVector const& target), (target));
+    DECL_THISCALL_SIMPLE(DoAverageOnVector, _ZN4CCam17DoAverageOnVectorERK7CVector, CVector, (CVector const& vector), (vector));
+    DECL_THISCALL_SIMPLE(FixCamWhenObscuredByVehicle, _ZN4CCam27FixCamWhenObscuredByVehicleERK7CVector, void, (CVector const& target), (target));
+    DECL_THISCALL_SIMPLE(GetBoatLook_L_R_HeightOffset, _ZN4CCam28GetBoatLook_L_R_HeightOffsetERf, bool, (float& heightOffset), (heightOffset));
+    DECL_THISCALL_SIMPLE(NeedsTracking, _ZN4CCam13NeedsTrackingEP7CEntity, bool, (CEntity* entity), (entity));
+    DECL_THISCALL_SIMPLE(RotCamIfInFrontCar, _ZN4CCam18RotCamIfInFrontCarERK7CVectorf, bool, (CVector const& target, float orientation), (target, orientation));
+    DECL_THISCALL_SIMPLE(Cam_On_A_String_Unobscured, _ZN4CCam26Cam_On_A_String_UnobscuredERK7CVectorf, void, (CVector const& target, float height), (target, height));
+    DECL_THISCALL_SIMPLE(WorkOutCamHeight, _ZN4CCam16WorkOutCamHeightERK7CVectorff, void, (CVector const& target, float orientation, float topHeight), (target, orientation, topHeight));
+    DECL_THISCALL_SIMPLE(KeepTrackOfTheSpeed, _ZN4CCam19KeepTrackOfTheSpeedERK7CVectorS2_S2_RKfS4_S4_, void, (CVector const& source, CVector const& target, CVector const& up, float const& alpha, float const& beta, float const& fov), (source, target, up, alpha, beta, fov));
+    DECL_THISCALL_SIMPLE(Process_1stPerson, _ZN4CCam17Process_1stPersonERK7CVectorfff, void, (CVector const& target, float orientation, float speed, float desiredSpeed), (target, orientation, speed, desiredSpeed));
+    DECL_THISCALL_SIMPLE(Process_M16_1stPerson, _ZN4CCam21Process_M16_1stPersonERK7CVectorfff, void, (CVector const& target, float orientation, float speed, float desiredSpeed), (target, orientation, speed, desiredSpeed));
+    DECL_THISCALL_SIMPLE(Process_Rocket, _ZN4CCam14Process_RocketERK7CVectorfff, void, (CVector const& target, float orientation, float speed, float desiredSpeed), (target, orientation, speed, desiredSpeed));
+    DECL_THISCALL_SIMPLE(Process_Sniper, _ZN4CCam14Process_SniperERK7CVectorfff, void, (CVector const& target, float orientation, float speed, float desiredSpeed), (target, orientation, speed, desiredSpeed));
+    DECL_THISCALL_SIMPLE(Process_FollowPed, _ZN4CCam17Process_FollowPedERK7CVectorfff, void, (CVector const& target, float orientation, float speed, float desiredSpeed), (target, orientation, speed, desiredSpeed));
+    DECL_THISCALL_SIMPLE(Process_FollowPedWithMouse, _ZN4CCam26Process_FollowPedWithMouseERK7CVectorfff, void, (CVector const& target, float orientation, float speed, float desiredSpeed), (target, orientation, speed, desiredSpeed));
+    DECL_THISCALL_SIMPLE(Process_Fight_Cam, _ZN4CCam17Process_Fight_CamERK7CVectorfff, void, (CVector const& target, float orientation, float speed, float desiredSpeed), (target, orientation, speed, desiredSpeed));
+    DECL_THISCALL_SIMPLE(Process_Fixed, _ZN4CCam13Process_FixedERK7CVectorfff, void, (CVector const& target, float orientation, float speed, float desiredSpeed), (target, orientation, speed, desiredSpeed));
+    DECL_THISCALL_SIMPLE(Process_LightHouse, _ZN4CCam18Process_LightHouseERK7CVectorfff, void, (CVector const& target, float orientation, float speed, float desiredSpeed), (target, orientation, speed, desiredSpeed));
+    DECL_THISCALL_SIMPLE(Process_Syphon, _ZN4CCam14Process_SyphonERK7CVectorfff, void, (CVector const& target, float orientation, float speed, float desiredSpeed), (target, orientation, speed, desiredSpeed));
+    DECL_THISCALL_SIMPLE(Process_Syphon_Crim_In_Front, _ZN4CCam28Process_Syphon_Crim_In_FrontERK7CVectorfff, void, (CVector const& target, float orientation, float speed, float desiredSpeed), (target, orientation, speed, desiredSpeed));
+    DECL_THISCALL_SIMPLE(Process_Editor, _ZN4CCam14Process_EditorERK7CVectorfff, void, (CVector const& target, float orientation, float speed, float desiredSpeed), (target, orientation, speed, desiredSpeed));
+    DECL_THISCALL_SIMPLE(Process_1rstPersonPedOnPC, _ZN4CCam25Process_1rstPersonPedOnPCERK7CVectorfff, void, (CVector const& target, float orientation, float speed, float desiredSpeed), (target, orientation, speed, desiredSpeed));
+    DECL_THISCALL_SIMPLE(Process_FlyBy, _ZN4CCam13Process_FlyByERK7CVectorfff, void, (CVector const& target, float orientation, float speed, float desiredSpeed), (target, orientation, speed, desiredSpeed));
+    DECL_THISCALL_SIMPLE(Process_BehindCar, _ZN4CCam17Process_BehindCarERK7CVectorfff, void, (CVector const& target, float orientation, float speed, float desiredSpeed), (target, orientation, speed, desiredSpeed));
+    DECL_THISCALL_SIMPLE(Process_BehindBoat, _ZN4CCam18Process_BehindBoatERK7CVectorfff, void, (CVector const& target, float orientation, float speed, float desiredSpeed), (target, orientation, speed, desiredSpeed));
+    DECL_THISCALL_SIMPLE(Process_Player_Fallen_Water, _ZN4CCam27Process_Player_Fallen_WaterERK7CVectorfff, void, (CVector const& target, float orientation, float speed, float desiredSpeed), (target, orientation, speed, desiredSpeed));
+    DECL_THISCALL_SIMPLE(Process_SpecialFixedForSyphon, _ZN4CCam29Process_SpecialFixedForSyphonERK7CVectorfff, void, (CVector const& target, float orientation, float speed, float desiredSpeed), (target, orientation, speed, desiredSpeed));
+    DECL_THISCALL_SIMPLE(Process_Cam_On_A_String, _ZN4CCam23Process_Cam_On_A_StringERK7CVectorfff, void, (CVector const& target, float orientation, float speed, float desiredSpeed), (target, orientation, speed, desiredSpeed));
+    DECL_THISCALL_SIMPLE(Process_WheelCam, _ZN4CCam16Process_WheelCamERK7CVectorfff, bool, (CVector const& target, float orientation, float speed, float desiredSpeed), (target, orientation, speed, desiredSpeed));
+    DECL_THISCALL_SIMPLE(GetLookOverShoulderPos, _ZN4CCam22GetLookOverShoulderPosEP7CEntityP4CPedR7CVectorS5_, bool, (CEntity* targetEntity, CPed* cop, CVector& target, CVector& source), (targetEntity, cop, target, source));
+    DECL_THISCALL_SIMPLE(GetLookAlongGroundPos, _ZN4CCam21GetLookAlongGroundPosEP7CEntityP4CPedR7CVectorS5_, bool, (CEntity* targetEntity, CPed* cop, CVector& target, CVector& source), (targetEntity, cop, target, source));
+    DECL_THISCALL_SIMPLE(GetLookFromLampPostPos, _ZN4CCam22GetLookFromLampPostPosEP7CEntityP4CPedR7CVectorS5_, bool, (CEntity* targetEntity, CPed* cop, CVector& target, CVector& source), (targetEntity, cop, target, source));
 
     // Member values
     bool m_bBelowMinDist;

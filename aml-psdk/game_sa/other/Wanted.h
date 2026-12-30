@@ -50,16 +50,11 @@ DECL_CLASS(CWanted)
     DECL_THISCALL_SIMPLE(Reset, _ZN7CWanted5ResetEv, void);
     DECL_THISCALL_SIMPLE(Update, _ZN7CWanted6UpdateEv, void);
     DECL_THISCALL_SIMPLE(UpdateWantedLevel, _ZN7CWanted17UpdateWantedLevelEv, void);
-    DECL_THISCALL_HEAD(RegisterCrime, BYBIT(_ZN7CWanted13RegisterCrimeE10eCrimeTypeRK7CVectorjb, _ZN7CWanted13RegisterCrimeE10eCrimeTypeRK7CVectoryb), void, eCrimeType CrimeType, CVector const& Pos, uptr IDKey, bool bPoliceDontReallyCare)
-    DECL_THISCALL_TAIL(RegisterCrime, CrimeType, Pos, IDKey, bPoliceDontReallyCare)
-    DECL_THISCALL_HEAD(RegisterCrime_Immediately, BYBIT(_ZN7CWanted25RegisterCrime_ImmediatelyE10eCrimeTypeRK7CVectorjb, _ZN7CWanted25RegisterCrime_ImmediatelyE10eCrimeTypeRK7CVectoryb), void, eCrimeType CrimeType, CVector const& Pos, uptr IDKey, bool bPoliceDontReallyCare)
-    DECL_THISCALL_TAIL(RegisterCrime_Immediately, CrimeType, Pos, IDKey, bPoliceDontReallyCare)
-    DECL_THISCALL_HEAD(SetWantedLevel, _ZN7CWanted14SetWantedLevelEi, void, i32 NewLev)
-    DECL_THISCALL_TAIL(SetWantedLevel, NewLev)
-    DECL_THISCALL_HEAD(CheatWantedLevel, _ZN7CWanted16CheatWantedLevelEi, void, i32 NewLev)
-    DECL_THISCALL_TAIL(CheatWantedLevel, NewLev)
-    DECL_THISCALL_HEAD(SetWantedLevelNoDrop, _ZN7CWanted20SetWantedLevelNoDropEi, void, i32 NewLev)
-    DECL_THISCALL_TAIL(SetWantedLevelNoDrop, NewLev)
+    DECL_THISCALL_SIMPLE(RegisterCrime, BYBIT(_ZN7CWanted13RegisterCrimeE10eCrimeTypeRK7CVectorjb, _ZN7CWanted13RegisterCrimeE10eCrimeTypeRK7CVectoryb), void, (eCrimeType CrimeType, CVector const& Pos, uptr IDKey, bool bPoliceDontReallyCare), (CrimeType, Pos, IDKey, bPoliceDontReallyCare));
+    DECL_THISCALL_SIMPLE(RegisterCrime_Immediately, BYBIT(_ZN7CWanted25RegisterCrime_ImmediatelyE10eCrimeTypeRK7CVectorjb, _ZN7CWanted25RegisterCrime_ImmediatelyE10eCrimeTypeRK7CVectoryb), void, (eCrimeType CrimeType, CVector const& Pos, uptr IDKey, bool bPoliceDontReallyCare), (CrimeType, Pos, IDKey, bPoliceDontReallyCare));
+    DECL_THISCALL_SIMPLE(SetWantedLevel, _ZN7CWanted14SetWantedLevelEi, void, (i32 NewLev), (NewLev));
+    DECL_THISCALL_SIMPLE(CheatWantedLevel, _ZN7CWanted16CheatWantedLevelEi, void, (i32 NewLev), (NewLev));
+    DECL_THISCALL_SIMPLE(SetWantedLevelNoDrop, _ZN7CWanted20SetWantedLevelNoDropEi, void, (i32 NewLev), (NewLev));
     DECL_THISCALL_SIMPLE(ClearWantedLevelAndGoOnParole, _ZN7CWanted29ClearWantedLevelAndGoOnParoleEv, void);
     DECL_THISCALL_SIMPLE(AreMiamiViceRequired, _ZN7CWanted20AreMiamiViceRequiredEv, bool);
     DECL_THISCALL_SIMPLE(AreSwatRequired, _ZN7CWanted15AreSwatRequiredEv, bool);
@@ -68,22 +63,15 @@ DECL_CLASS(CWanted)
     DECL_THISCALL_SIMPLE(NumOfHelisRequired, _ZN7CWanted18NumOfHelisRequiredEv, i32);
     DECL_THISCALL_SIMPLE(ResetPolicePursuit, _ZN7CWanted18ResetPolicePursuitEv, void);
     DECL_THISCALL_SIMPLE(ClearQdCrimes, _ZN7CWanted13ClearQdCrimesEv, void);
-    DECL_THISCALL_HEAD(AddCrimeToQ, BYBIT(_ZN7CWanted11AddCrimeToQE10eCrimeTypejRK7CVectorbb, _ZN7CWanted11AddCrimeToQE10eCrimeTypeyRK7CVectorbb), bool, eCrimeType ArgCrimeType, uptr ArgCrimeID, CVector const& Coors, bool bArgAlreadyReported, bool bArgPoliceDontReallyCare)
-    DECL_THISCALL_TAIL(AddCrimeToQ, ArgCrimeType, ArgCrimeID, Coors, bArgAlreadyReported, bArgPoliceDontReallyCare)
+    DECL_THISCALL_SIMPLE(AddCrimeToQ, BYBIT(_ZN7CWanted11AddCrimeToQE10eCrimeTypejRK7CVectorbb, _ZN7CWanted11AddCrimeToQE10eCrimeTypeyRK7CVectorbb), bool, (eCrimeType ArgCrimeType, uptr ArgCrimeID, CVector const& Coors, bool bArgAlreadyReported, bool bArgPoliceDontReallyCare), (ArgCrimeType, ArgCrimeID, Coors, bArgAlreadyReported, bArgPoliceDontReallyCare));
     DECL_THISCALL_SIMPLE(UpdateCrimesQ, _ZN7CWanted13UpdateCrimesQEv, void);
-    DECL_THISCALL_HEAD(ReportCrimeNow, _ZN7CWanted14ReportCrimeNowE10eCrimeTypeRK7CVectorb, void, eCrimeType CrimeType, CVector const& Coors, bool bPoliceDontReallyCare)
-    DECL_THISCALL_TAIL(ReportCrimeNow, CrimeType, Coors, bPoliceDontReallyCare)
-    DECL_THISCALL_HEAD(CanCopJoinPursuit, _ZNK7CWanted17CanCopJoinPursuitEP7CCopPed, bool, CCopPed* pCopPed)
-    DECL_THISCALL_TAIL(CanCopJoinPursuit, pCopPed)
-    DECL_THISCALL_HEAD(SetPursuitCop, _ZN7CWanted13SetPursuitCopEP7CCopPed, bool, CCopPed* pCopPed)
-    DECL_THISCALL_TAIL(SetPursuitCop, pCopPed)
-    DECL_THISCALL_HEAD(RemovePursuitCop, _ZN7CWanted16RemovePursuitCopEP7CCopPed, void, CCopPed* pCopPed)
-    DECL_THISCALL_TAIL(RemovePursuitCop, pCopPed)
-    DECL_THISCALL_HEAD(IsInPursuit, _ZN7CWanted11IsInPursuitEP7CCopPed, bool, CCopPed* pCopPed)
-    DECL_THISCALL_TAIL(IsInPursuit, pCopPed)
+    DECL_THISCALL_SIMPLE(ReportCrimeNow, _ZN7CWanted14ReportCrimeNowE10eCrimeTypeRK7CVectorb, void, (eCrimeType CrimeType, CVector const& Coors, bool bPoliceDontReallyCare), (CrimeType, Coors, bPoliceDontReallyCare));
+    DECL_THISCALL_SIMPLE(CanCopJoinPursuit, _ZNK7CWanted17CanCopJoinPursuitEP7CCopPed, bool, (CCopPed* pCopPed), (pCopPed));
+    DECL_THISCALL_SIMPLE(SetPursuitCop, _ZN7CWanted13SetPursuitCopEP7CCopPed, bool, (CCopPed* pCopPed), (pCopPed));
+    DECL_THISCALL_SIMPLE(RemovePursuitCop, _ZN7CWanted16RemovePursuitCopEP7CCopPed, void, (CCopPed* pCopPed), (pCopPed));
+    DECL_THISCALL_SIMPLE(IsInPursuit, _ZN7CWanted11IsInPursuitEP7CCopPed, bool, (CCopPed* pCopPed), (pCopPed));
     DECL_THISCALL_SIMPLE(RemoveExcessPursuitCops, _ZN7CWanted23RemoveExcessPursuitCopsEv, void);
-    DECL_THISCALL_HEAD(IsClosestCop, _ZNK7CWanted12IsClosestCopEP4CPedi, bool, CPed* pPed, int const iClosest)
-    DECL_THISCALL_TAIL(IsClosestCop, pPed, iClosest)
+    DECL_THISCALL_SIMPLE(IsClosestCop, _ZNK7CWanted12IsClosestCopEP4CPedi, bool, (CPed* pPed, int const iClosest), (pPed, iClosest));
 
     // Helper functions
     inline eWantedLevel GetWantedLevel() { return m_nWantedLevel; }

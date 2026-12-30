@@ -29,8 +29,7 @@ DECL_CLASS_BASED(FxInterpInfo255_c, FxInterpInfo_c)
     DECL_VIRTUALCALL_TAIL(file)
 
     // Member functions
-    DECL_THISCALL_HEAD(GetVal, _ZN17FxInterpInfo255_c6GetValEPff, void, float* values, float time)
-    DECL_THISCALL_TAIL(GetVal, values, time)
+    DECL_THISCALL_SIMPLE(GetVal, _ZN17FxInterpInfo255_c6GetValEPff, void, (float* values, float time), (values, time));
 
     // Member values
     i16** m_keys;
@@ -47,8 +46,7 @@ DECL_CLASS_BASED(FxInterpInfo32_c, FxInterpInfo_c)
     DECL_VIRTUALCALL_TAIL(file)
 
     // Member functions
-    DECL_THISCALL_HEAD(GetVal, _ZN16FxInterpInfo32_c6GetValEPff, void, float* values, float time)
-    DECL_THISCALL_TAIL(GetVal, values, time)
+    DECL_THISCALL_SIMPLE(GetVal, _ZN16FxInterpInfo32_c6GetValEPff, void, (float* values, float time), (values, time));
 
     // Member values
     i16** m_keys;
@@ -85,8 +83,7 @@ DECL_CLASS_BASED(FxInterpInfoU255_c, FxInterpInfo_c)
     DECL_VIRTUALCALL_TAIL(file)
 
     // Member functions
-    DECL_THISCALL_HEAD(GetVal, _ZN18FxInterpInfoU255_c6GetValEPff, void, float* values, float time)
-    DECL_THISCALL_TAIL(GetVal, values, time)
+    DECL_THISCALL_SIMPLE(GetVal, _ZN18FxInterpInfoU255_c6GetValEPff, void, (float* values, float time), (values, time));
 
     // Member values
     u16** m_keys;

@@ -15,10 +15,8 @@ DECL_CLASS(CAnimBlendClumpData)
     CAnimBlendClumpData& operator=(CAnimBlendClumpData const&) = delete;
 
     // Member functions
-    DECL_THISCALL_HEAD(SetNumberOfBones, _ZN19CAnimBlendClumpData16SetNumberOfBonesEi, void, i32 count)
-    DECL_THISCALL_TAIL(SetNumberOfBones, count)
-    DECL_THISCALL_HEAD(ForAllFrames, _ZN19CAnimBlendClumpData12ForAllFramesEPFvP18AnimBlendFrameDataPvES2_, void, AnimBlendFrameCallback callback, void* data)
-    DECL_THISCALL_TAIL(ForAllFrames, callback, data)
+    DECL_THISCALL_SIMPLE(SetNumberOfBones, _ZN19CAnimBlendClumpData16SetNumberOfBonesEi, void, (i32 count), (count));
+    DECL_THISCALL_SIMPLE(ForAllFrames, _ZN19CAnimBlendClumpData12ForAllFramesEPFvP18AnimBlendFrameDataPvES2_, void, (AnimBlendFrameCallback callback, void* data), (callback, data));
 
     // Member values
     RwLLLink m_associationsList;

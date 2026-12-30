@@ -9,14 +9,11 @@
 
 DECL_CLASS(C3dMarker)
     // Member functions
-    DECL_THISCALL_HEAD(AddMarker, BYBIT(_ZN9C3dMarker9AddMarkerEjtfhhhhtfs, _ZN9C3dMarker9AddMarkerEytfhhhhtfs), u8, uptr nIdentifier, u16 nType, float fSize, u8 setr, u8 setg, u8 setb, u8 seta, u16 nPeriod, float fPulseFrac, i16 nRotRate)
-    DECL_THISCALL_TAIL(AddMarker, nIdentifier, nType, fSize, setr, setg, setb, seta, nPeriod, fPulseFrac, nRotRate)
+    DECL_THISCALL_SIMPLE(AddMarker, BYBIT(_ZN9C3dMarker9AddMarkerEjtfhhhhtfs, _ZN9C3dMarker9AddMarkerEytfhhhhtfs), u8, (uptr nIdentifier, u16 nType, float fSize, u8 setr, u8 setg, u8 setb, u8 seta, u16 nPeriod, float fPulseFrac, i16 nRotRate), (nIdentifier, nType, fSize, setr, setg, setb, seta, nPeriod, fPulseFrac, nRotRate));
     DECL_THISCALL_SIMPLE(DeleteMarkerObject, _ZN9C3dMarker18DeleteMarkerObjectEv, void);
     DECL_THISCALL_SIMPLE(Render, _ZN9C3dMarker6RenderEv, void);
-    DECL_THISCALL_HEAD(UpdateZCoordinate, _ZN9C3dMarker17UpdateZCoordinateE7CVectorf, void, CVector vecTempPlayerPos, float fSize)
-    DECL_THISCALL_TAIL(UpdateZCoordinate, vecTempPlayerPos, fSize)
-    DECL_THISCALL_HEAD(SetZCoordinateIfNotUpToDate, _ZN9C3dMarker27SetZCoordinateIfNotUpToDateEf, void, float NewZ)
-    DECL_THISCALL_TAIL(SetZCoordinateIfNotUpToDate, NewZ)
+    DECL_THISCALL_SIMPLE(UpdateZCoordinate, _ZN9C3dMarker17UpdateZCoordinateE7CVectorf, void, (CVector vecTempPlayerPos, float fSize), (vecTempPlayerPos, fSize));
+    DECL_THISCALL_SIMPLE(SetZCoordinateIfNotUpToDate, _ZN9C3dMarker27SetZCoordinateIfNotUpToDateEf, void, (float NewZ), (NewZ));
     DECL_THISCALL_SIMPLE(IsZCoordinateUpToDate, _ZN9C3dMarker21IsZCoordinateUpToDateEv, bool);
 
     // Member values

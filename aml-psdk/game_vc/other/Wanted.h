@@ -63,22 +63,14 @@ DECL_CLASS(CWanted)
     DECL_THISCALL_SIMPLE(AreFbiRequired, _ZN7CWanted14AreFbiRequiredEv, bool);
     DECL_THISCALL_SIMPLE(AreArmyRequired, _ZN7CWanted15AreArmyRequiredEv, bool);
     DECL_THISCALL_SIMPLE(NumOfHelisRequired, _ZN7CWanted18NumOfHelisRequiredEv, i32);
-    DECL_THISCALL_HEAD(CheatWantedLevel, _ZN7CWanted16CheatWantedLevelEi, void, i32 level)
-    DECL_THISCALL_TAIL(CheatWantedLevel, level)
-    DECL_THISCALL_HEAD(SetWantedLevel, _ZN7CWanted14SetWantedLevelEi, void, i32 level)
-    DECL_THISCALL_TAIL(SetWantedLevel, level)
-    DECL_THISCALL_HEAD(SetWantedLevelNoDrop, _ZN7CWanted20SetWantedLevelNoDropEi, void, i32 level)
-    DECL_THISCALL_TAIL(SetWantedLevelNoDrop, level)
-    DECL_THISCALL_HEAD(RemovePursuitCop, _ZN7CWanted16RemovePursuitCopEP7CCopPed, void, CCopPed* cop)
-    DECL_THISCALL_TAIL(RemovePursuitCop, cop)
-    DECL_THISCALL_HEAD(AddCrimeToQ, _ZN7CWanted11AddCrimeToQE10eCrimeTypeiRK7CVectorbb, bool, eCrimeType crimeType, i32 id, CVector const& position, bool reported, bool policeDoesntCare)
-    DECL_THISCALL_TAIL(AddCrimeToQ, crimeType, id, position, reported, policeDoesntCare)
-    DECL_THISCALL_HEAD(RegisterCrime, _ZN7CWanted13RegisterCrimeE10eCrimeTypeRK7CVectorjb, void, eCrimeType crimeType, CVector const& position, u32 id, bool policeDoesntCare)
-    DECL_THISCALL_TAIL(RegisterCrime, crimeType, position, id, policeDoesntCare)
-    DECL_THISCALL_HEAD(RegisterCrime_Immediately, _ZN7CWanted25RegisterCrime_ImmediatelyE10eCrimeTypeRK7CVectorjb, void, eCrimeType crimeType, CVector const& position, u32 id, bool policeDoesntCare)
-    DECL_THISCALL_TAIL(RegisterCrime_Immediately, crimeType, position, id, policeDoesntCare)
-    DECL_THISCALL_HEAD(ReportCrimeNow, _ZN7CWanted14ReportCrimeNowE10eCrimeTypeRK7CVectorb, void, eCrimeType crimeType, CVector const& position, bool policeDoesntCare)
-    DECL_THISCALL_TAIL(ReportCrimeNow, crimeType, position, policeDoesntCare)
+    DECL_THISCALL_SIMPLE(CheatWantedLevel, _ZN7CWanted16CheatWantedLevelEi, void, (i32 level), (level));
+    DECL_THISCALL_SIMPLE(SetWantedLevel, _ZN7CWanted14SetWantedLevelEi, void, (i32 level), (level));
+    DECL_THISCALL_SIMPLE(SetWantedLevelNoDrop, _ZN7CWanted20SetWantedLevelNoDropEi, void, (i32 level), (level));
+    DECL_THISCALL_SIMPLE(RemovePursuitCop, _ZN7CWanted16RemovePursuitCopEP7CCopPed, void, (CCopPed* cop), (cop));
+    DECL_THISCALL_SIMPLE(AddCrimeToQ, _ZN7CWanted11AddCrimeToQE10eCrimeTypeiRK7CVectorbb, bool, (eCrimeType crimeType, i32 id, CVector const& position, bool reported, bool policeDoesntCare), (crimeType, id, position, reported, policeDoesntCare));
+    DECL_THISCALL_SIMPLE(RegisterCrime, _ZN7CWanted13RegisterCrimeE10eCrimeTypeRK7CVectorjb, void, (eCrimeType crimeType, CVector const& position, u32 id, bool policeDoesntCare), (crimeType, position, id, policeDoesntCare));
+    DECL_THISCALL_SIMPLE(RegisterCrime_Immediately, _ZN7CWanted25RegisterCrime_ImmediatelyE10eCrimeTypeRK7CVectorjb, void, (eCrimeType crimeType, CVector const& position, u32 id, bool policeDoesntCare), (crimeType, position, id, policeDoesntCare));
+    DECL_THISCALL_SIMPLE(ReportCrimeNow, _ZN7CWanted14ReportCrimeNowE10eCrimeTypeRK7CVectorb, void, (eCrimeType crimeType, CVector const& position, bool policeDoesntCare), (crimeType, position, policeDoesntCare));
 
     // Helper functions
     inline i32 GetWantedLevel() const { return m_nWantedLevel; }

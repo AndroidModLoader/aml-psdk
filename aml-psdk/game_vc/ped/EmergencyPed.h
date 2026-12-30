@@ -29,8 +29,7 @@ DECL_CLASS_BASED(CEmergencyPed, CPed)
     // Member functions
     DECL_THISCALL_SIMPLE(FiremanAI, _ZN13CEmergencyPed9FiremanAIEv, void);
     DECL_THISCALL_SIMPLE(MedicAI, _ZN13CEmergencyPed7MedicAIEv, void);
-    DECL_THISCALL_HEAD(InRange, _ZN13CEmergencyPed7InRangeEP4CPed, bool, CPed* ped)
-    DECL_THISCALL_TAIL(InRange, ped)
+    DECL_THISCALL_SIMPLE(InRange, _ZN13CEmergencyPed7InRangeEP4CPed, bool, (CPed* ped), (ped));
 
     // Member values
     CPed* m_pRevivedPed;

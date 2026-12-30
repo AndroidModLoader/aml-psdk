@@ -124,24 +124,15 @@ DECL_CLASS(CPathFind)
     CPathFind(){}
     
     // Member functions
-    DECL_THISCALL_HEAD(StoreNodeInfoCar, _ZN9CPathFind16StoreNodeInfoCarEssaasssfaabbhbbhh, void, i16 arg1, i16 arg2, i8 arg3, i8 arg4, i16 arg5, i16 arg6, i16 arg7, float arg8, i8 arg9, i8 arg10, bool arg11, bool arg12, u8 arg13, bool arg14, bool arg15, u8 arg16, u8 arg17)
-    DECL_THISCALL_TAIL(StoreNodeInfoCar, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14, arg15, arg16, arg17)
-    DECL_THISCALL_HEAD(StoreNodeInfoPed, _ZN9CPathFind16StoreNodeInfoPedEssaasssfbhbh, void, i16 arg1, i16 arg2, i8 arg3, i8 arg4, i16 arg5, i16 arg6, i16 arg7, float arg8, bool arg9, u8 arg10, bool arg11, u8 arg12)
-    DECL_THISCALL_TAIL(StoreNodeInfoPed, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12)
-    DECL_THISCALL_HEAD(StoreDetachedNodeInfoPed, _ZN9CPathFind24StoreDetachedNodeInfoPedEiaiffffbbbhbhb, void, i32 arg1, i8 arg2, i32 arg3, float arg4, float arg5, float arg6, float arg7, bool arg8, bool arg9, bool arg10, u8 arg11, bool arg12, u8 arg13, bool arg14)
-    DECL_THISCALL_TAIL(StoreDetachedNodeInfoPed, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14)
-    DECL_THISCALL_HEAD(StoreDetachedNodeInfoCar, _ZN9CPathFind24StoreDetachedNodeInfoCarEiaiffffaabbhbbhbh, void, i32 arg1, i8 arg2, i32 arg3, float arg4, float arg5, float arg6, float arg7, i8 arg8, i8 arg9, bool arg10, bool arg11, u8 arg12, bool arg13, bool arg14, u8 arg15, bool arg16, u8 arg17)
-    DECL_THISCALL_TAIL(StoreDetachedNodeInfoCar, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14, arg15, arg16, arg17)
-    DECL_THISCALL_HEAD(RegisterMarker, _ZN9CPathFind14RegisterMarkerEP7CVector, void, CVector* pCVector1)
-    DECL_THISCALL_TAIL(RegisterMarker, pCVector1)
-    DECL_THISCALL_HEAD(SwitchRoadsInAngledArea, _ZN9CPathFind23SwitchRoadsInAngledAreaEfffffffhh, void, float arg1, float arg2, float arg3, float arg4, float arg5, float arg6, float arg7, u8 arg8, u8 arg9)
-    DECL_THISCALL_TAIL(SwitchRoadsInAngledArea, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9)
-    DECL_THISCALL_HEAD(MarkRoadsBetweenLevelsInArea, _ZN9CPathFind28MarkRoadsBetweenLevelsInAreaEffffff, void, float arg1, float arg2, float arg3, float arg4, float arg5, float arg6)
-    DECL_THISCALL_TAIL(MarkRoadsBetweenLevelsInArea, arg1, arg2, arg3, arg4, arg5, arg6)
-    DECL_THISCALL_HEAD(PedMarkRoadsBetweenLevelsInArea, _ZN9CPathFind31PedMarkRoadsBetweenLevelsInAreaEffffff, void, float arg1, float arg2, float arg3, float arg4, float arg5, float arg6)
-    DECL_THISCALL_TAIL(PedMarkRoadsBetweenLevelsInArea, arg1, arg2, arg3, arg4, arg5, arg6)
-    DECL_THISCALL_HEAD(MarkRoadsBetweenLevelsNodeAndNeighbours, _ZN9CPathFind39MarkRoadsBetweenLevelsNodeAndNeighboursEi, void, i32 arg1)
-    DECL_THISCALL_TAIL(MarkRoadsBetweenLevelsNodeAndNeighbours, arg1)
+    DECL_THISCALL_SIMPLE(StoreNodeInfoCar, _ZN9CPathFind16StoreNodeInfoCarEssaasssfaabbhbbhh, void, (i16 arg1, i16 arg2, i8 arg3, i8 arg4, i16 arg5, i16 arg6, i16 arg7, float arg8, i8 arg9, i8 arg10, bool arg11, bool arg12, u8 arg13, bool arg14, bool arg15, u8 arg16, u8 arg17), (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14, arg15, arg16, arg17));
+    DECL_THISCALL_SIMPLE(StoreNodeInfoPed, _ZN9CPathFind16StoreNodeInfoPedEssaasssfbhbh, void, (i16 arg1, i16 arg2, i8 arg3, i8 arg4, i16 arg5, i16 arg6, i16 arg7, float arg8, bool arg9, u8 arg10, bool arg11, u8 arg12), (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12));
+    DECL_THISCALL_SIMPLE(StoreDetachedNodeInfoPed, _ZN9CPathFind24StoreDetachedNodeInfoPedEiaiffffbbbhbhb, void, (i32 arg1, i8 arg2, i32 arg3, float arg4, float arg5, float arg6, float arg7, bool arg8, bool arg9, bool arg10, u8 arg11, bool arg12, u8 arg13, bool arg14), (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14));
+    DECL_THISCALL_SIMPLE(StoreDetachedNodeInfoCar, _ZN9CPathFind24StoreDetachedNodeInfoCarEiaiffffaabbhbbhbh, void, (i32 arg1, i8 arg2, i32 arg3, float arg4, float arg5, float arg6, float arg7, i8 arg8, i8 arg9, bool arg10, bool arg11, u8 arg12, bool arg13, bool arg14, u8 arg15, bool arg16, u8 arg17), (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, arg10, arg11, arg12, arg13, arg14, arg15, arg16, arg17));
+    DECL_THISCALL_SIMPLE(RegisterMarker, _ZN9CPathFind14RegisterMarkerEP7CVector, void, (CVector* pCVector1), (pCVector1));
+    DECL_THISCALL_SIMPLE(SwitchRoadsInAngledArea, _ZN9CPathFind23SwitchRoadsInAngledAreaEfffffffhh, void, (float arg1, float arg2, float arg3, float arg4, float arg5, float arg6, float arg7, u8 arg8, u8 arg9), (arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9));
+    DECL_THISCALL_SIMPLE(MarkRoadsBetweenLevelsInArea, _ZN9CPathFind28MarkRoadsBetweenLevelsInAreaEffffff, void, (float arg1, float arg2, float arg3, float arg4, float arg5, float arg6), (arg1, arg2, arg3, arg4, arg5, arg6));
+    DECL_THISCALL_SIMPLE(PedMarkRoadsBetweenLevelsInArea, _ZN9CPathFind31PedMarkRoadsBetweenLevelsInAreaEffffff, void, (float arg1, float arg2, float arg3, float arg4, float arg5, float arg6), (arg1, arg2, arg3, arg4, arg5, arg6));
+    DECL_THISCALL_SIMPLE(MarkRoadsBetweenLevelsNodeAndNeighbours, _ZN9CPathFind39MarkRoadsBetweenLevelsNodeAndNeighboursEi, void, (i32 arg1), (arg1));
     DECL_THISCALL_SIMPLE(Init, _ZN9CPathFind4InitEv, void);
     DECL_THISCALL_SIMPLE(ReInit, _ZN9CPathFind6ReInitEv, void);
     DECL_THISCALL_SIMPLE(ReleaseRequestedNodes, _ZN9CPathFind21ReleaseRequestedNodesEv, void);
@@ -155,218 +146,155 @@ DECL_CLASS(CPathFind)
     DECL_THISCALL_SIMPLE(Save, _ZN9CPathFind4SaveEv, bool);
     DECL_THISCALL_SIMPLE(Load, _ZN9CPathFind4LoadEv, bool);
 
-    DECL_THISCALL_HEAD(LoadPathFindData1, _ZN9CPathFind16LoadPathFindDataEi, void, i32 Region)
-    DECL_THISCALL_TAIL(LoadPathFindData1, Region)
+    DECL_THISCALL_SIMPLE(LoadPathFindData1, _ZN9CPathFind16LoadPathFindDataEi, void, (i32 Region), (Region));
 
-    DECL_THISCALL_HEAD(LoadPathFindData2, _ZN9CPathFind16LoadPathFindDataEP8RwStreami, void, RwStream *pStream, i32 Region)
-    DECL_THISCALL_TAIL(LoadPathFindData2, pStream, Region)
+    DECL_THISCALL_SIMPLE(LoadPathFindData2, _ZN9CPathFind16LoadPathFindDataEP8RwStreami, void, (RwStream *pStream, i32 Region), (pStream, Region));
 
-    DECL_THISCALL_HEAD(SwitchRoadsOffInAreaForOneRegion, _ZN9CPathFind32SwitchRoadsOffInAreaForOneRegionEffffffbbib, void, float MinX, float MaxX, float MinY, float MaxY, float MinZ, float MaxZ, bool SwitchRoadsOff, bool bCars, i32 Region, bool bBackToOriginal)
-    DECL_THISCALL_TAIL(SwitchRoadsOffInAreaForOneRegion, MinX, MaxX, MinY, MaxY, MinZ, MaxZ, SwitchRoadsOff, bCars, Region, bBackToOriginal)
+    DECL_THISCALL_SIMPLE(SwitchRoadsOffInAreaForOneRegion, _ZN9CPathFind32SwitchRoadsOffInAreaForOneRegionEffffffbbib, void, (float MinX, float MaxX, float MinY, float MaxY, float MinZ, float MaxZ, bool SwitchRoadsOff, bool bCars, i32 Region, bool bBackToOriginal), (MinX, MaxX, MinY, MaxY, MinZ, MaxZ, SwitchRoadsOff, bCars, Region, bBackToOriginal));
 
-    DECL_THISCALL_HEAD(UnLoadPathFindData, _ZN9CPathFind18UnLoadPathFindDataEi, void, i32 Region)
-    DECL_THISCALL_TAIL(UnLoadPathFindData, Region)
+    DECL_THISCALL_SIMPLE(UnLoadPathFindData, _ZN9CPathFind18UnLoadPathFindDataEi, void, (i32 Region), (Region));
 
-    DECL_THISCALL_HEAD(ComputeRoute, _ZN9CPathFind12ComputeRouteEhRK7CVectorS2_RK12CNodeAddressR10CNodeRoute, void, const u8 GraphType, CVector const &StartCoors, CVector const &TargetCoors, CNodeAddress const &StartNode, CNodeRoute &route)
-    DECL_THISCALL_TAIL(ComputeRoute, GraphType, StartCoors, TargetCoors, StartNode, route)
+    DECL_THISCALL_SIMPLE(ComputeRoute, _ZN9CPathFind12ComputeRouteEhRK7CVectorS2_RK12CNodeAddressR10CNodeRoute, void, (const u8 GraphType, CVector const &StartCoors, CVector const &TargetCoors, CNodeAddress const &StartNode, CNodeRoute &route), (GraphType, StartCoors, TargetCoors, StartNode, route));
 
-    DECL_THISCALL_HEAD(DoPathSearch, _ZN9CPathFind12DoPathSearchEh7CVector12CNodeAddressS0_PS1_PsiPffS2_fbS1_bb, void,
-        u8 GraphType, CVector StartCoors, CNodeAddress StartNode, CVector TargetCoors, CNodeAddress *pNodeList, i16 *pNumNodesGiven,
-        i32 NumNodesRequested, float *pDistance, float CutoffDistForNodeSearch, CNodeAddress *pGivenTargetNode, float MaxSearchDistance,
-        bool bDontGoAgainstTraffic, CNodeAddress NodeToAvoid, bool bAmphibiousVehicle, bool bBoat)
-    DECL_THISCALL_TAIL(DoPathSearch, GraphType, StartCoors, StartNode, TargetCoors, pNodeList, pNumNodesGiven, NumNodesRequested, pDistance,
-        CutoffDistForNodeSearch, pGivenTargetNode, MaxSearchDistance, bDontGoAgainstTraffic, NodeToAvoid, bAmphibiousVehicle, bBoat)
+    DECL_THISCALL_SIMPLE(DoPathSearch, _ZN9CPathFind12DoPathSearchEh7CVector12CNodeAddressS0_PS1_PsiPffS2_fbS1_bb, void,
+        (u8 GraphType, CVector StartCoors, CNodeAddress StartNode, CVector TargetCoors, CNodeAddress *pNodeList, i16 *pNumNodesGiven, i32 NumNodesRequested, float *pDistance, float CutoffDistForNodeSearch, CNodeAddress *pGivenTargetNode, float MaxSearchDistance, bool bDontGoAgainstTraffic, CNodeAddress NodeToAvoid, bool bAmphibiousVehicle, bool bBoat),
+        (GraphType, StartCoors, StartNode, TargetCoors, pNodeList, pNumNodesGiven, NumNodesRequested, pDistance, CutoffDistForNodeSearch, pGivenTargetNode, MaxSearchDistance, bDontGoAgainstTraffic, NodeToAvoid, bAmphibiousVehicle, bBoat));
 
-    DECL_THISCALL_HEAD(FindNodeClosestToCoors, _ZN9CPathFind22FindNodeClosestToCoorsE7CVectorhfbbbbb, CNodeAddress, CVector SearchCoors, u8 GraphType, float CutoffDist, bool bIgnoreSwitchedOff, bool bIgnoreBetweenLevels, bool bIgnoreAlreadyFound, bool bBoatNodes, bool bIgnoreInteriors)
-    DECL_THISCALL_TAIL(FindNodeClosestToCoors, SearchCoors, GraphType, CutoffDist, bIgnoreSwitchedOff, bIgnoreBetweenLevels, bIgnoreAlreadyFound, bBoatNodes, bIgnoreInteriors)
+    DECL_THISCALL_SIMPLE(FindNodeClosestToCoors, _ZN9CPathFind22FindNodeClosestToCoorsE7CVectorhfbbbbb, CNodeAddress, (CVector SearchCoors, u8 GraphType, float CutoffDist, bool bIgnoreSwitchedOff, bool bIgnoreBetweenLevels, bool bIgnoreAlreadyFound, bool bBoatNodes, bool bIgnoreInteriors), (SearchCoors, GraphType, CutoffDist, bIgnoreSwitchedOff, bIgnoreBetweenLevels, bIgnoreAlreadyFound, bBoatNodes, bIgnoreInteriors));
 
-    DECL_THISCALL_HEAD(AddNodeToList, _ZN9CPathFind13AddNodeToListEP9CPathNodei, void, CPathNode *pNode, i32 Dist)
-    DECL_THISCALL_TAIL(AddNodeToList, pNode, Dist)
+    DECL_THISCALL_SIMPLE(AddNodeToList, _ZN9CPathFind13AddNodeToListEP9CPathNodei, void, (CPathNode *pNode, i32 Dist), (pNode, Dist));
 
-    DECL_THISCALL_HEAD(RemoveNodeFromList, _ZN9CPathFind18RemoveNodeFromListEP9CPathNode, void, CPathNode *pNode)
-    DECL_THISCALL_TAIL(RemoveNodeFromList, pNode)
+    DECL_THISCALL_SIMPLE(RemoveNodeFromList, _ZN9CPathFind18RemoveNodeFromListEP9CPathNode, void, (CPathNode *pNode), (pNode));
 
-    DECL_THISCALL_HEAD(RemoveBadStartNode, _ZN9CPathFind18RemoveBadStartNodeE7CVectorP12CNodeAddressPs, void, CVector StartCoors, CNodeAddress *pNodeList, i16 *pNumNodes)
-    DECL_THISCALL_TAIL(RemoveBadStartNode, StartCoors, pNodeList, pNumNodes)
+    DECL_THISCALL_SIMPLE(RemoveBadStartNode, _ZN9CPathFind18RemoveBadStartNodeE7CVectorP12CNodeAddressPs, void, (CVector StartCoors, CNodeAddress *pNodeList, i16 *pNumNodes), (StartCoors, pNodeList, pNumNodes));
 
-    DECL_THISCALL_HEAD(CountFloodFillGroups, _ZN9CPathFind20CountFloodFillGroupsEh, void, u8 GraphType)
-    DECL_THISCALL_TAIL(CountFloodFillGroups, GraphType)
+    DECL_THISCALL_SIMPLE(CountFloodFillGroups, _ZN9CPathFind20CountFloodFillGroupsEh, void, (u8 GraphType), (GraphType));
 
-    DECL_THISCALL_HEAD(FindNextNodeWandering, _ZN9CPathFind21FindNextNodeWanderingEh7CVectorP12CNodeAddressS2_hPh, void, u8 GraphType, CVector CurrentCoors, CNodeAddress *pCurrentNode, CNodeAddress *pResultNode, u8 Direction, u8 *pDirectionFound)
-    DECL_THISCALL_TAIL(FindNextNodeWandering, GraphType, CurrentCoors, pCurrentNode, pResultNode, Direction, pDirectionFound)
+    DECL_THISCALL_SIMPLE(FindNextNodeWandering, _ZN9CPathFind21FindNextNodeWanderingEh7CVectorP12CNodeAddressS2_hPh, void, (u8 GraphType, CVector CurrentCoors, CNodeAddress *pCurrentNode, CNodeAddress *pResultNode, u8 Direction, u8 *pDirectionFound), (GraphType, CurrentCoors, pCurrentNode, pResultNode, Direction, pDirectionFound));
 
-    DECL_THISCALL_HEAD(GeneratePedCreationCoors, _ZN9CPathFind24GeneratePedCreationCoorsEffffffP7CVectorP12CNodeAddressS3_PfbP7CMatrix, u8,
-        float CentreX, float CentreY, float MinRad, float MaxRad, float MinRadClose, float MaxRadClose, CVector *pResult,
-        CNodeAddress *pFromNode, CNodeAddress *pToNode, float *pFraction, bool bIncludeSwitchedOffs, CMatrix *pInvCam)
-    DECL_THISCALL_TAIL(GeneratePedCreationCoors, CentreX, CentreY, MinRad, MaxRad, MinRadClose, MaxRadClose, pResult, pFromNode, pToNode, pFraction, bIncludeSwitchedOffs, pInvCam)
+    DECL_THISCALL_SIMPLE(GeneratePedCreationCoors, _ZN9CPathFind24GeneratePedCreationCoorsEffffffP7CVectorP12CNodeAddressS3_PfbP7CMatrix, u8,
+        (float CentreX, float CentreY, float MinRad, float MaxRad, float MinRadClose, float MaxRadClose, CVector *pResult, CNodeAddress *pFromNode, CNodeAddress *pToNode, float *pFraction, bool bIncludeSwitchedOffs, CMatrix *pInvCam),
+        (CentreX, CentreY, MinRad, MaxRad, MinRadClose, MaxRadClose, pResult, pFromNode, pToNode, pFraction, bIncludeSwitchedOffs, pInvCam));
 
-    DECL_THISCALL_HEAD(FindRegionForCoors, _ZN9CPathFind18FindRegionForCoorsEff, i32, float X, float Y)
-    DECL_THISCALL_TAIL(FindRegionForCoors, X, Y)
+    DECL_THISCALL_SIMPLE(FindRegionForCoors, _ZN9CPathFind18FindRegionForCoorsEff, i32, (float X, float Y), (X, Y));
 
-    DECL_THISCALL_HEAD(GeneratePedCreationCoors_Interior, _ZN9CPathFind33GeneratePedCreationCoors_InteriorEffP7CVectorP12CNodeAddressS3_Pf, bool,
-        float CentreX, float CentreY, CVector *pResult, CNodeAddress *pFromNode, CNodeAddress *pToNode, float *pFraction)
-    DECL_THISCALL_TAIL(GeneratePedCreationCoors_Interior, CentreX, CentreY, pResult, pFromNode, pToNode, pFraction)
+    DECL_THISCALL_SIMPLE(GeneratePedCreationCoors_Interior, _ZN9CPathFind33GeneratePedCreationCoors_InteriorEffP7CVectorP12CNodeAddressS3_Pf, bool,
+        (float CentreX, float CentreY, CVector *pResult, CNodeAddress *pFromNode, CNodeAddress *pToNode, float *pFraction),
+        (CentreX, CentreY, pResult, pFromNode, pToNode, pFraction));
 
-    DECL_THISCALL_HEAD(TestCoorsCloseness, _ZN9CPathFind18TestCoorsClosenessE7CVectorhS0_, bool, CVector Coors, u8 GraphType, CVector PlayerCoors)
-    DECL_THISCALL_TAIL(TestCoorsCloseness, Coors, GraphType, PlayerCoors)
+    DECL_THISCALL_SIMPLE(TestCoorsCloseness, _ZN9CPathFind18TestCoorsClosenessE7CVectorhS0_, bool, (CVector Coors, u8 GraphType, CVector PlayerCoors), (Coors, GraphType, PlayerCoors));
 
-    DECL_THISCALL_HEAD(CalcRoadDensity, _ZN9CPathFind15CalcRoadDensityEff, float, float TestX, float TestY)
-    DECL_THISCALL_TAIL(CalcRoadDensity, TestX, TestY)
+    DECL_THISCALL_SIMPLE(CalcRoadDensity, _ZN9CPathFind15CalcRoadDensityEff, float, (float TestX, float TestY), (TestX, TestY));
 
-    DECL_THISCALL_HEAD(CalcDistToAnyConnectingLinks, _ZN9CPathFind28CalcDistToAnyConnectingLinksEP9CPathNode7CVector, float, CPathNode *pNode, CVector SearchCoors)
-    DECL_THISCALL_TAIL(CalcDistToAnyConnectingLinks, pNode, SearchCoors)
+    DECL_THISCALL_SIMPLE(CalcDistToAnyConnectingLinks, _ZN9CPathFind28CalcDistToAnyConnectingLinksEP9CPathNode7CVector, float, (CPathNode *pNode, CVector SearchCoors), (pNode, SearchCoors));
 
-    DECL_THISCALL_HEAD(FindNodeClosestInRegion, _ZN9CPathFind23FindNodeClosestInRegionEP12CNodeAddresst7CVectorhPfbbbb, void,
-        CNodeAddress *pNodeFound, u16 Region, CVector SearchCoors, u8 GraphType, float *pClosestDist, bool bIgnoreSwitchedOff, bool bIgnoreAlreadyFound, bool bBoatNodes, bool bIgnoreInteriors)
-    DECL_THISCALL_TAIL(FindNodeClosestInRegion, pNodeFound, Region, SearchCoors, GraphType, pClosestDist, bIgnoreSwitchedOff, bIgnoreAlreadyFound, bBoatNodes, bIgnoreInteriors)
+    DECL_THISCALL_SIMPLE(FindNodeClosestInRegion, _ZN9CPathFind23FindNodeClosestInRegionEP12CNodeAddresst7CVectorhPfbbbb, void,
+        (CNodeAddress *pNodeFound, u16 Region, CVector SearchCoors, u8 GraphType, float *pClosestDist, bool bIgnoreSwitchedOff, bool bIgnoreAlreadyFound, bool bBoatNodes, bool bIgnoreInteriors),
+        (pNodeFound, Region, SearchCoors, GraphType, pClosestDist, bIgnoreSwitchedOff, bIgnoreAlreadyFound, bBoatNodes, bIgnoreInteriors));
 
-    DECL_THISCALL_HEAD(FindXRegionForCoors, _ZN9CPathFind19FindXRegionForCoorsEf, i32, float X)
-    DECL_THISCALL_TAIL(FindXRegionForCoors, X)
+    DECL_THISCALL_SIMPLE(FindXRegionForCoors, _ZN9CPathFind19FindXRegionForCoorsEf, i32, (float X), (X));
 
-    DECL_THISCALL_HEAD(FindYRegionForCoors, _ZN9CPathFind19FindYRegionForCoorsEf, i32, float Y)
-    DECL_THISCALL_TAIL(FindYRegionForCoors, Y)
+    DECL_THISCALL_SIMPLE(FindYRegionForCoors, _ZN9CPathFind19FindYRegionForCoorsEf, i32, (float Y), (Y));
 
-    DECL_THISCALL_HEAD(FindXCoorsForRegion, _ZN9CPathFind19FindXCoorsForRegionEi, float, i32 Region)
-    DECL_THISCALL_TAIL(FindXCoorsForRegion, Region)
+    DECL_THISCALL_SIMPLE(FindXCoorsForRegion, _ZN9CPathFind19FindXCoorsForRegionEi, float, (i32 Region), (Region));
 
-    DECL_THISCALL_HEAD(FindYCoorsForRegion, _ZN9CPathFind19FindYCoorsForRegionEi, float, i32 Region)
-    DECL_THISCALL_TAIL(FindYCoorsForRegion, Region)
+    DECL_THISCALL_SIMPLE(FindYCoorsForRegion, _ZN9CPathFind19FindYCoorsForRegionEi, float, (i32 Region), (Region));
 
-    DECL_THISCALL_HEAD(FindNthNodeClosestToCoors, _ZN9CPathFind25FindNthNodeClosestToCoorsE7CVectorhfbbibbP12CNodeAddress, CNodeAddress,
-        CVector SearchCoors, u8 GraphType, float CutoffDist, bool bIgnoreSwitchedOff, bool bIgnoreBetweenLevels, i32 N, bool bWaterNode, bool bIgnoreInteriors, CNodeAddress *pNMinus1th)
-    DECL_THISCALL_TAIL(FindNthNodeClosestToCoors, SearchCoors, GraphType, CutoffDist, bIgnoreSwitchedOff, bIgnoreBetweenLevels, N, bWaterNode, bIgnoreInteriors, pNMinus1th)
+    DECL_THISCALL_SIMPLE(FindNthNodeClosestToCoors, _ZN9CPathFind25FindNthNodeClosestToCoorsE7CVectorhfbbibbP12CNodeAddress, CNodeAddress,
+        (CVector SearchCoors, u8 GraphType, float CutoffDist, bool bIgnoreSwitchedOff, bool bIgnoreBetweenLevels, i32 N, bool bWaterNode, bool bIgnoreInteriors, CNodeAddress *pNMinus1th),
+        (SearchCoors, GraphType, CutoffDist, bIgnoreSwitchedOff, bIgnoreBetweenLevels, N, bWaterNode, bIgnoreInteriors, pNMinus1th));
 
-    DECL_THISCALL_HEAD(Find2NodesForCarCreation, _ZN9CPathFind24Find2NodesForCarCreationE7CVectorP12CNodeAddressS2_b, void, CVector SearchCoors, CNodeAddress *ClosestNode, CNodeAddress *OtherNode, bool bIgnoreSwitchedOff)
-    DECL_THISCALL_TAIL(Find2NodesForCarCreation, SearchCoors, ClosestNode, OtherNode, bIgnoreSwitchedOff)
+    DECL_THISCALL_SIMPLE(Find2NodesForCarCreation, _ZN9CPathFind24Find2NodesForCarCreationE7CVectorP12CNodeAddressS2_b, void, (CVector SearchCoors, CNodeAddress *ClosestNode, CNodeAddress *OtherNode, bool bIgnoreSwitchedOff), (SearchCoors, ClosestNode, OtherNode, bIgnoreSwitchedOff));
 
-    DECL_THISCALL_HEAD(RecordNodesClosestToCoors, _ZN9CPathFind25RecordNodesClosestToCoorsE7CVectorhiP12CNodeAddressfbbbb, void,
-        CVector SearchCoors, u8 GraphType, i32 NoOfNodes, CNodeAddress *ClosestNodes, float CutoffDist, bool bIgnoreSwitchedOff, bool bIgnoreBetweenLevels, bool bWaterNode, bool bIgnoreInteriors)
-    DECL_THISCALL_TAIL(RecordNodesClosestToCoors, SearchCoors, GraphType, NoOfNodes, ClosestNodes, CutoffDist, bIgnoreSwitchedOff, bIgnoreBetweenLevels, bWaterNode, bIgnoreInteriors)
+    DECL_THISCALL_SIMPLE(RecordNodesClosestToCoors, _ZN9CPathFind25RecordNodesClosestToCoorsE7CVectorhiP12CNodeAddressfbbbb, void,
+        (CVector SearchCoors, u8 GraphType, i32 NoOfNodes, CNodeAddress *ClosestNodes, float CutoffDist, bool bIgnoreSwitchedOff, bool bIgnoreBetweenLevels, bool bWaterNode, bool bIgnoreInteriors),
+        (SearchCoors, GraphType, NoOfNodes, ClosestNodes, CutoffDist, bIgnoreSwitchedOff, bIgnoreBetweenLevels, bWaterNode, bIgnoreInteriors));
 
-    DECL_THISCALL_HEAD(These2NodesAreAdjacent, _ZN9CPathFind22These2NodesAreAdjacentE12CNodeAddressS0_, bool, CNodeAddress Node1, CNodeAddress Node2)
-    DECL_THISCALL_TAIL(These2NodesAreAdjacent, Node1, Node2)
+    DECL_THISCALL_SIMPLE(These2NodesAreAdjacent, _ZN9CPathFind22These2NodesAreAdjacentE12CNodeAddressS0_, bool, (CNodeAddress Node1, CNodeAddress Node2), (Node1, Node2));
 
-    DECL_THISCALL_HEAD(RecordNodesInCircle, _ZN9CPathFind19RecordNodesInCircleERK7CVectorfhiP12CNodeAddressbbbbb, i32,
-        CVector const &Centre, const float Radius, u8 GraphType, i32 NoOfNodes, CNodeAddress *Nodes, bool bIgnoreSwitchedOff, bool bIgnoreBetweenLevels, bool bIgnoreAlreadyFound, bool bBoatNodes, bool bIgnoreInteriors)
-    DECL_THISCALL_TAIL(RecordNodesInCircle, Centre, Radius, GraphType, NoOfNodes, Nodes, bIgnoreSwitchedOff, bIgnoreBetweenLevels, bIgnoreAlreadyFound, bBoatNodes, bIgnoreInteriors)
+    DECL_THISCALL_SIMPLE(RecordNodesInCircle, _ZN9CPathFind19RecordNodesInCircleERK7CVectorfhiP12CNodeAddressbbbbb, i32,
+        (CVector const &Centre, const float Radius, u8 GraphType, i32 NoOfNodes, CNodeAddress *Nodes, bool bIgnoreSwitchedOff, bool bIgnoreBetweenLevels, bool bIgnoreAlreadyFound, bool bBoatNodes, bool bIgnoreInteriors),
+        (Centre, Radius, GraphType, NoOfNodes, Nodes, bIgnoreSwitchedOff, bIgnoreBetweenLevels, bIgnoreAlreadyFound, bBoatNodes, bIgnoreInteriors));
 
-    DECL_THISCALL_HEAD(FindNodeClosestToCoorsFavourDirection, _ZN9CPathFind37FindNodeClosestToCoorsFavourDirectionE7CVectorhff, CNodeAddress, CVector SearchCoors, u8 GraphType, float DirX, float DirY)
-    DECL_THISCALL_TAIL(FindNodeClosestToCoorsFavourDirection, SearchCoors, GraphType, DirX, DirY)
+    DECL_THISCALL_SIMPLE(FindNodeClosestToCoorsFavourDirection, _ZN9CPathFind37FindNodeClosestToCoorsFavourDirectionE7CVectorhff, CNodeAddress, (CVector SearchCoors, u8 GraphType, float DirX, float DirY), (SearchCoors, GraphType, DirX, DirY));
 
-    DECL_THISCALL_HEAD(FindNodePairClosestToCoors, _ZN9CPathFind26FindNodePairClosestToCoorsE7CVectorhP12CNodeAddressS2_Pfffbbb, void,
-        CVector SearchCoors, u8 GraphType, CNodeAddress *pNode1, CNodeAddress *pNode2, float *pOrientation, float MinDistApart, float CutoffDistForNodeSearch, bool bIgnoreSwitchedOff, bool bIgnoreBetweenLevels, bool bWaterNode)
-    DECL_THISCALL_TAIL(FindNodePairClosestToCoors, SearchCoors, GraphType, pNode1, pNode2, pOrientation, MinDistApart, CutoffDistForNodeSearch, bIgnoreSwitchedOff, bIgnoreBetweenLevels, bWaterNode)
+    DECL_THISCALL_SIMPLE(FindNodePairClosestToCoors, _ZN9CPathFind26FindNodePairClosestToCoorsE7CVectorhP12CNodeAddressS2_Pfffbbb, void,
+        (CVector SearchCoors, u8 GraphType, CNodeAddress *pNode1, CNodeAddress *pNode2, float *pOrientation, float MinDistApart, float CutoffDistForNodeSearch, bool bIgnoreSwitchedOff, bool bIgnoreBetweenLevels, bool bWaterNode),
+        (SearchCoors, GraphType, pNode1, pNode2, pOrientation, MinDistApart, CutoffDistForNodeSearch, bIgnoreSwitchedOff, bIgnoreBetweenLevels, bWaterNode));
 
-    DECL_THISCALL_HEAD(FindNodeOrientationForCarPlacement, _ZN9CPathFind34FindNodeOrientationForCarPlacementE12CNodeAddress, float, CNodeAddress CarNode)
-    DECL_THISCALL_TAIL(FindNodeOrientationForCarPlacement, CarNode)
+    DECL_THISCALL_SIMPLE(FindNodeOrientationForCarPlacement, _ZN9CPathFind34FindNodeOrientationForCarPlacementE12CNodeAddress, float, (CNodeAddress CarNode), (CarNode));
 
-    DECL_THISCALL_HEAD(FindNodeOrientationForCarPlacementFacingDestination, _ZN9CPathFind51FindNodeOrientationForCarPlacementFacingDestinationE12CNodeAddressffb, float, CNodeAddress CarNode, float DestX, float DestY, bool bTowardsDest)
-    DECL_THISCALL_TAIL(FindNodeOrientationForCarPlacementFacingDestination, CarNode, DestX, DestY, bTowardsDest)
+    DECL_THISCALL_SIMPLE(FindNodeOrientationForCarPlacementFacingDestination, _ZN9CPathFind51FindNodeOrientationForCarPlacementFacingDestinationE12CNodeAddressffb, float, (CNodeAddress CarNode, float DestX, float DestY, bool bTowardsDest), (CarNode, DestX, DestY, bTowardsDest));
 
-    DECL_THISCALL_HEAD(ThisNodeWillLeadIntoADeadEnd, _ZN9CPathFind28ThisNodeWillLeadIntoADeadEndEP9CPathNodeS1_, bool, CPathNode *pToNode, CPathNode *pFromNode)
-    DECL_THISCALL_TAIL(ThisNodeWillLeadIntoADeadEnd, pToNode, pFromNode)
+    DECL_THISCALL_SIMPLE(ThisNodeWillLeadIntoADeadEnd, _ZN9CPathFind28ThisNodeWillLeadIntoADeadEndEP9CPathNodeS1_, bool, (CPathNode *pToNode, CPathNode *pFromNode), (pToNode, pFromNode));
 
-    DECL_THISCALL_HEAD(SwitchRoadsOffInArea, _ZN9CPathFind20SwitchRoadsOffInAreaEffffffbbb, void, float MinX, float MaxX, float MinY, float MaxY, float MinZ, float MaxZ, bool SwitchRoadsOff, bool bCars, bool bBackToOriginal)
-    DECL_THISCALL_TAIL(SwitchRoadsOffInArea, MinX, MaxX, MinY, MaxY, MinZ, MaxZ, SwitchRoadsOff, bCars, bBackToOriginal)
+    DECL_THISCALL_SIMPLE(SwitchRoadsOffInArea, _ZN9CPathFind20SwitchRoadsOffInAreaEffffffbbb, void, (float MinX, float MaxX, float MinY, float MaxY, float MinZ, float MaxZ, bool SwitchRoadsOff, bool bCars, bool bBackToOriginal), (MinX, MaxX, MinY, MaxY, MinZ, MaxZ, SwitchRoadsOff, bCars, bBackToOriginal));
 
-    DECL_THISCALL_HEAD(SwitchPedRoadsOffInArea, _ZN9CPathFind23SwitchPedRoadsOffInAreaEffffffbb, void, float MinX, float MaxX, float MinY, float MaxY, float MinZ, float MaxZ, bool SwitchRoadsOff, bool bBackToOriginal)
-    DECL_THISCALL_TAIL(SwitchPedRoadsOffInArea, MinX, MaxX, MinY, MaxY, MinZ, MaxZ, SwitchRoadsOff, bBackToOriginal)
+    DECL_THISCALL_SIMPLE(SwitchPedRoadsOffInArea, _ZN9CPathFind23SwitchPedRoadsOffInAreaEffffffbb, void, (float MinX, float MaxX, float MinY, float MaxY, float MinZ, float MaxZ, bool SwitchRoadsOff, bool bBackToOriginal), (MinX, MaxX, MinY, MaxY, MinZ, MaxZ, SwitchRoadsOff, bBackToOriginal));
 
-    DECL_THISCALL_HEAD(ThisNodeHasToBeSwitchedOff, _ZN9CPathFind26ThisNodeHasToBeSwitchedOffEP9CPathNode, bool, CPathNode *pNode)
-    DECL_THISCALL_TAIL(ThisNodeHasToBeSwitchedOff, pNode)
+    DECL_THISCALL_SIMPLE(ThisNodeHasToBeSwitchedOff, _ZN9CPathFind26ThisNodeHasToBeSwitchedOffEP9CPathNode, bool, (CPathNode *pNode), (pNode));
 
-    DECL_THISCALL_HEAD(SwitchOffNodeAndNeighbours, _ZN9CPathFind26SwitchOffNodeAndNeighboursEP9CPathNodePS1_S2_bb, void, CPathNode *pNode, CPathNode **ppNextNode1, CPathNode **ppNextNode2, bool bWhatToSwitchTo, bool bBackToOriginal)
-    DECL_THISCALL_TAIL(SwitchOffNodeAndNeighbours, pNode, ppNextNode1, ppNextNode2, bWhatToSwitchTo, bBackToOriginal)
+    DECL_THISCALL_SIMPLE(SwitchOffNodeAndNeighbours, _ZN9CPathFind26SwitchOffNodeAndNeighboursEP9CPathNodePS1_S2_bb, void, (CPathNode *pNode, CPathNode **ppNextNode1, CPathNode **ppNextNode2, bool bWhatToSwitchTo, bool bBackToOriginal), (pNode, ppNextNode1, ppNextNode2, bWhatToSwitchTo, bBackToOriginal));
 
-    DECL_THISCALL_HEAD(CountNeighboursToBeSwitchedOff, _ZN9CPathFind30CountNeighboursToBeSwitchedOffEP9CPathNode, i32, CPathNode *pNode)
-    DECL_THISCALL_TAIL(CountNeighboursToBeSwitchedOff, pNode)
+    DECL_THISCALL_SIMPLE(CountNeighboursToBeSwitchedOff, _ZN9CPathFind30CountNeighboursToBeSwitchedOffEP9CPathNode, i32, (CPathNode *pNode), (pNode));
 
-    DECL_THISCALL_HEAD(MarkRoadNodeAsDontWander, _ZN9CPathFind24MarkRoadNodeAsDontWanderEfff, void, float NodeX, float NodeY, float NodeZ)
-    DECL_THISCALL_TAIL(MarkRoadNodeAsDontWander, NodeX, NodeY, NodeZ)
+    DECL_THISCALL_SIMPLE(MarkRoadNodeAsDontWander, _ZN9CPathFind24MarkRoadNodeAsDontWanderEfff, void, (float NodeX, float NodeY, float NodeZ), (NodeX, NodeY, NodeZ));
 
-    DECL_THISCALL_HEAD(TestForPedTrafficLight, _ZN9CPathFind22TestForPedTrafficLightE12CNodeAddressS0_, bool, CNodeAddress Node1, CNodeAddress Node2)
-    DECL_THISCALL_TAIL(TestForPedTrafficLight, Node1, Node2)
+    DECL_THISCALL_SIMPLE(TestForPedTrafficLight, _ZN9CPathFind22TestForPedTrafficLightE12CNodeAddressS0_, bool, (CNodeAddress Node1, CNodeAddress Node2), (Node1, Node2));
 
-    DECL_THISCALL_HEAD(TestCrossesRoad, _ZN9CPathFind15TestCrossesRoadE12CNodeAddressS0_, bool, CNodeAddress Node1, CNodeAddress Node2)
-    DECL_THISCALL_TAIL(TestCrossesRoad, Node1, Node2)
+    DECL_THISCALL_SIMPLE(TestCrossesRoad, _ZN9CPathFind15TestCrossesRoadE12CNodeAddressS0_, bool, (CNodeAddress Node1, CNodeAddress Node2), (Node1, Node2));
 
-    DECL_THISCALL_HEAD(FindStartPointOfRegion, _ZN9CPathFind22FindStartPointOfRegionEiiRfS0_, void, i32 RegionX, i32 RegionY, float &ResultX, float &ResultY)
-    DECL_THISCALL_TAIL(FindStartPointOfRegion, RegionX, RegionY, ResultX, ResultY)
+    DECL_THISCALL_SIMPLE(FindStartPointOfRegion, _ZN9CPathFind22FindStartPointOfRegionEiiRfS0_, void, (i32 RegionX, i32 RegionY, float &ResultX, float &ResultY), (RegionX, RegionY, ResultX, ResultY));
 
-    DECL_THISCALL_HEAD(SetLinksBridgeLights, _ZN9CPathFind20SetLinksBridgeLightsEffffb, void, float MinX, float MaxX, float MinY, float MaxY, bool Value)
-    DECL_THISCALL_TAIL(SetLinksBridgeLights, MinX, MaxX, MinY, MaxY, Value)
+    DECL_THISCALL_SIMPLE(SetLinksBridgeLights, _ZN9CPathFind20SetLinksBridgeLightsEffffb, void, (float MinX, float MaxX, float MinY, float MaxY, bool Value), (MinX, MaxX, MinY, MaxY, Value));
 
-    DECL_THISCALL_HEAD(FindNodeCoorsForScript1, _ZN9CPathFind22FindNodeCoorsForScriptE12CNodeAddressPb, CVector, CNodeAddress Node, bool *pSuccess)
-    DECL_THISCALL_TAIL(FindNodeCoorsForScript1, Node, pSuccess)
+    DECL_THISCALL_SIMPLE(FindNodeCoorsForScript1, _ZN9CPathFind22FindNodeCoorsForScriptE12CNodeAddressPb, CVector, (CNodeAddress Node, bool *pSuccess), (Node, pSuccess));
 
-    DECL_THISCALL_HEAD(FindNodeCoorsForScript2, _ZN9CPathFind22FindNodeCoorsForScriptE12CNodeAddressS0_PfPb, CVector, CNodeAddress CurrentNode, CNodeAddress NewNode, float *pOrientation, bool *pSuccess)
-    DECL_THISCALL_TAIL(FindNodeCoorsForScript2, CurrentNode, NewNode, pOrientation, pSuccess)
+    DECL_THISCALL_SIMPLE(FindNodeCoorsForScript2, _ZN9CPathFind22FindNodeCoorsForScriptE12CNodeAddressS0_PfPb, CVector, (CNodeAddress CurrentNode, CNodeAddress NewNode, float *pOrientation, bool *pSuccess), (CurrentNode, NewNode, pOrientation, pSuccess));
 
-    DECL_THISCALL_HEAD(TakeWidthIntoAccountForWandering, _ZN9CPathFind32TakeWidthIntoAccountForWanderingE12CNodeAddresst, CVector, CNodeAddress Node, u16 RandomSeed)
-    DECL_THISCALL_TAIL(TakeWidthIntoAccountForWandering, Node, RandomSeed)
+    DECL_THISCALL_SIMPLE(TakeWidthIntoAccountForWandering, _ZN9CPathFind32TakeWidthIntoAccountForWanderingE12CNodeAddresst, CVector, (CNodeAddress Node, u16 RandomSeed), (Node, RandomSeed));
 
-    DECL_THISCALL_HEAD(TakeWidthIntoAccountForCoors, _ZN9CPathFind28TakeWidthIntoAccountForCoorsE12CNodeAddressS0_tPfS1_, void, CNodeAddress Node1, CNodeAddress Node2, u16 RandomSeed, float *pX, float *pY)
-    DECL_THISCALL_TAIL(TakeWidthIntoAccountForCoors, Node1, Node2, RandomSeed, pX, pY)
+    DECL_THISCALL_SIMPLE(TakeWidthIntoAccountForCoors, _ZN9CPathFind28TakeWidthIntoAccountForCoorsE12CNodeAddressS0_tPfS1_, void, (CNodeAddress Node1, CNodeAddress Node2, u16 RandomSeed, float *pX, float *pY), (Node1, Node2, RandomSeed, pX, pY));
 
-    DECL_THISCALL_HEAD(MarkRegionsForCoors, _ZN9CPathFind19MarkRegionsForCoorsE7CVectorf, void, CVector Coors, float Range)
-    DECL_THISCALL_TAIL(MarkRegionsForCoors, Coors, Range)
+    DECL_THISCALL_SIMPLE(MarkRegionsForCoors, _ZN9CPathFind19MarkRegionsForCoorsE7CVectorf, void, (CVector Coors, float Range), (Coors, Range));
 
-    DECL_THISCALL_HEAD(SetPathsNeededAtPosition, _ZN9CPathFind24SetPathsNeededAtPositionERK7CVector, void, CVector const &posn)
-    DECL_THISCALL_TAIL(SetPathsNeededAtPosition, posn)
+    DECL_THISCALL_SIMPLE(SetPathsNeededAtPosition, _ZN9CPathFind24SetPathsNeededAtPositionERK7CVector, void, (CVector const &posn), (posn));
 
-    DECL_THISCALL_HEAD(UpdateStreaming, _ZN9CPathFind15UpdateStreamingEb, void, bool bForceLoad)
-    DECL_THISCALL_TAIL(UpdateStreaming, bForceLoad)
+    DECL_THISCALL_SIMPLE(UpdateStreaming, _ZN9CPathFind15UpdateStreamingEb, void, (bool bForceLoad), (bForceLoad));
 
-    DECL_THISCALL_HEAD(MakeRequestForNodesToBeLoaded, _ZN9CPathFind29MakeRequestForNodesToBeLoadedEffff, void, float MinX, float MaxX, float MinY, float MaxY)
-    DECL_THISCALL_TAIL(MakeRequestForNodesToBeLoaded, MinX, MaxX, MinY, MaxY)
+    DECL_THISCALL_SIMPLE(MakeRequestForNodesToBeLoaded, _ZN9CPathFind29MakeRequestForNodesToBeLoadedEffff, void, (float MinX, float MaxX, float MinY, float MaxY), (MinX, MaxX, MinY, MaxY));
 
-    DECL_THISCALL_HEAD(AreNodesLoadedForArea, _ZN9CPathFind21AreNodesLoadedForAreaEffff, bool, float MinX, float MaxX, float MinY, float MaxY)
-    DECL_THISCALL_TAIL(AreNodesLoadedForArea, MinX, MaxX, MinY, MaxY)
+    DECL_THISCALL_SIMPLE(AreNodesLoadedForArea, _ZN9CPathFind21AreNodesLoadedForAreaEffff, bool, (float MinX, float MaxX, float MinY, float MaxY), (MinX, MaxX, MinY, MaxY));
 
-    DECL_THISCALL_HEAD(LoadSceneForPathNodes, _ZN9CPathFind21LoadSceneForPathNodesE7CVector, void, CVector CenterCoors)
-    DECL_THISCALL_TAIL(LoadSceneForPathNodes, CenterCoors)
+    DECL_THISCALL_SIMPLE(LoadSceneForPathNodes, _ZN9CPathFind21LoadSceneForPathNodesE7CVector, void, (CVector CenterCoors), (CenterCoors));
 
-    DECL_THISCALL_HEAD(IsWaterNodeNearby, _ZN9CPathFind17IsWaterNodeNearbyE7CVectorf, bool, CVector Coors, float Range)
-    DECL_THISCALL_TAIL(IsWaterNodeNearby, Coors, Range)
+    DECL_THISCALL_SIMPLE(IsWaterNodeNearby, _ZN9CPathFind17IsWaterNodeNearbyE7CVectorf, bool, (CVector Coors, float Range), (Coors, Range));
 
-    DECL_THISCALL_HEAD(StartNewInterior, _ZN9CPathFind16StartNewInteriorEj, void, u32 id)
-    DECL_THISCALL_TAIL(StartNewInterior, id)
+    DECL_THISCALL_SIMPLE(StartNewInterior, _ZN9CPathFind16StartNewInteriorEj, void, (u32 id), (id));
 
-    DECL_THISCALL_HEAD(AddNodeToNewInterior, _ZN9CPathFind20AddNodeToNewInteriorEfffbaaaaaa, CNodeAddress, float X, float Y, float Z, bool bDontWander, i8 ConnectsTo1, i8 ConnectsTo2, i8 ConnectsTo3, i8 ConnectsTo4, i8 ConnectsTo5, i8 ConnectsTo6)
-    DECL_THISCALL_TAIL(AddNodeToNewInterior, X, Y, Z, bDontWander, ConnectsTo1, ConnectsTo2, ConnectsTo3, ConnectsTo4, ConnectsTo5, ConnectsTo6)
+    DECL_THISCALL_SIMPLE(AddNodeToNewInterior, _ZN9CPathFind20AddNodeToNewInteriorEfffbaaaaaa, CNodeAddress, (float X, float Y, float Z, bool bDontWander, i8 ConnectsTo1, i8 ConnectsTo2, i8 ConnectsTo3, i8 ConnectsTo4, i8 ConnectsTo5, i8 ConnectsTo6), (X, Y, Z, bDontWander, ConnectsTo1, ConnectsTo2, ConnectsTo3, ConnectsTo4, ConnectsTo5, ConnectsTo6));
 
-    DECL_THISCALL_HEAD(AddInteriorLink, _ZN9CPathFind15AddInteriorLinkEii, void, i32 Node1, i32 Node2)
-    DECL_THISCALL_TAIL(AddInteriorLink, Node1, Node2)
+    DECL_THISCALL_SIMPLE(AddInteriorLink, _ZN9CPathFind15AddInteriorLinkEii, void, (i32 Node1, i32 Node2), (Node1, Node2));
 
-    DECL_THISCALL_HEAD(AddInteriorLinkToExternalNode, _ZN9CPathFind29AddInteriorLinkToExternalNodeEi12CNodeAddress, void, i32 Node, CNodeAddress ExternalNode)
-    DECL_THISCALL_TAIL(AddInteriorLinkToExternalNode, Node, ExternalNode)
+    DECL_THISCALL_SIMPLE(AddInteriorLinkToExternalNode, _ZN9CPathFind29AddInteriorLinkToExternalNodeEi12CNodeAddress, void, (i32 Node, CNodeAddress ExternalNode), (Node, ExternalNode));
 
-    DECL_THISCALL_HEAD(RemoveInteriorLinks, _ZN9CPathFind19RemoveInteriorLinksEi, void, i32 Node)
-    DECL_THISCALL_TAIL(RemoveInteriorLinks, Node)
+    DECL_THISCALL_SIMPLE(RemoveInteriorLinks, _ZN9CPathFind19RemoveInteriorLinksEi, void, (i32 Node), (Node));
 
-    DECL_THISCALL_HEAD(FindNearestExteriorNodeToInteriorNode, _ZN9CPathFind37FindNearestExteriorNodeToInteriorNodeEi, CNodeAddress, i32 Node)
-    DECL_THISCALL_TAIL(FindNearestExteriorNodeToInteriorNode, Node)
+    DECL_THISCALL_SIMPLE(FindNearestExteriorNodeToInteriorNode, _ZN9CPathFind37FindNearestExteriorNodeToInteriorNodeEi, CNodeAddress, (i32 Node), (Node));
 
-    DECL_THISCALL_HEAD(CompleteNewInterior, _ZN9CPathFind19CompleteNewInteriorEP12CNodeAddress, void, CNodeAddress *pNearestExteriorNode)
-    DECL_THISCALL_TAIL(CompleteNewInterior, pNearestExteriorNode)
+    DECL_THISCALL_SIMPLE(CompleteNewInterior, _ZN9CPathFind19CompleteNewInteriorEP12CNodeAddress, void, (CNodeAddress *pNearestExteriorNode), (pNearestExteriorNode));
 
-    DECL_THISCALL_HEAD(AddDynamicLinkBetween2Nodes, _ZN9CPathFind27AddDynamicLinkBetween2NodesE12CNodeAddressS0_, void, CNodeAddress NodeAddress1, CNodeAddress NodeAddress2)
-    DECL_THISCALL_TAIL(AddDynamicLinkBetween2Nodes, NodeAddress1, NodeAddress2)
+    DECL_THISCALL_SIMPLE(AddDynamicLinkBetween2Nodes, _ZN9CPathFind27AddDynamicLinkBetween2NodesE12CNodeAddressS0_, void, (CNodeAddress NodeAddress1, CNodeAddress NodeAddress2), (NodeAddress1, NodeAddress2));
 
-    DECL_THISCALL_HEAD(AddDynamicLinkBetween2Nodes_For1Node, _ZN9CPathFind36AddDynamicLinkBetween2Nodes_For1NodeE12CNodeAddressS0_, void, CNodeAddress Node, CNodeAddress LinkedToNode)
-    DECL_THISCALL_TAIL(AddDynamicLinkBetween2Nodes_For1Node, Node, LinkedToNode)
+    DECL_THISCALL_SIMPLE(AddDynamicLinkBetween2Nodes_For1Node, _ZN9CPathFind36AddDynamicLinkBetween2Nodes_For1NodeE12CNodeAddressS0_, void, (CNodeAddress Node, CNodeAddress LinkedToNode), (Node, LinkedToNode));
 
-    DECL_THISCALL_HEAD(RemoveInterior, _ZN9CPathFind14RemoveInteriorEj, void, u32 id)
-    DECL_THISCALL_TAIL(RemoveInterior, id)
+    DECL_THISCALL_SIMPLE(RemoveInterior, _ZN9CPathFind14RemoveInteriorEj, void, (u32 id), (id));
 
-    DECL_THISCALL_HEAD(ReturnInteriorNodeIndex, _ZN9CPathFind23ReturnInteriorNodeIndexEji, CNodeAddress, u32 id, i32 index)
-    DECL_THISCALL_TAIL(ReturnInteriorNodeIndex, id, index)
+    DECL_THISCALL_SIMPLE(ReturnInteriorNodeIndex, _ZN9CPathFind23ReturnInteriorNodeIndexEji, CNodeAddress, (u32 id, i32 index), (id, index));
 
-    DECL_THISCALL_HEAD(FindLinkBetweenNodes, _ZN9CPathFind20FindLinkBetweenNodesE12CNodeAddressS0_, CLinkAddress, CNodeAddress Node1, CNodeAddress Node2)
-    DECL_THISCALL_TAIL(FindLinkBetweenNodes, Node1, Node2)
+    DECL_THISCALL_SIMPLE(FindLinkBetweenNodes, _ZN9CPathFind20FindLinkBetweenNodesE12CNodeAddressS0_, CLinkAddress, (CNodeAddress Node1, CNodeAddress Node2), (Node1, Node2));
 
-    DECL_THISCALL_HEAD(FindParkingNodeInArea, _ZN9CPathFind21FindParkingNodeInAreaEffffff, CVector, float MinX, float MaxX, float MinY, float MaxY, float MinZ, float MaxZ)
-    DECL_THISCALL_TAIL(FindParkingNodeInArea, MinX, MaxX, MinY, MaxY, MinZ, MaxZ)
+    DECL_THISCALL_SIMPLE(FindParkingNodeInArea, _ZN9CPathFind21FindParkingNodeInAreaEffffff, CVector, (float MinX, float MaxX, float MinY, float MaxY, float MinZ, float MaxZ), (MinX, MaxX, MinY, MaxY, MinZ, MaxZ));
 
     // Helper functions
     inline void LoadPathFindData(i32 Region)

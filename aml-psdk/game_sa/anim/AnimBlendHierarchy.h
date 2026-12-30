@@ -19,14 +19,11 @@ DECL_CLASS(CAnimBlendHierarchy)
 
     // Member functions
     DECL_THISCALL_SIMPLE(GetSequenceBlock, _ZN19CAnimBlendHierarchy16GetSequenceBlockEv, u8*);
-    DECL_THISCALL_HEAD(AllocSequenceBlock, _ZN19CAnimBlendHierarchy18AllocSequenceBlockEb, u8*, bool compressed)
-    DECL_THISCALL_TAIL(AllocSequenceBlock, compressed)
+    DECL_THISCALL_SIMPLE(AllocSequenceBlock, _ZN19CAnimBlendHierarchy18AllocSequenceBlockEb, u8*, (bool compressed), (compressed));
     DECL_THISCALL_SIMPLE(Shutdown, _ZN19CAnimBlendHierarchy8ShutdownEv, void);
-    DECL_THISCALL_HEAD(SetName, _ZN19CAnimBlendHierarchy7SetNameEPKc, void, const char* name)
-    DECL_THISCALL_TAIL(SetName, name)
+    DECL_THISCALL_SIMPLE(SetName, _ZN19CAnimBlendHierarchy7SetNameEPKc, void, (const char* name), (name));
     DECL_THISCALL_SIMPLE(RemoveAnimSequences, _ZN19CAnimBlendHierarchy19RemoveAnimSequencesEv, void);
-    DECL_THISCALL_HEAD(FindSequence, _ZN19CAnimBlendHierarchy12FindSequenceEPc, CAnimBlendSequence*, char* name)
-    DECL_THISCALL_TAIL(FindSequence, name)
+    DECL_THISCALL_SIMPLE(FindSequence, _ZN19CAnimBlendHierarchy12FindSequenceEPc, CAnimBlendSequence*, (char* name), (name));
     DECL_THISCALL_SIMPLE(CalcTotalTime, _ZN19CAnimBlendHierarchy13CalcTotalTimeEv, void);
     DECL_THISCALL_SIMPLE(CalcTotalTimeCompressed, _ZN19CAnimBlendHierarchy23CalcTotalTimeCompressedEv, void);
     DECL_THISCALL_SIMPLE(RemoveQuaternionFlips, _ZN19CAnimBlendHierarchy21RemoveQuaternionFlipsEv, void);

@@ -11,8 +11,7 @@ DECL_CLASS(CQuaternion)
     CQuaternion(CVector const& vector, float scalar) : imag(vector), real(scalar) {}
 
     // Member functions
-    DECL_THISCALL_HEAD(Set, _ZN11CQuaternion3SetERK11RwMatrixTag, void, RwMatrix const& matrix)
-    DECL_THISCALL_TAIL(Set, matrix)
+    DECL_THISCALL_SIMPLE(Set, _ZN11CQuaternion3SetERK11RwMatrixTag, void, (RwMatrix const& matrix), (matrix));
 
     DECL_THISCALL_NAMED_HEAD(Set1, Set, _ZN11CQuaternion3SetEfff, void, float x, float y, float z)
     DECL_THISCALL_TAIL(Set1, x, y, z)
@@ -20,8 +19,7 @@ DECL_CLASS(CQuaternion)
     DECL_THISCALL_NAMED_HEAD(Set2, Set, _ZN11CQuaternion3SetEP5RwV3df, void, RwV3d* axis, float angle)
     DECL_THISCALL_TAIL(Set2, axis, angle)
 
-    DECL_THISCALL_HEAD(Get, _ZN11CQuaternion3GetEP11RwMatrixTag, void, RwMatrix* matrix)
-    DECL_THISCALL_TAIL(Get, matrix)
+    DECL_THISCALL_SIMPLE(Get, _ZN11CQuaternion3GetEP11RwMatrixTag, void, (RwMatrix* matrix), (matrix));
 
     DECL_THISCALL_NAMED_HEAD(Get1, Get, _ZN11CQuaternion3GetEPfS0_S0_, void, float* x, float* y, float* z)
     DECL_THISCALL_TAIL(Get1, x, y, z)
@@ -29,11 +27,9 @@ DECL_CLASS(CQuaternion)
     DECL_THISCALL_NAMED_HEAD(Get2, Get, _ZN11CQuaternion3GetEP5RwV3dPf, void, RwV3d* axis, float* angle)
     DECL_THISCALL_TAIL(Get2, axis, angle)
 
-    DECL_THISCALL_HEAD(Multiply, _ZN11CQuaternion8MultiplyERKS_S1_, void, CQuaternion const& left, CQuaternion const& right)
-    DECL_THISCALL_TAIL(Multiply, left, right)
+    DECL_THISCALL_SIMPLE(Multiply, _ZN11CQuaternion8MultiplyERKS_S1_, void, (CQuaternion const& left, CQuaternion const& right), (left, right));
 
-    DECL_THISCALL_HEAD(Slerp, _ZN11CQuaternion5SlerpERKS_S1_fff, void, CQuaternion const& start, CQuaternion const& end, float theta, float invSinTheta, float progress)
-    DECL_THISCALL_TAIL(Slerp, start, end, theta, invSinTheta, progress)
+    DECL_THISCALL_SIMPLE(Slerp, _ZN11CQuaternion5SlerpERKS_S1_fff, void, (CQuaternion const& start, CQuaternion const& end, float theta, float invSinTheta, float progress), (start, end, theta, invSinTheta, progress));
 
     DECL_THISCALL_NAMED_HEAD(Slerp1, Slerp, _ZN11CQuaternion5SlerpERKS_S1_f, void, CQuaternion const& start, CQuaternion const& end, float progress)
     DECL_THISCALL_TAIL(Slerp1, start, end, progress)

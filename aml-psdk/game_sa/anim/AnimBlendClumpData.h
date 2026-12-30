@@ -50,14 +50,12 @@ DECL_CLASS(CAnimBlendClumpData)
     DECL_DTORCALL(CAnimBlendClumpData, _ZN19CAnimBlendClumpDataD2Ev);
 
     // Member functions
-    DECL_THISCALL_HEAD(SetNumberOfBones, _ZN19CAnimBlendClumpData16SetNumberOfBonesEi, void, i32 numBones)
-    DECL_THISCALL_TAIL(SetNumberOfBones, numBones)
-    DECL_THISCALL_HEAD(ForAllFrames, _ZN19CAnimBlendClumpData12ForAllFramesEPFvP18AnimBlendFrameDataPvES2_, void, AnimBlendFrameCallback callback, void* data)
-    DECL_THISCALL_TAIL(ForAllFrames, callback, data)
+    DECL_THISCALL_SIMPLE(SetNumberOfBones, _ZN19CAnimBlendClumpData16SetNumberOfBonesEi, void, (i32 numBones), (numBones));
+    DECL_THISCALL_SIMPLE(ForAllFrames, _ZN19CAnimBlendClumpData12ForAllFramesEPFvP18AnimBlendFrameDataPvES2_, void, (AnimBlendFrameCallback callback, void* data), (callback, data));
     DECL_THISCALL_SIMPLE(LoadFramesIntoSPR, _ZN19CAnimBlendClumpData17LoadFramesIntoSPREv, void);
-    DECL_THISCALL_HEAD(ForAllFramesInSPR, _ZN19CAnimBlendClumpData17ForAllFramesInSPREPFvP18AnimBlendFrameDataPvES2_j, void,
-        AnimBlendFrameCallback callback, void* data, u32 frame)
-    DECL_THISCALL_TAIL(ForAllFramesInSPR, callback, data, frame)
+    DECL_THISCALL_SIMPLE(ForAllFramesInSPR, _ZN19CAnimBlendClumpData17ForAllFramesInSPREPFvP18AnimBlendFrameDataPvES2_j, void,
+        (AnimBlendFrameCallback callback, void* data, u32 frame),
+        (callback, data, frame));
 
     // Helper functions
     inline i32 GetNumberOfBones() { return m_nNumBones; }

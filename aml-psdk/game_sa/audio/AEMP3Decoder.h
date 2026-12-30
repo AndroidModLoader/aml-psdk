@@ -81,8 +81,7 @@ DECL_CLASS_BASED(CAEMP3Decoder, CAEStreamingDecoder)
     DECL_FASTCALL_SIMPLE(DecodeEntireFile, _ZN13CAEMP3Decoder16DecodeEntireFileEPhjPjS1_S1_S1_, void*, u8* data, u32 size, u32* decodedSize, u32* sampleRate, u32* channels, u32* encoding);
 
     // Member functions
-    DECL_THISCALL_HEAD(Feed, _ZN13CAEMP3Decoder4FeedEj, u32, u32 size)
-    DECL_THISCALL_TAIL(Feed, size)
+    DECL_THISCALL_SIMPLE(Feed, _ZN13CAEMP3Decoder4FeedEj, u32, (u32 size), (size));
 
     // Member values
     bool m_bInitialised;

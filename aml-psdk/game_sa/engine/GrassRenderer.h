@@ -38,16 +38,11 @@ DECL_CLASS(CPPTriPlantBuffer)
 
     // Member functions
     DECL_THISCALL_SIMPLE(Flush, _ZN17CPPTriPlantBuffer5FlushEv, void);
-    DECL_THISCALL_HEAD(GetPPTriPlantPtr, _ZN17CPPTriPlantBuffer16GetPPTriPlantPtrEi, PPTriPlant*, i32 numTriPlants)
-    DECL_THISCALL_TAIL(GetPPTriPlantPtr, numTriPlants)
-    DECL_THISCALL_HEAD(ChangeCurrentPlantModelsSet, _ZN17CPPTriPlantBuffer27ChangeCurrentPlantModelsSetEi, void, i32 plantModelsSet)
-    DECL_THISCALL_TAIL(ChangeCurrentPlantModelsSet, plantModelsSet)
-    DECL_THISCALL_HEAD(IncreaseBufferIndex, _ZN17CPPTriPlantBuffer19IncreaseBufferIndexEii, void, i32 plantModelsSet, i32 numTriPlants)
-    DECL_THISCALL_TAIL(IncreaseBufferIndex, plantModelsSet, numTriPlants)
-    DECL_THISCALL_HEAD(SetPlantModelsTab, _ZN17CPPTriPlantBuffer17SetPlantModelsTabEjPP8RpAtomic, u8, u32 plantModelsSet, RpAtomic** models)
-    DECL_THISCALL_TAIL(SetPlantModelsTab, plantModelsSet, models)
-    DECL_THISCALL_HEAD(GetPlantModelsTab, _ZN17CPPTriPlantBuffer17GetPlantModelsTabEj, RpAtomic**, u32 plantModelsSet)
-    DECL_THISCALL_TAIL(GetPlantModelsTab, plantModelsSet)
+    DECL_THISCALL_SIMPLE(GetPPTriPlantPtr, _ZN17CPPTriPlantBuffer16GetPPTriPlantPtrEi, PPTriPlant*, (i32 numTriPlants), (numTriPlants));
+    DECL_THISCALL_SIMPLE(ChangeCurrentPlantModelsSet, _ZN17CPPTriPlantBuffer27ChangeCurrentPlantModelsSetEi, void, (i32 plantModelsSet), (plantModelsSet));
+    DECL_THISCALL_SIMPLE(IncreaseBufferIndex, _ZN17CPPTriPlantBuffer19IncreaseBufferIndexEii, void, (i32 plantModelsSet, i32 numTriPlants), (plantModelsSet, numTriPlants));
+    DECL_THISCALL_SIMPLE(SetPlantModelsTab, _ZN17CPPTriPlantBuffer17SetPlantModelsTabEjPP8RpAtomic, u8, (u32 plantModelsSet, RpAtomic** models), (plantModelsSet, models));
+    DECL_THISCALL_SIMPLE(GetPlantModelsTab, _ZN17CPPTriPlantBuffer17GetPlantModelsTabEj, RpAtomic**, (u32 plantModelsSet), (plantModelsSet));
 
     // Member values
     i32 m_currentIndex;

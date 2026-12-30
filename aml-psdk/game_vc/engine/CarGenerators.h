@@ -22,13 +22,11 @@ DECL_CLASS(CCarGenerator)
     bool m_bIsBlocking;
 
     // Member functions
-    DECL_THISCALL_HEAD(Setup, _ZN13CCarGenerator5SetupEffffisshhhtt, void, float x, float y, float z, float angle, i32 modelId, i16 primaryColor, i16 secondaryColor, u8 forceSpawn, u8 alarm, u8 doorLock, u16 minDelay, u16 maxDelay)
-    DECL_THISCALL_TAIL(Setup, x, y, z, angle, modelId, primaryColor, secondaryColor, forceSpawn, alarm, doorLock, minDelay, maxDelay)
+    DECL_THISCALL_SIMPLE(Setup, _ZN13CCarGenerator5SetupEffffisshhhtt, void, (float x, float y, float z, float angle, i32 modelId, i16 primaryColor, i16 secondaryColor, u8 forceSpawn, u8 alarm, u8 doorLock, u16 minDelay, u16 maxDelay), (x, y, z, angle, modelId, primaryColor, secondaryColor, forceSpawn, alarm, doorLock, minDelay, maxDelay));
     DECL_THISCALL_SIMPLE(SwitchOn, _ZN13CCarGenerator8SwitchOnEv, void);
     DECL_THISCALL_SIMPLE(SwitchOff, _ZN13CCarGenerator9SwitchOffEv, void);
     DECL_THISCALL_SIMPLE(CalcNextGen, _ZN13CCarGenerator11CalcNextGenEv, u32);
-    DECL_THISCALL_HEAD(CheckForBlockage, _ZN13CCarGenerator16CheckForBlockageEi, bool, i32 modelId)
-    DECL_THISCALL_TAIL(CheckForBlockage, modelId)
+    DECL_THISCALL_SIMPLE(CheckForBlockage, _ZN13CCarGenerator16CheckForBlockageEi, bool, (i32 modelId), (modelId));
     DECL_THISCALL_SIMPLE(CheckIfWithinRangeOfAnyPlayers, _ZN13CCarGenerator30CheckIfWithinRangeOfAnyPlayersEv, bool);
     DECL_THISCALL_SIMPLE(DoInternalProcessing, _ZN13CCarGenerator20DoInternalProcessingEv, void);
     DECL_THISCALL_SIMPLE(Process, _ZN13CCarGenerator7ProcessEv, void);

@@ -10,8 +10,7 @@ DECL_CLASS(CColLine)
     DECL_CTORCALL_ARG_TAIL(start, end)
 
     // Member functions
-    DECL_THISCALL_HEAD(Set, _ZN8CColLine3SetERK7CVectorS2_, void, CVector const& start, CVector const& end)
-    DECL_THISCALL_TAIL(Set, start, end)
+    DECL_THISCALL_SIMPLE(Set, _ZN8CColLine3SetERK7CVectorS2_, void, (CVector const& start, CVector const& end), (start, end));
 
     inline CVector GetDirection() const { return m_vecEnd - m_vecStart; }
     inline float GetLength() const { return GetDirection().Magnitude(); }
@@ -30,8 +29,7 @@ DECL_CLASS(CBox)
     CBox(CVector const& vecMin, CVector const& vecMax) : m_vecMin(vecMin), m_vecMax(vecMax) {}
 
     // Member functions
-    DECL_THISCALL_HEAD(Set, _ZN4CBox3SetERK7CVectorS2_, void, CVector const& vecMin, CVector const& vecMax)
-    DECL_THISCALL_TAIL(Set, vecMin, vecMax)
+    DECL_THISCALL_SIMPLE(Set, _ZN4CBox3SetERK7CVectorS2_, void, (CVector const& vecMin, CVector const& vecMax), (vecMin, vecMax));
 
     inline bool IsInvalid() const
     {
@@ -111,8 +109,7 @@ DECL_CLASS(CSphere)
     CSphere(float radius, CVector const& center) : m_vecCentre(center), m_fRadius(radius) {}
 
     // Member functions
-    DECL_THISCALL_HEAD(Set, _ZN7CSphere3SetEfRK7CVector, void, float radius, CVector const& center)
-    DECL_THISCALL_TAIL(Set, radius, center)
+    DECL_THISCALL_SIMPLE(Set, _ZN7CSphere3SetEfRK7CVector, void, (float radius, CVector const& center), (radius, center));
 
     inline bool InSphere(CVector const& point) const
     {
@@ -153,8 +150,7 @@ CHECKSIZE(CSphere, 0x10, 0x10);
 
 DECL_CLASS_BASED(CColSphere, CSphere)
     // Member functions
-    DECL_THISCALL_HEAD(Set, _ZN10CColSphere3SetEfRK7CVectorhh, void, float radius, CVector const& center, u8 material, u8 piece)
-    DECL_THISCALL_TAIL(Set, radius, center, material, piece)
+    DECL_THISCALL_SIMPLE(Set, _ZN10CColSphere3SetEfRK7CVectorhh, void, (float radius, CVector const& center, u8 material, u8 piece), (radius, center, material, piece));
     // The ray direction must be normalized.
     inline bool IntersectRay(CVector const& rayStart, CVector const& rayDirection, CVector& point1, CVector& point2) const
     {
@@ -170,8 +166,7 @@ CHECKSIZE(CColSphere, 0x14, 0x14);
 
 DECL_CLASS_BASED(CColBox, CBox)
     // Member functions
-    DECL_THISCALL_HEAD(Set, _ZN7CColBox3SetERK7CVectorS2_hh, void, CVector const& vecMin, CVector const& vecMax, u8 material, u8 piece)
-    DECL_THISCALL_TAIL(Set, vecMin, vecMax, material, piece)
+    DECL_THISCALL_SIMPLE(Set, _ZN7CColBox3SetERK7CVectorS2_hh, void, (CVector const& vecMin, CVector const& vecMax, u8 material, u8 piece), (vecMin, vecMax, material, piece));
     DECL_THISCALL_NAMED_HEAD(Assign, operator=, _ZN7CColBoxaSERKS_, CColBox&, CColBox const& box)
     DECL_THISCALL_TAIL(Assign, box)
 
@@ -227,8 +222,7 @@ CHECKSIZE(CColTriangle, 0x8, 0x8);
 
 DECL_CLASS(CColTrianglePlane)
     // Member functions
-    DECL_THISCALL_HEAD(Set, _ZN17CColTrianglePlane3SetEPK16CompressedVectorR12CColTriangle, void, CVector const* vertices, CColTriangle& triangle)
-    DECL_THISCALL_TAIL(Set, vertices, triangle)
+    DECL_THISCALL_SIMPLE(Set, _ZN17CColTrianglePlane3SetEPK16CompressedVectorR12CColTriangle, void, (CVector const* vertices, CColTriangle& triangle), (vertices, triangle));
 
     inline CVector const& GetNormal() const { return m_vecNormal; }
     inline float GetNormalOffset() const { return m_fDistance; }
@@ -275,8 +269,7 @@ DECL_CLASS(CColModel)
         static auto func = GetMainLibrarySymbol<void(*)(CColModel const*, CVector&, i32)>("_ZNK9CColModel16GetTrianglePointER7CVectori");
         return func(this, point, vertex);
     }
-    DECL_THISCALL_HEAD(SetLinkPtr, _ZN9CColModel10SetLinkPtrEP5CLinkIPS_E, void, CLink<CColModel*>* link)
-    DECL_THISCALL_TAIL(SetLinkPtr, link)
+    DECL_THISCALL_SIMPLE(SetLinkPtr, _ZN9CColModel10SetLinkPtrEP5CLinkIPS_E, void, (CLink<CColModel*>* link), (link));
     DECL_THISCALL_SIMPLE(GetLinkPtr, _ZN9CColModel10GetLinkPtrEv, CLink<CColModel*>*);
 
     // Member values

@@ -18,10 +18,8 @@ CHECKSIZE(COcclusionLine, 0x14, 0x14);
 
 DECL_CLASS(CActiveOccluder)
     // Member functions
-    DECL_THISCALL_HEAD(IsPointWithinOcclusionArea, _ZN15CActiveOccluder26IsPointWithinOcclusionAreaEfff, bool, float PointX, float PointY, float Radius)
-    DECL_THISCALL_TAIL(IsPointWithinOcclusionArea, PointX, PointY, Radius)
-    DECL_THISCALL_HEAD(IsPointBehindOccluder, _ZN15CActiveOccluder21IsPointBehindOccluderE7CVectorf, bool, CVector Pos, float Radius)
-    DECL_THISCALL_TAIL(IsPointBehindOccluder, Pos, Radius)
+    DECL_THISCALL_SIMPLE(IsPointWithinOcclusionArea, _ZN15CActiveOccluder26IsPointWithinOcclusionAreaEfff, bool, (float PointX, float PointY, float Radius), (PointX, PointY, Radius));
+    DECL_THISCALL_SIMPLE(IsPointBehindOccluder, _ZN15CActiveOccluder21IsPointBehindOccluderE7CVectorf, bool, (CVector Pos, float Radius), (Pos, Radius));
     // Member values
     COcclusionLine Lines[6];
     i16 DistToCam;
@@ -34,10 +32,8 @@ CHECKSIZE(CActiveOccluder, 0xAC, 0xAC);
 
 DECL_CLASS(COccluder)
     // Member functions
-    DECL_THISCALL_HEAD(ProcessOneOccluder, _ZN9COccluder18ProcessOneOccluderEP15CActiveOccluder, bool, CActiveOccluder* pActive)
-    DECL_THISCALL_TAIL(ProcessOneOccluder, pActive)
-    DECL_THISCALL_HEAD(ProcessLineSegment, _ZN9COccluder18ProcessLineSegmentEiiP15CActiveOccluder, bool, i32 Pnt1, i32 Pnt2, CActiveOccluder* pActive)
-    DECL_THISCALL_TAIL(ProcessLineSegment, Pnt1, Pnt2, pActive)
+    DECL_THISCALL_SIMPLE(ProcessOneOccluder, _ZN9COccluder18ProcessOneOccluderEP15CActiveOccluder, bool, (CActiveOccluder* pActive), (pActive));
+    DECL_THISCALL_SIMPLE(ProcessLineSegment, _ZN9COccluder18ProcessLineSegmentEiiP15CActiveOccluder, bool, (i32 Pnt1, i32 Pnt2, CActiveOccluder* pActive), (Pnt1, Pnt2, pActive));
     DECL_THISCALL_SIMPLE(NearCamera, _ZN9COccluder10NearCameraEv, bool);
 
     // Member values

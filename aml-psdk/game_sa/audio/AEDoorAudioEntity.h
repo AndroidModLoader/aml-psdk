@@ -20,8 +20,7 @@ DECL_CLASS(CAEDoorAudioEntity)
     DECL_THISCALL_TAIL(AddAudioEvent1, arg1, arg2, arg3, arg4)
     DECL_THISCALL_NAMED_HEAD(AddAudioEvent2, AddAudioEvent, _ZN18CAEDoorAudioEntity13AddAudioEventEiP9CPhysical, void, i32 AudioEvent, CPhysical* pPhysical)
     DECL_THISCALL_TAIL(AddAudioEvent2, AudioEvent, pPhysical)
-    DECL_THISCALL_HEAD(PlayDoorSound, _ZN18CAEDoorAudioEntity13PlayDoorSoundEsiR7CVectorff, void, i16 SoundID, i32 AudioEvent, CVector& vPosition, float fVolumeOffsetdB, float fFrequencyScaling)
-    DECL_THISCALL_TAIL(PlayDoorSound, SoundID, AudioEvent, vPosition, fVolumeOffsetdB, fFrequencyScaling)
+    DECL_THISCALL_SIMPLE(PlayDoorSound, _ZN18CAEDoorAudioEntity13PlayDoorSoundEsiR7CVectorff, void, (i16 SoundID, i32 AudioEvent, CVector& vPosition, float fVolumeOffsetdB, float fFrequencyScaling), (SoundID, AudioEvent, vPosition, fVolumeOffsetdB, fFrequencyScaling));
 DECL_CLASS_END()
 
 #endif // __AML_PSDK_SAAEDOORAUDIOENTITY_H

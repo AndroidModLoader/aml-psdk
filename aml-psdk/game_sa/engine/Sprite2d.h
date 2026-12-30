@@ -91,29 +91,23 @@ DECL_CLASS(CSprite2d)
     DECL_THISCALL_SIMPLE(Delete, _ZN9CSprite2d6DeleteEv, void);
     DECL_THISCALL_SIMPLE(SetRenderState, _ZN9CSprite2d14SetRenderStateEv, void);
 
-    DECL_THISCALL_HEAD(SetTexture, _ZN9CSprite2d10SetTextureEPc, void, char *pFilename)
-    DECL_THISCALL_TAIL(SetTexture, pFilename)
+    DECL_THISCALL_SIMPLE(SetTexture, _ZN9CSprite2d10SetTextureEPc, void, (char *pFilename), (pFilename));
 
     DECL_THISCALL_NAMED_HEAD(SetTexture1, SetTexture, _ZN9CSprite2d10SetTextureEPcS0_, void, char *pFilename, char* pMaskFilename)
     DECL_THISCALL_TAIL(SetTexture1, pFilename, pMaskFilename)
 
-    DECL_THISCALL_HEAD(SetAddressingUV, _ZN9CSprite2d15SetAddressingUVE20RwTextureAddressModeS0_, RwTexture*, RwTextureAddressMode addressU, RwTextureAddressMode addressV)
-    DECL_THISCALL_TAIL(SetAddressingUV, addressU, addressV)
+    DECL_THISCALL_SIMPLE(SetAddressingUV, _ZN9CSprite2d15SetAddressingUVE20RwTextureAddressModeS0_, RwTexture*, (RwTextureAddressMode addressU, RwTextureAddressMode addressV), (addressU, addressV));
 
-    DECL_THISCALL_HEAD(SetAddressing, _ZN9CSprite2d13SetAddressingE20RwTextureAddressMode, RwTexture*, RwTextureAddressMode address)
-    DECL_THISCALL_TAIL(SetAddressing, address)
+    DECL_THISCALL_SIMPLE(SetAddressing, _ZN9CSprite2d13SetAddressingE20RwTextureAddressMode, RwTexture*, (RwTextureAddressMode address), (address));
 
-    DECL_THISCALL_HEAD(Draw, _ZN9CSprite2d4DrawEffffRK5CRGBA, void, float x, float y, float Width, float Height, CRGBA const &rgba)
-    DECL_THISCALL_TAIL(Draw, x, y, Width, Height, rgba)
+    DECL_THISCALL_SIMPLE(Draw, _ZN9CSprite2d4DrawEffffRK5CRGBA, void, (float x, float y, float Width, float Height, CRGBA const &rgba), (x, y, Width, Height, rgba));
 
     DECL_THISCALL_NAMED_HEAD(Draw1, Draw, _ZN9CSprite2d4DrawERK5CRectRK5CRGBA, void, CRect const &Rectangle, CRGBA const &rgba)
     DECL_THISCALL_TAIL(Draw1, Rectangle, rgba)
 
-    DECL_THISCALL_HEAD(DrawTriangle, _ZN9CSprite2d12DrawTriangleEPfS0_RK5CRGBA, void, float *pFloats, float *pTc, CRGBA const &rgba)
-    DECL_THISCALL_TAIL(DrawTriangle, pFloats, pTc, rgba)
+    DECL_THISCALL_SIMPLE(DrawTriangle, _ZN9CSprite2d12DrawTriangleEPfS0_RK5CRGBA, void, (float *pFloats, float *pTc, CRGBA const &rgba), (pFloats, pTc, rgba));
 
-    DECL_THISCALL_HEAD(DrawWithBilinearOffset, _ZN9CSprite2d22DrawWithBilinearOffsetERK5CRectRK5CRGBA, void, CRect const &Rectangle, CRGBA const &rgba)
-    DECL_THISCALL_TAIL(DrawWithBilinearOffset, Rectangle, rgba)
+    DECL_THISCALL_SIMPLE(DrawWithBilinearOffset, _ZN9CSprite2d22DrawWithBilinearOffsetERK5CRectRK5CRGBA, void, (CRect const &Rectangle, CRGBA const &rgba), (Rectangle, rgba));
 
     DECL_THISCALL_NAMED_HEAD(Draw2, Draw, _ZN9CSprite2d4DrawERK5CRectRK5CRGBAffffffff, void, CRect const &Rectangle, CRGBA const &rgba, float tu1, float tv1, float tu2, float tv2, float tu3, float tv3, float tu4, float tv4)
     DECL_THISCALL_TAIL(Draw2, Rectangle, rgba, tu1, tv1, tu2, tv2, tu3, tv3, tu4, tv4)
@@ -121,8 +115,7 @@ DECL_CLASS(CSprite2d)
     DECL_THISCALL_NAMED_HEAD(Draw3, Draw, _ZN9CSprite2d4DrawERK5CRectRK5CRGBAS5_S5_S5_, void, CRect const &Rectangle, CRGBA const &TopLeftrgba, CRGBA const &TopRightrgba, CRGBA const &BottomLeftrgba, CRGBA const &BottomRightrgba)
     DECL_THISCALL_TAIL(Draw3, Rectangle, TopLeftrgba, TopRightrgba, BottomLeftrgba, BottomRightrgba)
 
-    DECL_THISCALL_HEAD(DrawRotated, _ZN9CSprite2d11DrawRotatedER5CRectfRK5CRGBA, void, CRect &rect, float fRadians, CRGBA const &rgba)
-    DECL_THISCALL_TAIL(DrawRotated, rect, fRadians, rgba)
+    DECL_THISCALL_SIMPLE(DrawRotated, _ZN9CSprite2d11DrawRotatedER5CRectfRK5CRGBA, void, (CRect &rect, float fRadians, CRGBA const &rgba), (rect, fRadians, rgba));
 
     DECL_THISCALL_NAMED_HEAD(DrawRotated1, DrawRotated, _ZN9CSprite2d11DrawRotatedERK9CVector2DfffffffffRK5CRGBA, void, CVector2D const &vecCenter, float fX1, float fY1, float fX2, float fY2, float fX3, float fY3, float fX4, float fY4, float fRadians, CRGBA const &rgba)
     DECL_THISCALL_TAIL(DrawRotated1, vecCenter, fX1, fY1, fX2, fY2, fX3, fY3, fX4, fY4, fRadians, rgba)

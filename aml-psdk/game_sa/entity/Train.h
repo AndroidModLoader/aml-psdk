@@ -27,8 +27,7 @@ CHECKSIZE(CTrainNode, 0xA, 0xA);
 
 DECL_CLASS(CTrainDoor)
     // Member functions
-    DECL_THISCALL_HEAD(Open, _ZN10CTrainDoor4OpenEf, void, float ratio)
-    DECL_THISCALL_TAIL(Open, ratio)
+    DECL_THISCALL_SIMPLE(Open, _ZN10CTrainDoor4OpenEf, void, (float ratio), (ratio));
     DECL_THISCALL_SIMPLE(IsClosed, _ZNK10CTrainDoor8IsClosedEv, bool);
     DECL_THISCALL_SIMPLE(IsFullyOpen, _ZNK10CTrainDoor11IsFullyOpenEv, bool);
     DECL_THISCALL_SIMPLE(IsInUse, _ZN10CTrainDoor7IsInUseEv, bool);
@@ -126,17 +125,13 @@ DECL_CLASS_BASED(CTrain, CVehicle)
     DECL_VALUE_PLT_I32(GenTrain_Track, BYBIT(0x6789A8, 0x84F370));
 
     // Member functions
-    DECL_THISCALL_HEAD(AddPassenger, _ZN6CTrain12AddPassengerEP4CPed, void, CPed* ped)
-    DECL_THISCALL_TAIL(AddPassenger, ped)
-    DECL_THISCALL_HEAD(RemovePassenger, _ZN6CTrain15RemovePassengerEP4CPed, void, CPed* ped)
-    DECL_THISCALL_TAIL(RemovePassenger, ped)
+    DECL_THISCALL_SIMPLE(AddPassenger, _ZN6CTrain12AddPassengerEP4CPed, void, (CPed* ped), (ped));
+    DECL_THISCALL_SIMPLE(RemovePassenger, _ZN6CTrain15RemovePassengerEP4CPed, void, (CPed* ped), (ped));
     DECL_THISCALL_SIMPLE(RemoveRandomPassenger, _ZN6CTrain21RemoveRandomPassengerEv, void);
     DECL_THISCALL_SIMPLE(AddNearbyPedAsRandomPassenger, _ZN6CTrain29AddNearbyPedAsRandomPassengerEv, void);
     DECL_THISCALL_SIMPLE(IsInTunnel, _ZN6CTrain10IsInTunnelEv, bool);
-    DECL_THISCALL_HEAD(OpenTrainDoor, _ZN6CTrain13OpenTrainDoorEf, void, float state)
-    DECL_THISCALL_TAIL(OpenTrainDoor, state)
-    DECL_THISCALL_HEAD(FindMaximumSpeedToStopAtStations, _ZN6CTrain32FindMaximumSpeedToStopAtStationsEPf, bool, float* speed)
-    DECL_THISCALL_TAIL(FindMaximumSpeedToStopAtStations, speed)
+    DECL_THISCALL_SIMPLE(OpenTrainDoor, _ZN6CTrain13OpenTrainDoorEf, void, (float state), (state));
+    DECL_THISCALL_SIMPLE(FindMaximumSpeedToStopAtStations, _ZN6CTrain32FindMaximumSpeedToStopAtStationsEPf, bool, (float* speed), (speed));
     DECL_THISCALL_SIMPLE(FindNumCarriagesPulled, _ZN6CTrain22FindNumCarriagesPulledEv, i32);
     DECL_THISCALL_SIMPLE(FindPositionOnTrackFromCoors, _ZN6CTrain28FindPositionOnTrackFromCoorsEv, void);
     DECL_THISCALL_SIMPLE(FindSideStationIsOn, _ZN6CTrain19FindSideStationIsOnEv, bool);

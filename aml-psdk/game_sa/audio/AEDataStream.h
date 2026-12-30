@@ -30,11 +30,9 @@ DECL_CLASS(CAEDataStream)
     DECL_DTORCALL(CAEDataStream, _ZN13CAEDataStreamD2Ev);
 
     // Member functions
-    DECL_THISCALL_HEAD(FillBuffer, BYBIT(_ZN13CAEDataStream10FillBufferEPvj, _ZN13CAEDataStream10FillBufferEPvm), size_t, void* dest, size_t destSize)
-    DECL_THISCALL_TAIL(FillBuffer, dest, destSize)
+    DECL_THISCALL_SIMPLE(FillBuffer, BYBIT(_ZN13CAEDataStream10FillBufferEPvj, _ZN13CAEDataStream10FillBufferEPvm), size_t, (void* dest, size_t destSize), (dest, destSize));
     DECL_THISCALL_SIMPLE(GetCurrentPosition, _ZN13CAEDataStream18GetCurrentPositionEv, long int);
-    DECL_THISCALL_HEAD(Seek, _ZN13CAEDataStream4SeekEli, int, long int pos, int whence)
-    DECL_THISCALL_TAIL(Seek, pos, whence)
+    DECL_THISCALL_SIMPLE(Seek, _ZN13CAEDataStream4SeekEli, int, (long int pos, int whence), (pos, whence));
     DECL_THISCALL_SIMPLE(Close, _ZN13CAEDataStream5CloseEv, int);
     DECL_THISCALL_SIMPLE(Initialise, _ZN13CAEDataStream10InitialiseEv, bool);
 

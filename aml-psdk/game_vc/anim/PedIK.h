@@ -48,30 +48,19 @@ DECL_CLASS(CPedIK)
     DECL_OBJECT_PLT(LimbMovementInfo, ms_lowerArmInfo, BYBIT(0x3951D4, 0x578400));
 
     // Member functions
-    DECL_THISCALL_HEAD(MoveLimb, _ZN6CPedIK8MoveLimbER15LimbOrientationffR16LimbMovementInfo, MoveLimbResult, LimbOrientation& limb, float yaw, float pitch, LimbMovementInfo& moveInfo)
-    DECL_THISCALL_TAIL(MoveLimb, limb, yaw, pitch, moveInfo)
-    DECL_THISCALL_HEAD(GetComponentPosition, _ZN6CPedIK20GetComponentPositionER5RwV3dj, void, RwV3d& position, u32 boneIndex)
-    DECL_THISCALL_TAIL(GetComponentPosition, position, boneIndex)
-    DECL_THISCALL_HEAD(ExtractYawAndPitchWorld, _ZN6CPedIK23ExtractYawAndPitchWorldEP11RwMatrixTagRfS2_, void, RwMatrix* matrix, float& yaw, float& pitch)
-    DECL_THISCALL_TAIL(ExtractYawAndPitchWorld, matrix, yaw, pitch)
-    DECL_THISCALL_HEAD(ExtractYawAndPitchLocal, _ZN6CPedIK23ExtractYawAndPitchLocalEP11RwMatrixTagRfS2_, void, RwMatrix* matrix, float& yaw, float& pitch)
-    DECL_THISCALL_TAIL(ExtractYawAndPitchLocal, matrix, yaw, pitch)
-    DECL_THISCALL_HEAD(ExtractYawAndPitchLocalSkinned, _ZN6CPedIK30ExtractYawAndPitchLocalSkinnedEP18AnimBlendFrameDataRfS2_, void, AnimBlendFrameData* frame, float& yaw, float& pitch)
-    DECL_THISCALL_TAIL(ExtractYawAndPitchLocalSkinned, frame, yaw, pitch)
-    DECL_THISCALL_HEAD(PointGunAtPosition, _ZN6CPedIK18PointGunAtPositionERK7CVector, bool, CVector const& position)
-    DECL_THISCALL_TAIL(PointGunAtPosition, position)
-    DECL_THISCALL_HEAD(PointGunInDirection, _ZN6CPedIK19PointGunInDirectionEff, bool, float yaw, float pitch)
-    DECL_THISCALL_TAIL(PointGunInDirection, yaw, pitch)
-    DECL_THISCALL_HEAD(PointGunInDirectionUsingArm, _ZN6CPedIK27PointGunInDirectionUsingArmEff, bool, float yaw, float pitch)
-    DECL_THISCALL_TAIL(PointGunInDirectionUsingArm, yaw, pitch)
+    DECL_THISCALL_SIMPLE(MoveLimb, _ZN6CPedIK8MoveLimbER15LimbOrientationffR16LimbMovementInfo, MoveLimbResult, (LimbOrientation& limb, float yaw, float pitch, LimbMovementInfo& moveInfo), (limb, yaw, pitch, moveInfo));
+    DECL_THISCALL_SIMPLE(GetComponentPosition, _ZN6CPedIK20GetComponentPositionER5RwV3dj, void, (RwV3d& position, u32 boneIndex), (position, boneIndex));
+    DECL_THISCALL_SIMPLE(ExtractYawAndPitchWorld, _ZN6CPedIK23ExtractYawAndPitchWorldEP11RwMatrixTagRfS2_, void, (RwMatrix* matrix, float& yaw, float& pitch), (matrix, yaw, pitch));
+    DECL_THISCALL_SIMPLE(ExtractYawAndPitchLocal, _ZN6CPedIK23ExtractYawAndPitchLocalEP11RwMatrixTagRfS2_, void, (RwMatrix* matrix, float& yaw, float& pitch), (matrix, yaw, pitch));
+    DECL_THISCALL_SIMPLE(ExtractYawAndPitchLocalSkinned, _ZN6CPedIK30ExtractYawAndPitchLocalSkinnedEP18AnimBlendFrameDataRfS2_, void, (AnimBlendFrameData* frame, float& yaw, float& pitch), (frame, yaw, pitch));
+    DECL_THISCALL_SIMPLE(PointGunAtPosition, _ZN6CPedIK18PointGunAtPositionERK7CVector, bool, (CVector const& position), (position));
+    DECL_THISCALL_SIMPLE(PointGunInDirection, _ZN6CPedIK19PointGunInDirectionEff, bool, (float yaw, float pitch), (yaw, pitch));
+    DECL_THISCALL_SIMPLE(PointGunInDirectionUsingArm, _ZN6CPedIK27PointGunInDirectionUsingArmEff, bool, (float yaw, float pitch), (yaw, pitch));
     DECL_THISCALL_SIMPLE(RestoreGunPosn, _ZN6CPedIK14RestoreGunPosnEv, bool);
-    DECL_THISCALL_HEAD(LookAtPosition, _ZN6CPedIK14LookAtPositionERK7CVector, bool, CVector const& position)
-    DECL_THISCALL_TAIL(LookAtPosition, position)
-    DECL_THISCALL_HEAD(LookInDirection, _ZN6CPedIK15LookInDirectionEff, bool, float yaw, float pitch)
-    DECL_THISCALL_TAIL(LookInDirection, yaw, pitch)
+    DECL_THISCALL_SIMPLE(LookAtPosition, _ZN6CPedIK14LookAtPositionERK7CVector, bool, (CVector const& position), (position));
+    DECL_THISCALL_SIMPLE(LookInDirection, _ZN6CPedIK15LookInDirectionEff, bool, (float yaw, float pitch), (yaw, pitch));
     DECL_THISCALL_SIMPLE(RestoreLookAt, _ZN6CPedIK13RestoreLookAtEv, bool);
-    DECL_THISCALL_HEAD(RotateTorso, _ZN6CPedIK11RotateTorsoEP18AnimBlendFrameDataR15LimbOrientationb, void, AnimBlendFrameData* frame, LimbOrientation& rotation, bool changeRoll)
-    DECL_THISCALL_TAIL(RotateTorso, frame, rotation, changeRoll)
+    DECL_THISCALL_SIMPLE(RotateTorso, _ZN6CPedIK11RotateTorsoEP18AnimBlendFrameDataR15LimbOrientationb, void, (AnimBlendFrameData* frame, LimbOrientation& rotation, bool changeRoll), (frame, rotation, changeRoll));
 
     // Member values
     // The native constructor leaves this pointer for CPed to assign.

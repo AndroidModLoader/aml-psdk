@@ -38,30 +38,22 @@ DECL_CLASS(CPlayerInfo)
     DECL_THISCALL_SIMPLE(GetSpeed, _ZN11CPlayerInfo8GetSpeedEv, CVector);
     DECL_THISCALL_SIMPLE(IsVehicleNearby, _ZN11CPlayerInfo15IsVehicleNearbyEv, bool);
     DECL_THISCALL_SIMPLE(IsPlayerInRemoteMode, _ZN11CPlayerInfo20IsPlayerInRemoteModeEv, bool);
-    DECL_THISCALL_HEAD(FindClosestCarSectorList, _ZN11CPlayerInfo24FindClosestCarSectorListER8CPtrListP4CPedffffPfPP8CVehicle, void, CPtrList& list, CPed* ped, float minX, float minY, float maxX, float maxY, float* bestScore, CVehicle** closestCar)
-    DECL_THISCALL_TAIL(FindClosestCarSectorList, list, ped, minX, minY, maxX, maxY, bestScore, closestCar)
-    DECL_THISCALL_HEAD(EvaluateCarPosition, _ZN11CPlayerInfo19EvaluateCarPositionEP7CEntityP4CPedfPfPP8CVehicle, void, CEntity* car, CPed* ped, float distance, float* bestScore, CVehicle** closestCar)
-    DECL_THISCALL_TAIL(EvaluateCarPosition, car, ped, distance, bestScore, closestCar)
-    DECL_THISCALL_HEAD(CancelPlayerEnteringCars, _ZN11CPlayerInfo24CancelPlayerEnteringCarsEP8CVehicle, void, CVehicle* vehicle)
-    DECL_THISCALL_TAIL(CancelPlayerEnteringCars, vehicle)
-    DECL_THISCALL_HEAD(BlowUpRCBuggy, _ZN11CPlayerInfo13BlowUpRCBuggyEb, void, bool blowUp)
-    DECL_THISCALL_TAIL(BlowUpRCBuggy, blowUp)
-    DECL_THISCALL_HEAD(MakePlayerSafe, _ZN11CPlayerInfo14MakePlayerSafeEb, void, bool safe)
-    DECL_THISCALL_TAIL(MakePlayerSafe, safe)
+    DECL_THISCALL_SIMPLE(FindClosestCarSectorList, _ZN11CPlayerInfo24FindClosestCarSectorListER8CPtrListP4CPedffffPfPP8CVehicle, void, (CPtrList& list, CPed* ped, float minX, float minY, float maxX, float maxY, float* bestScore, CVehicle** closestCar), (list, ped, minX, minY, maxX, maxY, bestScore, closestCar));
+    DECL_THISCALL_SIMPLE(EvaluateCarPosition, _ZN11CPlayerInfo19EvaluateCarPositionEP7CEntityP4CPedfPfPP8CVehicle, void, (CEntity* car, CPed* ped, float distance, float* bestScore, CVehicle** closestCar), (car, ped, distance, bestScore, closestCar));
+    DECL_THISCALL_SIMPLE(CancelPlayerEnteringCars, _ZN11CPlayerInfo24CancelPlayerEnteringCarsEP8CVehicle, void, (CVehicle* vehicle), (vehicle));
+    DECL_THISCALL_SIMPLE(BlowUpRCBuggy, _ZN11CPlayerInfo13BlowUpRCBuggyEb, void, (bool blowUp), (blowUp));
+    DECL_THISCALL_SIMPLE(MakePlayerSafe, _ZN11CPlayerInfo14MakePlayerSafeEb, void, (bool safe), (safe));
     DECL_THISCALL_SIMPLE(IsRestartingAfterDeath, _ZN11CPlayerInfo22IsRestartingAfterDeathEv, bool);
     DECL_THISCALL_SIMPLE(IsRestartingAfterArrest, _ZN11CPlayerInfo23IsRestartingAfterArrestEv, bool);
     DECL_THISCALL_SIMPLE(IsRestartingAfterMissionFailed, _ZN11CPlayerInfo30IsRestartingAfterMissionFailedEv, bool);
     DECL_THISCALL_SIMPLE(KillPlayer, _ZN11CPlayerInfo10KillPlayerEv, void);
     DECL_THISCALL_SIMPLE(ArrestPlayer, _ZN11CPlayerInfo12ArrestPlayerEv, void);
     DECL_THISCALL_SIMPLE(PlayerFailedCriticalMission, _ZN11CPlayerInfo27PlayerFailedCriticalMissionEv, void);
-    DECL_THISCALL_HEAD(SetPlayerSkin, _ZN11CPlayerInfo13SetPlayerSkinEPKc, void, char const* skinName)
-    DECL_THISCALL_TAIL(SetPlayerSkin, skinName)
+    DECL_THISCALL_SIMPLE(SetPlayerSkin, _ZN11CPlayerInfo13SetPlayerSkinEPKc, void, (char const* skinName), (skinName));
     DECL_THISCALL_SIMPLE(LoadPlayerSkin, _ZN11CPlayerInfo14LoadPlayerSkinEv, void);
     DECL_THISCALL_SIMPLE(DeletePlayerSkin, _ZN11CPlayerInfo16DeletePlayerSkinEv, void);
-    DECL_THISCALL_HEAD(SavePlayerInfo, _ZN11CPlayerInfo14SavePlayerInfoEPhPj, void, u8* buffer, u32* size)
-    DECL_THISCALL_TAIL(SavePlayerInfo, buffer, size)
-    DECL_THISCALL_HEAD(LoadPlayerInfo, _ZN11CPlayerInfo14LoadPlayerInfoEPhj, void, u8* buffer, u32 size)
-    DECL_THISCALL_TAIL(LoadPlayerInfo, buffer, size)
+    DECL_THISCALL_SIMPLE(SavePlayerInfo, _ZN11CPlayerInfo14SavePlayerInfoEPhPj, void, (u8* buffer, u32* size), (buffer, size));
+    DECL_THISCALL_SIMPLE(LoadPlayerInfo, _ZN11CPlayerInfo14LoadPlayerInfoEPhj, void, (u8* buffer, u32 size), (buffer, size));
 
     // Member values
     CPlayerPed* m_pPed = nullptr;

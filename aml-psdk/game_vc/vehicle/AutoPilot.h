@@ -75,8 +75,7 @@ DECL_CLASS(CAutoPilot)
         m_aPathFindNodesInfo{}, m_nPathFindNodesCount(0), m_pTargetCar(nullptr) {}
 
     // Member functions
-    DECL_THISCALL_HEAD(ModifySpeed, _ZN10CAutoPilot11ModifySpeedEf, void, float speed)
-    DECL_THISCALL_TAIL(ModifySpeed, speed)
+    DECL_THISCALL_SIMPLE(ModifySpeed, _ZN10CAutoPilot11ModifySpeedEf, void, (float speed), (speed));
     DECL_THISCALL_SIMPLE(RemoveOnePathNode, _ZN10CAutoPilot17RemoveOnePathNodeEv, void);
 
     inline float GetCruiseSpeed() const { return m_nCruiseSpeed * m_fCruiseSpeedMultiplier; }

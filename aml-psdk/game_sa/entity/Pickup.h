@@ -49,17 +49,13 @@ DECL_CLASS(CPickup, B64MACRO(__attribute__((packed)) __attribute__((aligned(4)))
     DECL_THISCALL_SIMPLE(GetRidOfObjects, _ZN7CPickup15GetRidOfObjectsEv, void);
     DECL_THISCALL_SIMPLE(PickUpShouldBeInvisible, _ZN7CPickup23PickUpShouldBeInvisibleEv, bool);
     
-    DECL_THISCALL_HEAD(GiveUsAPickUpObject, _ZN7CPickup19GiveUsAPickUpObjectEPP7CObjecti, void, CObject** ppObject, int ForcedObjectIndex)
-    DECL_THISCALL_TAIL(GiveUsAPickUpObject, ppObject, ForcedObjectIndex)
+    DECL_THISCALL_SIMPLE(GiveUsAPickUpObject, _ZN7CPickup19GiveUsAPickUpObjectEPP7CObjecti, void, (CObject** ppObject, int ForcedObjectIndex), (ppObject, ForcedObjectIndex));
     
-    DECL_THISCALL_HEAD(Update, _ZN7CPickup6UpdateEP10CPlayerPedP8CVehiclei, bool, CPlayerPed* pPlayerPed, CVehicle* pPlayerVehicle, int PlayerNum)
-    DECL_THISCALL_TAIL(Update, pPlayerPed, pPlayerVehicle, PlayerNum)
+    DECL_THISCALL_SIMPLE(Update, _ZN7CPickup6UpdateEP10CPlayerPedP8CVehiclei, bool, (CPlayerPed* pPlayerPed, CVehicle* pPlayerVehicle, int PlayerNum), (pPlayerPed, pPlayerVehicle, PlayerNum));
     
-    DECL_THISCALL_HEAD(ProcessGunShot, _ZN7CPickup14ProcessGunShotEP7CVectorS1_, void, CVector* pStart, CVector* pEnd)
-    DECL_THISCALL_TAIL(ProcessGunShot, pStart, pEnd)
+    DECL_THISCALL_SIMPLE(ProcessGunShot, _ZN7CPickup14ProcessGunShotEP7CVectorS1_, void, (CVector* pStart, CVector* pEnd), (pStart, pEnd));
     
-    DECL_THISCALL_HEAD(ExtractAmmoFromPickup, _ZN7CPickup21ExtractAmmoFromPickupEP10CPlayerPed, void, CPlayerPed* pPlayerPed)
-    DECL_THISCALL_TAIL(ExtractAmmoFromPickup, pPlayerPed)
+    DECL_THISCALL_SIMPLE(ExtractAmmoFromPickup, _ZN7CPickup21ExtractAmmoFromPickupEP10CPlayerPed, void, (CPlayerPed* pPlayerPed), (pPlayerPed));
     
     inline void SetCoors(CVector posn)
     {

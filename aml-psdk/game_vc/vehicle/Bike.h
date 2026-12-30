@@ -85,16 +85,11 @@ DECL_CLASS_BASED(CBike, CVehicle)
     DECL_THISCALL_SIMPLE(GetAllWheelsOffGround, _ZN5CBike21GetAllWheelsOffGroundEv, bool);
     DECL_THISCALL_SIMPLE(ReduceHornCounter, _ZN5CBike17ReduceHornCounterEv, void);
     DECL_THISCALL_SIMPLE(AddDamagedVehicleParticles, _ZN5CBike26AddDamagedVehicleParticlesEv, void);
-    DECL_THISCALL_HEAD(GetCorrectedWorldDoorPosition, _ZN5CBike29GetCorrectedWorldDoorPositionER7CVectorS0_S0_, void, CVector& out, CVector position, CVector offset)
-    DECL_THISCALL_TAIL(GetCorrectedWorldDoorPosition, out, position, offset)
-    DECL_THISCALL_HEAD(SetRemoveAnimFlags, _ZN5CBike18SetRemoveAnimFlagsEP4CPed, void, CPed* ped)
-    DECL_THISCALL_TAIL(SetRemoveAnimFlags, ped)
-    DECL_THISCALL_HEAD(SetComponentVisibility, _ZN5CBike22SetComponentVisibilityEP7RwFramej, void, RwFrame* frame, u32 visibility)
-    DECL_THISCALL_TAIL(SetComponentVisibility, frame, visibility)
-    DECL_THISCALL_HEAD(KnockOffRider, _ZN5CBike13KnockOffRiderE11eWeaponTypehP4CPedb, void, eWeaponType weapon, u8 direction, CPed* ped, bool getBackOn)
-    DECL_THISCALL_TAIL(KnockOffRider, weapon, direction, ped, getBackOn)
-    DECL_THISCALL_HEAD(AddWheelDirtAndWater, _ZN5CBike20AddWheelDirtAndWaterER9CColPointj, bool, CColPoint& colPoint, u32 belowEffectSpeed)
-    DECL_THISCALL_TAIL(AddWheelDirtAndWater, colPoint, belowEffectSpeed)
+    DECL_THISCALL_SIMPLE(GetCorrectedWorldDoorPosition, _ZN5CBike29GetCorrectedWorldDoorPositionER7CVectorS0_S0_, void, (CVector& out, CVector position, CVector offset), (out, position, offset));
+    DECL_THISCALL_SIMPLE(SetRemoveAnimFlags, _ZN5CBike18SetRemoveAnimFlagsEP4CPed, void, (CPed* ped), (ped));
+    DECL_THISCALL_SIMPLE(SetComponentVisibility, _ZN5CBike22SetComponentVisibilityEP7RwFramej, void, (RwFrame* frame, u32 visibility), (frame, visibility));
+    DECL_THISCALL_SIMPLE(KnockOffRider, _ZN5CBike13KnockOffRiderE11eWeaponTypehP4CPedb, void, (eWeaponType weapon, u8 direction, CPed* ped, bool getBackOn), (weapon, direction, ped, getBackOn));
+    DECL_THISCALL_SIMPLE(AddWheelDirtAndWater, _ZN5CBike20AddWheelDirtAndWaterER9CColPointj, bool, (CColPoint& colPoint, u32 belowEffectSpeed), (colPoint, belowEffectSpeed));
 
     // Member values
     RwFrame* m_aBikeNodes[BIKE_NUM_NODES];

@@ -41,27 +41,19 @@ DECL_CLASS(CFireManager)
     // Member functions
     DECL_THISCALL_SIMPLE(Update, _ZN12CFireManager6UpdateEv, void);
     DECL_THISCALL_SIMPLE(GetNextFreeFire, _ZN12CFireManager15GetNextFreeFireEv, CFire*);
-    DECL_THISCALL_HEAD(FindNearestFire, _ZN12CFireManager15FindNearestFireE7CVectorPf, CFire*, CVector position, float* distance)
-    DECL_THISCALL_TAIL(FindNearestFire, position, distance)
-    DECL_THISCALL_HEAD(FindFurthestFire_NeverMindFireMen, _ZN12CFireManager33FindFurthestFire_NeverMindFireMenE7CVectorff, CFire*, CVector position, float minDistance, float maxDistance)
-    DECL_THISCALL_TAIL(FindFurthestFire_NeverMindFireMen, position, minDistance, maxDistance)
+    DECL_THISCALL_SIMPLE(FindNearestFire, _ZN12CFireManager15FindNearestFireE7CVectorPf, CFire*, (CVector position, float* distance), (position, distance));
+    DECL_THISCALL_SIMPLE(FindFurthestFire_NeverMindFireMen, _ZN12CFireManager33FindFurthestFire_NeverMindFireMenE7CVectorff, CFire*, (CVector position, float minDistance, float maxDistance), (position, minDistance, maxDistance));
     DECL_THISCALL_NAMED_HEAD(StartFire1, StartFire, _ZN12CFireManager9StartFireE7CVectorfh, void, CVector position, float size, u8 moves)
     DECL_THISCALL_TAIL(StartFire1, position, size, moves)
     DECL_THISCALL_NAMED_HEAD(StartFire2, StartFire, _ZN12CFireManager9StartFireEP7CEntityS1_fh, CFire*, CEntity* target, CEntity* creator, float size, u8 moves)
     DECL_THISCALL_TAIL(StartFire2, target, creator, size, moves)
-    DECL_THISCALL_HEAD(StartScriptFire, _ZN12CFireManager15StartScriptFireERK7CVectorP7CEntityfh, i32, CVector const& position, CEntity* target, float size, u8 moves)
-    DECL_THISCALL_TAIL(StartScriptFire, position, target, size, moves)
-    DECL_THISCALL_HEAD(ExtinguishPoint, _ZN12CFireManager15ExtinguishPointE7CVectorf, void, CVector position, float radius)
-    DECL_THISCALL_TAIL(ExtinguishPoint, position, radius)
-    DECL_THISCALL_HEAD(ExtinguishPointWithWater, _ZN12CFireManager24ExtinguishPointWithWaterE7CVectorf, bool, CVector position, float radius)
-    DECL_THISCALL_TAIL(ExtinguishPointWithWater, position, radius)
-    DECL_THISCALL_HEAD(IsScriptFireExtinguished, _ZN12CFireManager24IsScriptFireExtinguishedEs, bool, i16 index)
-    DECL_THISCALL_TAIL(IsScriptFireExtinguished, index)
-    DECL_THISCALL_HEAD(RemoveScriptFire, _ZN12CFireManager16RemoveScriptFireEs, void, i16 index)
-    DECL_THISCALL_TAIL(RemoveScriptFire, index)
+    DECL_THISCALL_SIMPLE(StartScriptFire, _ZN12CFireManager15StartScriptFireERK7CVectorP7CEntityfh, i32, (CVector const& position, CEntity* target, float size, u8 moves), (position, target, size, moves));
+    DECL_THISCALL_SIMPLE(ExtinguishPoint, _ZN12CFireManager15ExtinguishPointE7CVectorf, void, (CVector position, float radius), (position, radius));
+    DECL_THISCALL_SIMPLE(ExtinguishPointWithWater, _ZN12CFireManager24ExtinguishPointWithWaterE7CVectorf, bool, (CVector position, float radius), (position, radius));
+    DECL_THISCALL_SIMPLE(IsScriptFireExtinguished, _ZN12CFireManager24IsScriptFireExtinguishedEs, bool, (i16 index), (index));
+    DECL_THISCALL_SIMPLE(RemoveScriptFire, _ZN12CFireManager16RemoveScriptFireEs, void, (i16 index), (index));
     DECL_THISCALL_SIMPLE(RemoveAllScriptFires, _ZN12CFireManager20RemoveAllScriptFiresEv, void);
-    DECL_THISCALL_HEAD(SetScriptFireAudio, _ZN12CFireManager18SetScriptFireAudioEsb, void, i16 index, bool enabled)
-    DECL_THISCALL_TAIL(SetScriptFireAudio, index, enabled)
+    DECL_THISCALL_SIMPLE(SetScriptFireAudio, _ZN12CFireManager18SetScriptFireAudioEsb, void, (i16 index, bool enabled), (index, enabled));
 
     // Member values
     u32 m_nTotalFires;

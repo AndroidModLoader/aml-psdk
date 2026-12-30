@@ -32,127 +32,87 @@ DECL_CLASS(CCam)
     DECL_THISCALL_SIMPLE(CacheLastSettingsDWCineyCam, _ZN4CCam27CacheLastSettingsDWCineyCamEv, void);
     DECL_THISCALL_SIMPLE(ProcessArrestCamTwo, _ZN4CCam19ProcessArrestCamTwoEv, bool);
     
-    DECL_THISCALL_HEAD(Process_FollowCar_SA, _ZN4CCam20Process_FollowCar_SAERK7CVectorfffb, void, CVector const &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired, bool bScriptSetAngles)
-    DECL_THISCALL_TAIL(Process_FollowCar_SA, ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired, bScriptSetAngles)
+    DECL_THISCALL_SIMPLE(Process_FollowCar_SA, _ZN4CCam20Process_FollowCar_SAERK7CVectorfffb, void, (CVector const &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired, bool bScriptSetAngles), (ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired, bScriptSetAngles));
 
-    DECL_THISCALL_HEAD(Process_BehindCar, _ZN4CCam17Process_BehindCarERK7CVectorfff, void, CVector const &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired)
-    DECL_THISCALL_TAIL(Process_BehindCar, ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired)
+    DECL_THISCALL_SIMPLE(Process_BehindCar, _ZN4CCam17Process_BehindCarERK7CVectorfff, void, (CVector const &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired), (ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired));
     
-    DECL_THISCALL_HEAD(Process_FollowPedWithMouse, _ZN4CCam26Process_FollowPedWithMouseERK7CVectorfff, void, CVector const &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired)
-    DECL_THISCALL_TAIL(Process_FollowPedWithMouse, ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired)
+    DECL_THISCALL_SIMPLE(Process_FollowPedWithMouse, _ZN4CCam26Process_FollowPedWithMouseERK7CVectorfff, void, (CVector const &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired), (ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired));
     
-    DECL_THISCALL_HEAD(Process_FollowPed_SA, _ZN4CCam20Process_FollowPed_SAERK7CVectorfffb, void, CVector const &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired, bool bScriptSetAngles)
-    DECL_THISCALL_TAIL(Process_FollowPed_SA, ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired, bScriptSetAngles)
+    DECL_THISCALL_SIMPLE(Process_FollowPed_SA, _ZN4CCam20Process_FollowPed_SAERK7CVectorfffb, void, (CVector const &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired, bool bScriptSetAngles), (ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired, bScriptSetAngles));
     
-    DECL_THISCALL_HEAD(Process_M16_1stPerson, _ZN4CCam21Process_M16_1stPersonERK7CVectorfff, void, CVector const &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired)
-    DECL_THISCALL_TAIL(Process_M16_1stPerson, ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired)
+    DECL_THISCALL_SIMPLE(Process_M16_1stPerson, _ZN4CCam21Process_M16_1stPersonERK7CVectorfff, void, (CVector const &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired), (ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired));
     
-    DECL_THISCALL_HEAD(Process_Rocket, _ZN4CCam14Process_RocketERK7CVectorfffb, void, CVector const &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired, bool bHeatSeeking)
-    DECL_THISCALL_TAIL(Process_Rocket, ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired, bHeatSeeking)
+    DECL_THISCALL_SIMPLE(Process_Rocket, _ZN4CCam14Process_RocketERK7CVectorfffb, void, (CVector const &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired, bool bHeatSeeking), (ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired, bHeatSeeking));
     
-    DECL_THISCALL_HEAD(Process_AimWeapon, _ZN4CCam17Process_AimWeaponERK7CVectorfff, void, CVector const &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired)
-    DECL_THISCALL_TAIL(Process_AimWeapon, ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired)
+    DECL_THISCALL_SIMPLE(Process_AimWeapon, _ZN4CCam17Process_AimWeaponERK7CVectorfff, void, (CVector const &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired), (ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired));
     
-    DECL_THISCALL_HEAD(Process_WheelCam, _ZN4CCam16Process_WheelCamERK7CVectorfff, bool, CVector const &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired)
-    DECL_THISCALL_TAIL(Process_WheelCam, ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired)
+    DECL_THISCALL_SIMPLE(Process_WheelCam, _ZN4CCam16Process_WheelCamERK7CVectorfff, bool, (CVector const &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired), (ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired));
     
-    DECL_THISCALL_HEAD(Process_Fixed, _ZN4CCam13Process_FixedERK7CVectorfff, void, CVector const &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired)
-    DECL_THISCALL_TAIL(Process_Fixed, ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired)
+    DECL_THISCALL_SIMPLE(Process_Fixed, _ZN4CCam13Process_FixedERK7CVectorfff, void, (CVector const &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired), (ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired));
     
-    DECL_THISCALL_HEAD(Process_SpecialFixedForSyphon, _ZN4CCam29Process_SpecialFixedForSyphonERK7CVectorfff, void, CVector const &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired)
-    DECL_THISCALL_TAIL(Process_SpecialFixedForSyphon, ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired)
+    DECL_THISCALL_SIMPLE(Process_SpecialFixedForSyphon, _ZN4CCam29Process_SpecialFixedForSyphonERK7CVectorfff, void, (CVector const &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired), (ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired));
     
-    DECL_THISCALL_HEAD(Process_1stPerson, _ZN4CCam17Process_1stPersonERK7CVectorfff, void, CVector const &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired)
-    DECL_THISCALL_TAIL(Process_1stPerson, ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired)
+    DECL_THISCALL_SIMPLE(Process_1stPerson, _ZN4CCam17Process_1stPersonERK7CVectorfff, void, (CVector const &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired), (ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired));
     
-    DECL_THISCALL_HEAD(Process_Editor, _ZN4CCam14Process_EditorERK7CVectorfff, void, CVector const &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired)
-    DECL_THISCALL_TAIL(Process_Editor, ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired)
+    DECL_THISCALL_SIMPLE(Process_Editor, _ZN4CCam14Process_EditorERK7CVectorfff, void, (CVector const &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired), (ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired));
     
-    DECL_THISCALL_HEAD(Process_1rstPersonPedOnPC, _ZN4CCam25Process_1rstPersonPedOnPCERK7CVectorfff, void, CVector const &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired)
-    DECL_THISCALL_TAIL(Process_1rstPersonPedOnPC, ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired)
+    DECL_THISCALL_SIMPLE(Process_1rstPersonPedOnPC, _ZN4CCam25Process_1rstPersonPedOnPCERK7CVectorfff, void, (CVector const &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired), (ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired));
     
-    DECL_THISCALL_HEAD(Process_DW_HeliChaseCam, _ZN4CCam23Process_DW_HeliChaseCamEb, bool, bool bCheckValid)
-    DECL_THISCALL_TAIL(Process_DW_HeliChaseCam, bCheckValid)
+    DECL_THISCALL_SIMPLE(Process_DW_HeliChaseCam, _ZN4CCam23Process_DW_HeliChaseCamEb, bool, (bool bCheckValid), (bCheckValid));
     
-    DECL_THISCALL_HEAD(Process_DW_CamManCam, _ZN4CCam20Process_DW_CamManCamEb, bool, bool bCheckValid)
-    DECL_THISCALL_TAIL(Process_DW_CamManCam, bCheckValid)
+    DECL_THISCALL_SIMPLE(Process_DW_CamManCam, _ZN4CCam20Process_DW_CamManCamEb, bool, (bool bCheckValid), (bCheckValid));
     
-    DECL_THISCALL_HEAD(Process_DW_BirdyCam, _ZN4CCam19Process_DW_BirdyCamEb, bool, bool bCheckValid)
-    DECL_THISCALL_TAIL(Process_DW_BirdyCam, bCheckValid)
+    DECL_THISCALL_SIMPLE(Process_DW_BirdyCam, _ZN4CCam19Process_DW_BirdyCamEb, bool, (bool bCheckValid), (bCheckValid));
     
-    DECL_THISCALL_HEAD(Process_DW_PlaneSpotterCam, _ZN4CCam26Process_DW_PlaneSpotterCamEb, bool, bool bCheckValid)
-    DECL_THISCALL_TAIL(Process_DW_PlaneSpotterCam, bCheckValid)
+    DECL_THISCALL_SIMPLE(Process_DW_PlaneSpotterCam, _ZN4CCam26Process_DW_PlaneSpotterCamEb, bool, (bool bCheckValid), (bCheckValid));
     
-    DECL_THISCALL_HEAD(Process_DW_DogFightCam, _ZN4CCam22Process_DW_DogFightCamEb, bool, bool bCheckValid)
-    DECL_THISCALL_TAIL(Process_DW_DogFightCam, bCheckValid)
+    DECL_THISCALL_SIMPLE(Process_DW_DogFightCam, _ZN4CCam22Process_DW_DogFightCamEb, bool, (bool bCheckValid), (bCheckValid));
     
-    DECL_THISCALL_HEAD(Process_DW_FishCam, _ZN4CCam18Process_DW_FishCamEb, bool, bool bCheckValid)
-    DECL_THISCALL_TAIL(Process_DW_FishCam, bCheckValid)
+    DECL_THISCALL_SIMPLE(Process_DW_FishCam, _ZN4CCam18Process_DW_FishCamEb, bool, (bool bCheckValid), (bCheckValid));
     
-    DECL_THISCALL_HEAD(Process_DW_PlaneCam1, _ZN4CCam20Process_DW_PlaneCam1Eb, bool, bool bCheckValid)
-    DECL_THISCALL_TAIL(Process_DW_PlaneCam1, bCheckValid)
+    DECL_THISCALL_SIMPLE(Process_DW_PlaneCam1, _ZN4CCam20Process_DW_PlaneCam1Eb, bool, (bool bCheckValid), (bCheckValid));
     
-    DECL_THISCALL_HEAD(Process_DW_PlaneCam2, _ZN4CCam20Process_DW_PlaneCam2Eb, bool, bool bCheckValid)
-    DECL_THISCALL_TAIL(Process_DW_PlaneCam2, bCheckValid)
+    DECL_THISCALL_SIMPLE(Process_DW_PlaneCam2, _ZN4CCam20Process_DW_PlaneCam2Eb, bool, (bool bCheckValid), (bCheckValid));
     
-    DECL_THISCALL_HEAD(Process_DW_PlaneCam3, _ZN4CCam20Process_DW_PlaneCam3Eb, bool, bool bCheckValid)
-    DECL_THISCALL_TAIL(Process_DW_PlaneCam3, bCheckValid)
+    DECL_THISCALL_SIMPLE(Process_DW_PlaneCam3, _ZN4CCam20Process_DW_PlaneCam3Eb, bool, (bool bCheckValid), (bCheckValid));
     
-    DECL_THISCALL_HEAD(KeepTrackOfTheSpeed, _ZN4CCam19KeepTrackOfTheSpeedERK7CVectorS2_S2_RKfS4_S4_, void, CVector const &TheSource, CVector const &TheTargetToLookAt, CVector const &TheUpVector, float const &TrueAlpha, float const &TrueBeta, float const &TheFOV)
-    DECL_THISCALL_TAIL(KeepTrackOfTheSpeed, TheSource, TheTargetToLookAt, TheUpVector, TrueAlpha, TrueBeta, TheFOV)
+    DECL_THISCALL_SIMPLE(KeepTrackOfTheSpeed, _ZN4CCam19KeepTrackOfTheSpeedERK7CVectorS2_S2_RKfS4_S4_, void, (CVector const &TheSource, CVector const &TheTargetToLookAt, CVector const &TheUpVector, float const &TrueAlpha, float const &TrueBeta, float const &TheFOV), (TheSource, TheTargetToLookAt, TheUpVector, TrueAlpha, TrueBeta, TheFOV));
     
-    DECL_THISCALL_HEAD(LookRight, _ZN4CCam9LookRightEb, bool, bool bIsRight)
-    DECL_THISCALL_TAIL(LookRight, bIsRight)
+    DECL_THISCALL_SIMPLE(LookRight, _ZN4CCam9LookRightEb, bool, (bool bIsRight), (bIsRight));
     
-    DECL_THISCALL_HEAD(GetBoatLook_L_R_HeightOffset, _ZN4CCam28GetBoatLook_L_R_HeightOffsetERf, bool, float &HeightOffset)
-    DECL_THISCALL_TAIL(GetBoatLook_L_R_HeightOffset, HeightOffset)
+    DECL_THISCALL_SIMPLE(GetBoatLook_L_R_HeightOffset, _ZN4CCam28GetBoatLook_L_R_HeightOffsetERf, bool, (float &HeightOffset), (HeightOffset));
     
-    DECL_THISCALL_HEAD(ProcessDWBustedCam, _ZN4CCam19ProcessDWBustedCam1EP4CPedb, bool, CPed *pHandyCopPointer, bool bIsFirstTime)
-    DECL_THISCALL_TAIL(ProcessDWBustedCam, pHandyCopPointer, bIsFirstTime)
+    DECL_THISCALL_SIMPLE(ProcessDWBustedCam, _ZN4CCam19ProcessDWBustedCam1EP4CPedb, bool, (CPed *pHandyCopPointer, bool bIsFirstTime), (pHandyCopPointer, bIsFirstTime));
     
-    DECL_THISCALL_HEAD(GetLookOverShoulderPos, _ZN4CCam22GetLookOverShoulderPosEP7CEntityP4CPedR7CVectorS5_, bool, CEntity *pTargetEntity, CPed *pCopPed, CVector &vecTarget, CVector &vecSource)
-    DECL_THISCALL_TAIL(GetLookOverShoulderPos, pTargetEntity, pCopPed, vecTarget, vecSource)
+    DECL_THISCALL_SIMPLE(GetLookOverShoulderPos, _ZN4CCam22GetLookOverShoulderPosEP7CEntityP4CPedR7CVectorS5_, bool, (CEntity *pTargetEntity, CPed *pCopPed, CVector &vecTarget, CVector &vecSource), (pTargetEntity, pCopPed, vecTarget, vecSource));
     
-    DECL_THISCALL_HEAD(GetLookAlongGroundPos, _ZN4CCam21GetLookAlongGroundPosEP7CEntityP4CPedR7CVectorS5_, bool, CEntity *pTargetEntity, CPed *pCopPed, CVector &vecTarget, CVector &vecSource)
-    DECL_THISCALL_TAIL(GetLookAlongGroundPos, pTargetEntity, pCopPed, vecTarget, vecSource)
+    DECL_THISCALL_SIMPLE(GetLookAlongGroundPos, _ZN4CCam21GetLookAlongGroundPosEP7CEntityP4CPedR7CVectorS5_, bool, (CEntity *pTargetEntity, CPed *pCopPed, CVector &vecTarget, CVector &vecSource), (pTargetEntity, pCopPed, vecTarget, vecSource));
     
-    DECL_THISCALL_HEAD(GetLookFromLampPostPos, _ZN4CCam22GetLookFromLampPostPosEP7CEntityP4CPedR7CVectorS5_, bool, CEntity *pTargetEntity, CPed *pCopPed, CVector &vecTarget, CVector &vecSource)
-    DECL_THISCALL_TAIL(GetLookFromLampPostPos, pTargetEntity, pCopPed, vecTarget, vecSource)
+    DECL_THISCALL_SIMPLE(GetLookFromLampPostPos, _ZN4CCam22GetLookFromLampPostPosEP7CEntityP4CPedR7CVectorS5_, bool, (CEntity *pTargetEntity, CPed *pCopPed, CVector &vecTarget, CVector &vecSource), (pTargetEntity, pCopPed, vecTarget, vecSource));
     
-    DECL_THISCALL_HEAD(Process_Cam_TwoPlayer_CalcSource, _ZN4CCam32Process_Cam_TwoPlayer_CalcSourceEfP7CVectorS1_S1_, void, float Beta, CVector *pSource, CVector *pLookAt, CVector *pTarget)
-    DECL_THISCALL_TAIL(Process_Cam_TwoPlayer_CalcSource, Beta, pSource, pLookAt, pTarget)
+    DECL_THISCALL_SIMPLE(Process_Cam_TwoPlayer_CalcSource, _ZN4CCam32Process_Cam_TwoPlayer_CalcSourceEfP7CVectorS1_S1_, void, (float Beta, CVector *pSource, CVector *pLookAt, CVector *pTarget), (Beta, pSource, pLookAt, pTarget));
     
-    DECL_THISCALL_HEAD(Process_Cam_TwoPlayer_TestLOSs, _ZN4CCam30Process_Cam_TwoPlayer_TestLOSsE7CVector, bool, CVector TempSource)
-    DECL_THISCALL_TAIL(Process_Cam_TwoPlayer_TestLOSs, TempSource)
+    DECL_THISCALL_SIMPLE(Process_Cam_TwoPlayer_TestLOSs, _ZN4CCam30Process_Cam_TwoPlayer_TestLOSsE7CVector, bool, (CVector TempSource), (TempSource));
     
-    DECL_THISCALL_HEAD(RotCamIfInFrontCar, _ZN4CCam18RotCamIfInFrontCarERK7CVectorf, bool, CVector const &TargetCoors, float TargetOrientation)
-    DECL_THISCALL_TAIL(RotCamIfInFrontCar, TargetCoors, TargetOrientation)
+    DECL_THISCALL_SIMPLE(RotCamIfInFrontCar, _ZN4CCam18RotCamIfInFrontCarERK7CVectorf, bool, (CVector const &TargetCoors, float TargetOrientation), (TargetCoors, TargetOrientation));
 
-    DECL_THISCALL_HEAD(IsTargetInWater, _ZN4CCam15IsTargetInWaterERK7CVector, bool, CVector const &TargetCoors)
-    DECL_THISCALL_TAIL(IsTargetInWater, TargetCoors)
+    DECL_THISCALL_SIMPLE(IsTargetInWater, _ZN4CCam15IsTargetInWaterERK7CVector, bool, (CVector const &TargetCoors), (TargetCoors));
 
-    DECL_THISCALL_HEAD(DoAverageOnVector, _ZN4CCam17DoAverageOnVectorERK7CVector, CVector, CVector const &Vector)
-    DECL_THISCALL_TAIL(DoAverageOnVector, Vector)
+    DECL_THISCALL_SIMPLE(DoAverageOnVector, _ZN4CCam17DoAverageOnVectorERK7CVector, CVector, (CVector const &Vector), (Vector));
     
-    DECL_THISCALL_HEAD(Get_TwoPlayer_AimVector, _ZN4CCam23Get_TwoPlayer_AimVectorER7CVector, CEntity*, CVector &vecFront)
-    DECL_THISCALL_TAIL(Get_TwoPlayer_AimVector, vecFront)
+    DECL_THISCALL_SIMPLE(Get_TwoPlayer_AimVector, _ZN4CCam23Get_TwoPlayer_AimVectorER7CVector, CEntity*, (CVector &vecFront), (vecFront));
     
-    DECL_THISCALL_HEAD(DoCamBump, _ZN4CCam9DoCamBumpEff, void, float fBumpHorz, float fBumpVert)
-    DECL_THISCALL_TAIL(DoCamBump, fBumpHorz, fBumpVert)
+    DECL_THISCALL_SIMPLE(DoCamBump, _ZN4CCam9DoCamBumpEff, void, (float fBumpHorz, float fBumpVert), (fBumpHorz, fBumpVert));
     
-    DECL_THISCALL_HEAD(GetCoreDataForDWCineyCamMode, _ZN4CCam28GetCoreDataForDWCineyCamModeEPP7CEntityPP8CVehicleP7CVectorS7_S7_S7_S7_S7_PfS7_S8_P10CColSphere, void,
-                       CEntity **pEntity, CVehicle **pVehicle, CVector *dst, CVector *src, CVector *targetUp, CVector *targetRight, CVector *targetForward, 
-                       CVector *targetMotion, float *targetVel, CVector *targetAngMotion, float *targetAngVel, CColSphere *sph)
-    DECL_THISCALL_TAIL(GetCoreDataForDWCineyCamMode, pEntity, pVehicle, dst, src, targetUp, targetRight, targetForward, targetMotion, targetVel, targetAngMotion, targetAngVel, sph)
+    DECL_THISCALL_SIMPLE(GetCoreDataForDWCineyCamMode, _ZN4CCam28GetCoreDataForDWCineyCamModeEPP7CEntityPP8CVehicleP7CVectorS7_S7_S7_S7_S7_PfS7_S8_P10CColSphere, void,
+        (CEntity **pEntity, CVehicle **pVehicle, CVector *dst, CVector *src, CVector *targetUp, CVector *targetRight, CVector *targetForward, CVector *targetMotion, float *targetVel, CVector *targetAngMotion, float *targetAngVel, CColSphere *sph),
+        (pEntity, pVehicle, dst, src, targetUp, targetRight, targetForward, targetMotion, targetVel, targetAngMotion, targetAngVel, sph));
     
-    DECL_THISCALL_HEAD(Finalise_DW_CineyCams, _ZN4CCam21Finalise_DW_CineyCamsEP7CVectorS1_ffff, void, CVector *pSrc, CVector *pDst, float roll, float fov, float nearClip, float degreeShake)
-    DECL_THISCALL_TAIL(Finalise_DW_CineyCams, pSrc, pDst, roll, fov, nearClip, degreeShake)
+    DECL_THISCALL_SIMPLE(Finalise_DW_CineyCams, _ZN4CCam21Finalise_DW_CineyCamsEP7CVectorS1_ffff, void, (CVector *pSrc, CVector *pDst, float roll, float fov, float nearClip, float degreeShake), (pSrc, pDst, roll, fov, nearClip, degreeShake));
     
-    DECL_THISCALL_HEAD(IsTimeToExitThisDWCineyCamMode, _ZN4CCam30IsTimeToExitThisDWCineyCamModeEiP7CVectorS1_fb, bool, i32 camId, CVector *pSrc, CVector *pDst, float t, bool bLineOfSightCheck)
-    DECL_THISCALL_TAIL(IsTimeToExitThisDWCineyCamMode, camId, pSrc, pDst, t, bLineOfSightCheck)
+    DECL_THISCALL_SIMPLE(IsTimeToExitThisDWCineyCamMode, _ZN4CCam30IsTimeToExitThisDWCineyCamModeEiP7CVectorS1_fb, bool, (i32 camId, CVector *pSrc, CVector *pDst, float t, bool bLineOfSightCheck), (camId, pSrc, pDst, t, bLineOfSightCheck));
     
-    DECL_THISCALL_HEAD(Process_FlyBy, _ZN4CCam13Process_FlyByERK7CVectorfff, void, CVector const &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired)
-    DECL_THISCALL_TAIL(Process_FlyBy, ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired)
+    DECL_THISCALL_SIMPLE(Process_FlyBy, _ZN4CCam13Process_FlyByERK7CVectorfff, void, (CVector const &ThisCamsTarget, float TargetOrientation, float SpeedVar, float SpeedVarDesired), (ThisCamsTarget, TargetOrientation, SpeedVar, SpeedVarDesired));
 
 
     // STATIC values
