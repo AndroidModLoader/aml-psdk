@@ -31,7 +31,7 @@ DECL_CLASS_BASED(CEventEditableResponse, CEvent)
     DECL_THISCALL_TAIL(TriggerLookAt, pPed)
     DECL_THISCALL_SIMPLE(WillRespond, _ZNK22CEventEditableResponse11WillRespondEv, bool);
     
-    DECL_THISCALL_HEAD(ComputeResponseTaskType, _ZN22CEventEditableResponse23ComputeResponseTaskTypeEP9CPedGroup, void, CPedGroup* pPedGroup);
+    DECL_THISCALL_HEAD(ComputeResponseTaskType, _ZN22CEventEditableResponse23ComputeResponseTaskTypeEP9CPedGroup, void, CPedGroup* pPedGroup)
     DECL_THISCALL_TAIL(ComputeResponseTaskType, pPedGroup)
 
     inline void SetResponseTaskType(i32 taskType) { m_iTaskType = (i16)taskType; }

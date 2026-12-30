@@ -121,7 +121,7 @@ DECL_CLASS_BASED(CCamera, CPlaceable)
     DECL_THISCALL(HandleCameraMotionForDucking, _ZN7CCamera28HandleCameraMotionForDuckingEP4CPedP7CVectorS3_b, void, CPed*, CVector*, CVector*, bool);
     DECL_THISCALL(HandleCameraMotionForDuckingDuringAim, _ZN7CCamera37HandleCameraMotionForDuckingDuringAimEP4CPedP7CVectorS3_b, void, CPed*, CVector*, CVector*, bool);
     DECL_THISCALL(ImproveNearClip, _ZN7CCamera15ImproveNearClipEP8CVehicleP4CPedP7CVectorS5_, void, CVehicle*, CPed*, CVector*, CVector*);
-    DECL_THISCALL(InitialiseScriptableComponents, _ZN7CCamera30InitialiseScriptableComponentsEv, void);
+    DECL_THISCALL_SIMPLE(InitialiseScriptableComponents, _ZN7CCamera30InitialiseScriptableComponentsEv, void);
     DECL_THISCALL(IsExtraEntityToIgnore, _ZN7CCamera21IsExtraEntityToIgnoreEP7CEntity, bool, CEntity*);
     DECL_THISCALL(IsItTimeForNewcam, _ZN7CCamera17IsItTimeForNewcamEii, bool, i32, i32);
     DECL_THISCALL(IsSphereVisible, _ZN7CCamera15IsSphereVisibleERK7CVectorf, bool, const CVector&, float);

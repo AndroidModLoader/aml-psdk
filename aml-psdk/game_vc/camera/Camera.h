@@ -121,13 +121,8 @@ DECL_CLASS_BASED(CCamera, CPlaceable)
     DECL_THISCALL_SIMPLE(SetCameraDirectlyInFrontForFollowPed_CamOnAString, _ZN7CCamera49SetCameraDirectlyInFrontForFollowPed_CamOnAStringEv, void);
     DECL_THISCALL_HEAD(GetArrPosForVehicleType, _ZN7CCamera23GetArrPosForVehicleTypeEiRi, bool, i32 vehicleType, i32& arrayPosition)
     DECL_THISCALL_TAIL(GetArrPosForVehicleType, vehicleType, arrayPosition)
-    #ifdef AML64
-        DECL_THISCALL_HEAD(LoadPathSplines, _ZN7CCamera15LoadPathSplinesEy, void, FILESTREAM file)
-        DECL_THISCALL_TAIL(LoadPathSplines, file)
-    #else
-        DECL_THISCALL_HEAD(LoadPathSplines, _ZN7CCamera15LoadPathSplinesEj, void, FILESTREAM file)
-        DECL_THISCALL_TAIL(LoadPathSplines, file)
-    #endif
+    DECL_THISCALL_HEAD(LoadPathSplines, BYBIT(_ZN7CCamera15LoadPathSplinesEj, _ZN7CCamera15LoadPathSplinesEy), void, FILESTREAM file)
+    DECL_THISCALL_TAIL(LoadPathSplines, file)
 
     // STATIC functions
     DECL_FASTCALL_SIMPLE(DontProcessObbeCinemaCamera, _ZN7CCamera27DontProcessObbeCinemaCameraEv, void);
